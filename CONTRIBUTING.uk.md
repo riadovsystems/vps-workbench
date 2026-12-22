@@ -4,7 +4,8 @@
 
 ## Два види файлів
 
-- **Усе поза `dev/`** (файли README, `docs/`, `tests/`, CI) живе в цьому репозиторії. Зміни — звичайним pull request.
+- **Усе поза `dev/`** (файли README, `docs/`, `tests/`, CI, маніфести плагіна, `skills/`, `hooks/`) живе в цьому
+  репозиторії. Зміни — звичайним pull request.
 - **`dev/`** (шаблон, правила, інструменти) генерується з приватного джерела, і тут його напряму не правлять. Pull request зі
   зміною в `dev/` усе одно можна відкрити: супровідник перенесе правку в джерело, і вона повернеться з наступним оновленням.
 
@@ -24,6 +25,7 @@ python -m pip install -r requirements-dev.txt
 ```bash
 python -m ruff check .
 python -m ruff format --check .
+python tests/check_plugin.py
 python tests/check_deploy.py
 ```
 
@@ -36,6 +38,15 @@ python tests/check_deploy.py --stack django
 
 Для `api-spa` підставте його назву в обидві команди. Перевірки фронтенду перелічено в
 `dev/PROJECT_TEMPLATE/stacks/api-spa/README.md`.
+
+## Плагін
+
+[Плагін Claude Code](docs/plugin.uk.md) — це сам репозиторій: `.claude-plugin/plugin.json` вказує на агентів у кістяку, а
+`hooks/hooks.json` — на скрипт у `dev/tools/`. Не копіюйте їх. `check_plugin.py` падає, якщо агента кістяка немає в маніфесті
+або він має другу копію.
+
+Зміна в агентах, скілі чи хуку доходить до користувачів лише з новою `version` у `.claude-plugin/plugin.json`. Її піднімає
+супровідник для релізу; у pull request залиште як є.
 
 ## Коміти й тексти
 

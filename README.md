@@ -33,6 +33,8 @@ A new project starts with everything the agent needs to work step by step:
 - **Checks of the process itself.** `check_docs_process.py` fails when the plan and the queue disagree, or when someone
   edited the shared rules by hand.
 - **Two Claude Code agents.** `executor` does exactly one plan item; `texts` writes texts for publication.
+- **An optional Claude Code plugin.** It brings the same two agents, a skill that starts a project and a hook that warns
+  before an expensive turn. How to install it: [Claude Code plugin](docs/plugin.md).
 - **Two overlays with starter code.** `django` (Django, templates, htmx) and `api-spa` (FastAPI, Vite, Vue 3, TypeScript).
 - **One place for shared rules.** Change a rule in the skeleton, and `sync_skeleton.py` shows the difference and copies it
   to all your projects.
@@ -153,6 +155,8 @@ Checked locally on a clean clone on 2026-12-22, before the first push. The steps
 
 For both overlays the Docker image builds and `docker compose config` passes.
 
+The Claude Code plugin was checked separately: [what has been checked](docs/plugin.md#what-has-been-checked).
+
 The checks were tested too: a broken rule in the skeleton makes `check_deploy.py` fail, and a token in a file deleted long
 ago makes gitleaks fail.
 
@@ -162,6 +166,7 @@ ago makes gitleaks fail.
 - macOS, where `sed -i` works differently, and PowerShell for the quick start;
 - Python 3.13 and 3.14;
 - starting a project through `NEW_START.md` with a live model;
+- installing the plugin from GitHub itself, and its agents and skill with a live model;
 - running the containers of a sample project;
 - the layout check in a clean environment: without Chromium its test reports SKIP;
 - agents other than Claude Code.
@@ -184,8 +189,7 @@ other agents too, but this has not been tested.
 - Rename `CLAUDE.md` to the file your agent reads, for example `AGENTS.md`.
 - `sync_skeleton.py` and `check_docs_process.py` expect the name `CLAUDE.md`, so they need a change after the renaming. That
   change has not been tested either.
-- Subagents, `/loop`, hooks, skills and plugins are for Claude Code only. This repository uses the first three; it has no
-  skills or plugin.
+- Subagents, `/loop`, hooks, skills and plugins are for Claude Code only. This repository uses all of them.
 
 ## Container UIDs («UID контейнерів»)
 
@@ -202,6 +206,7 @@ creates a project, so keep the name in the heading.
 - [Getting started](docs/getting-started.md): the quick start step by step, overlays, updating shared rules
 - [One cycle in detail](docs/example-cycle.md)
 - [Skeleton map](docs/skeleton-map.md): what each file is for, with a glossary of the Ukrainian words
+- [Claude Code plugin](docs/plugin.md): what it brings, how to install and update it
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Changelog](CHANGELOG.md)
 
 ## License

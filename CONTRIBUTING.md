@@ -4,8 +4,8 @@ English | [Українська](CONTRIBUTING.uk.md)
 
 ## Two kinds of files
 
-- **Everything outside `dev/`** (the README files, `docs/`, `tests/`, CI) lives in this repository. Change it with an ordinary
-  pull request.
+- **Everything outside `dev/`** (the README files, `docs/`, `tests/`, CI, the plugin manifests, `skills/`, `hooks/`) lives in this
+  repository. Change it with an ordinary pull request.
 - **`dev/`** (the template, the rules, the tools) is generated from a private source and is not edited here directly. You can
   still open a pull request with a change to `dev/`: the maintainer moves it to the source, and it comes back with the next
   update.
@@ -26,6 +26,7 @@ Add your files with `git add`, because `check_deploy.py` copies only files that 
 ```bash
 python -m ruff check .
 python -m ruff format --check .
+python tests/check_plugin.py
 python tests/check_deploy.py
 ```
 
@@ -38,6 +39,15 @@ python tests/check_deploy.py --stack django
 
 For `api-spa`, use its name in both commands. The checks for its browser part are listed in
 `dev/PROJECT_TEMPLATE/stacks/api-spa/README.md`.
+
+## The plugin
+
+The [Claude Code plugin](docs/plugin.md) is this repository itself: `.claude-plugin/plugin.json` points at the agents in the
+skeleton, and `hooks/hooks.json` at the script in `dev/tools/`. Do not copy them. `check_plugin.py` fails if an agent of the
+skeleton is missing from the manifest or has a second copy.
+
+A change to the agents, the skill or the hook reaches users only with a new `version` in `.claude-plugin/plugin.json`. The
+maintainer raises it for a release; leave it as it is in a pull request.
 
 ## Commits and texts
 

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "guard=\"${CLAUDE_PLUGIN_ROOT}/dev/tools/claude_setup/context_guard.py\"; python3 \"$guard\" 2>/dev/null || python \"$guard\" 2>/dev/null || py \"$guard\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

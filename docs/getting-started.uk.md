@@ -114,7 +114,7 @@ python tests/check_deploy.py --stack django --keep DIR
   написано на початку скрипта.
 - **Захист від дорогого ходу** (`dev/tools/claude_setup/context_guard.py` у стеку) попереджає, коли контекст понад 300 тис.
   токенів або коли після паузи понад 60 хвилин він більший за 100 тис. Повторна відправка повідомлення проходить. Це хук
-  `UserPromptSubmit`; як додати хук — у [документації Claude Code](https://code.claude.com/docs/en/hooks.md).
+  `UserPromptSubmit`; його вмикає [плагін Claude Code](plugin.uk.md).
 
 ## Як перевірити сам стек
 

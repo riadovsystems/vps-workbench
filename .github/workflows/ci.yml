@@ -28,7 +28,7 @@ jobs:
       - run: python -m ruff check .
       - run: python -m ruff format --check .
 
-  # A sample project from the skeleton alone: its own checks and Ruff
+  # The Claude Code plugin; a sample project from the skeleton alone: its own checks and Ruff
   deploy:
     strategy:
       fail-fast: false
@@ -45,6 +45,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -r requirements-dev.txt
+      - run: python tests/check_plugin.py
       - run: python tests/check_deploy.py
 
   # The same with an overlay on top, plus the tests of the overlay

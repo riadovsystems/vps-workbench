@@ -1,0 +1,15 @@
+{
+  "name": "ai-stack-wip",
+  "version": "0.1.0",
+  "description": "Agents, a skill and a hook for working on a project with Claude Code one plan item at a time",
+  "author": {
+    "name": "ai-stack-wip maintainers"
+  },
+  "homepage": "https://github.com/riadovsystems/ai-stack-wip",
+  "repository": "https://github.com/riadovsystems/ai-stack-wip",
+  "license": "MIT",
+  "agents": [
+    "./dev/PROJECT_TEMPLATE/skeleton/.claude/agents/executor.md",
+    "./dev/PROJECT_TEMPLATE/skeleton/.claude/agents/texts.md"
+  ]
+}

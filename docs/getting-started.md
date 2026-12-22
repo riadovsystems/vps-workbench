@@ -119,8 +119,7 @@ Neither is switched on by default.
   install it is written at the top of the script.
 - **Context guard** (`dev/tools/claude_setup/context_guard.py` in the stack) warns before an expensive turn: when the context
   is over 300,000 tokens, or after a pause of more than 60 minutes with a context over 100,000. Sending the message again lets
-  it through. It is a `UserPromptSubmit` hook; how to add hooks is in the
-  [Claude Code documentation](https://code.claude.com/docs/en/hooks.md).
+  it through. It is a `UserPromptSubmit` hook, and the [Claude Code plugin](plugin.md) switches it on.
 
 ## Checking the stack itself
 
