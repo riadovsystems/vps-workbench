@@ -1,0 +1,31 @@
+# Security
+
+English | [Українська](SECURITY.uk.md)
+
+## Reporting a vulnerability
+
+Please do not open a public issue or pull request. Send a private report through GitHub:
+[report a vulnerability](https://github.com/riadovsystems/ai-stack-wip/security/advisories/new).
+
+It helps if the report says:
+
+- which file or script is affected, and in which commit;
+- how to reproduce the problem;
+- what an attacker could do with it.
+
+Do not include real passwords, tokens or personal data, even in a private report.
+
+There are no numbered versions yet, so please check the problem against the latest commit on `main`.
+
+## What to report here
+
+- the template and the overlays: code or settings that make a project created from them vulnerable;
+- the scripts in `dev/` and `tests/`;
+- the GitHub Actions workflow;
+- a secret or personal data that got into the repository or its history.
+
+## What the repository already does
+
+- The CI workflow can only read the repository (`contents: read`).
+- GitHub Actions are pinned to full commit hashes, and the checkout step does not keep the access token.
+- gitleaks scans the whole history for secrets, not only the last commit. Its download is verified by SHA-256.
