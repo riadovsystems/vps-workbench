@@ -1,0 +1,17 @@
+# Оверлей API + SPA: цей файл ЗАМІНЮЄ pyproject.toml кістяка при розгортанні.
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = ["dev/docs", ".venv", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+extend-ignore = ["DTZ", "BLE001"]
+
+[tool.ruff.lint.per-file-ignores]
+# Як у кістяку: у перевірках допустимі assert і хардкоджені тестові секрети (tests/check_*.py кістяка теж тут).
+"tests/*" = ["S101", "S105", "S106"]
+"app/tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["app"]

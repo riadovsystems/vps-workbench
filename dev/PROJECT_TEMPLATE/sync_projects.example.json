@@ -1,0 +1,8 @@
+{
+  "self": "",
+  "projects": {
+    "sites/<project>": "що це, одним рядком"
+  },
+  "whole_files_after": {},
+  "skip_files": {}
+}

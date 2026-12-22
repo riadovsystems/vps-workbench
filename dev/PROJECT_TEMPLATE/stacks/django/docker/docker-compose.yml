@@ -1,0 +1,65 @@
+name: <project>
+
+# Оверлей Django: ЗАМІНЮЄ docker/docker-compose.yml кістяка. Postgres — спільний
+# контейнер стека (`postgres` у мережі `shared_net`), окрема база й користувач
+# на проєкт (заводяться кроком деплою, а не цим файлом).
+#
+# Портів на хост не публікуємо: трафік іде через Nginx стека.
+# Конфігурація — у власному ../.env проєкту (зразок: ../.env.example).
+
+x-common: &common
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+  restart: always
+  user: "<project>"
+  env_file:
+    - ../.env
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+
+services:
+
+  <project>-init:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: <project>-init
+    user: "root"
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["mkdir -p /mnt/static /mnt/media /mnt/logs && chown -R <project>:<project> /mnt/static /mnt/media /mnt/logs"]
+    volumes:
+      - /srv/stack/data/<project>/static:/mnt/static
+      - /srv/stack/data/<project>/media:/mnt/media
+      - /srv/stack/logs/<project>:/mnt/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+
+  <project>-app:
+    <<: *common
+    container_name: <project>-app
+    command: ["gunicorn", "webapp.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]
+    depends_on:
+      <project>-init:
+        condition: service_completed_successfully
+    expose:
+      - "8000"
+    volumes:
+      - /srv/stack/data/<project>/static:/app/staticfiles
+      - /srv/stack/data/<project>/media:/app/mediafiles
+      - /srv/stack/logs/<project>:/app/logs
+    # Docker healthcheck-а немає навмисно: Docker щопівхвилини запускав би процес у контейнері,
+    # а на статус ніхто не реагує. /health/ раз на хвилину опитує один зовнішній монітор
+    # (STACKS.md кістяка, «Моніторинг»).
+
+networks:
+  default:
+    external: true
+    name: shared_net

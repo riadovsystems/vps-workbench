@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: webapp\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Головна"
+msgstr "Home"
+
+msgid "Кістяк Django + htmx"
+msgstr "Django + htmx skeleton"
+
+msgid "Перемкнути тему"
+msgstr "Toggle theme"
+
+msgid "Мінімальна сторінка кістяка Django + htmx."
+msgstr "Minimal Django + htmx skeleton page."
+
+msgid "Запитати сервер (htmx)"
+msgstr "Ask the server (htmx)"
+
+msgid "Сервер відповів"
+msgstr "Server replied"

@@ -1,0 +1,52 @@
+{
+  "name": "web",
+  "version": "0.0.0",
+  "private": true,
+  "//": [
+    "Версії точні й найновіші стабільні з паузою 7 днів від релізу (dev/docs/rules/DEPS.md stack); lock — npm install --min-release-age=7.",
+    "jsdom 31.0.1: canvas-бекенд @napi-rs/canvas — опційний peer, не ставимо.",
+    "overrides (2026-11-22): minimatch 11.0.8 і glob 14.0.6 — GHSA-g3hv-75wg-m249 / GHSA-3g3m-2fjr-6pw4 у dev-ланцюжку (js-beautify з @vue/test-utils, typescript-eslint). Зняти, коли батьківські пакети перейдуть на minimatch 11 / glob 14. cross-spawn 7.1.2 (2026-12-04): GHSA-ghv9-86vm-4v8m, critical, виправлено в 7.1.0; безпековий виняток із паузи 7 днів; зняти, коли eslint-ланцюжок сам підтягне >=7.1.0."
+  ],
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --build && vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "pinia": "4.0.3",
+    "vue": "3.5.43",
+    "vue-router": "5.4.0"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "24.0.5",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "24.19.1",
+    "@vitejs/plugin-vue": "6.0.9",
+    "@vitest/eslint-plugin": "1.6.27",
+    "@vue/eslint-config-typescript": "14.9.0",
+    "@vue/test-utils": "2.5.1",
+    "@vue/tsconfig": "0.9.1",
+    "eslint": "10.15.0",
+    "eslint-plugin-vue": "10.11.1",
+    "jiti": "2.7.0",
+    "jsdom": "31.0.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.3",
+    "vitest": "5.0.3",
+    "vue-eslint-parser": "10.4.1",
+    "vue-tsc": "3.3.12"
+  },
+  "overrides": {
+    "minimatch": "11.0.8",
+    "glob": "14.0.6",
+    "cross-spawn": "7.1.2"
+  }
+}

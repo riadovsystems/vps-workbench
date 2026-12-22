@@ -1,0 +1,5 @@
+-r base.txt
+
+pytest==9.2.0
+httpx2==2.16.0  # для fastapi.testclient.TestClient: Starlette 1.10 бере httpx2 замість httpx
+ruff==0.17.5

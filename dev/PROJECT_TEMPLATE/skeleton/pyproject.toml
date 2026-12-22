@@ -1,0 +1,16 @@
+[tool.ruff]
+# Рантайм — Python 3.15 (див. docker/Dockerfile). Тут указано py312 свідомо:
+# це лише цільова версія синтаксису для лінта, і саме так налаштовані сусідні
+# проєкти стека. Піднімати після того, як Ruff офіційно додасть ціль 3.14.
+target-version = "py312"
+line-length = 120
+exclude = ["dev/docs"]
+
+[tool.ruff.lint]
+# I — сортування імпортів (як source.organizeImports у VS Code на Ctrl+S).
+select = ["E", "F", "I", "UP", "B", "S"]
+extend-ignore = ["DTZ", "BLE001"]
+
+[tool.ruff.lint.per-file-ignores]
+# У перевірках допустимі assert і хардкоджені тестові секрети.
+"tests/*" = ["S101", "S105", "S106"]

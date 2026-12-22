@@ -1,0 +1,18 @@
+# Оверлей Django: цей файл ЗАМІНЮЄ pyproject.toml кістяка при розгортанні (не
+# зливається з ним) — Django-проєкт відступає від правила кістяка B/S (STACKS.md,
+# розділ Django, «Ruff-конфіг Django-специфічний»).
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = ["dev/docs", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"apps/*/migrations/*.py" = ["E501"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "webapp.settings.test"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+testpaths = ["apps"]

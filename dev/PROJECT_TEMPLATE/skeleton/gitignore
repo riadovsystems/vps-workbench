@@ -1,0 +1,60 @@
+# === Секрети ===
+# `.env.*` ловить файли на кшталт `.env.owner` / `.env.bot`; шаблони `*.example` комітяться.
+.env
+*.env
+.env.*
+!.env.example
+!.env.*.example
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.ruff_cache/
+.pytest_cache/
+
+# === Фронтенд (якщо є) ===
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# === Логи ===
+*.log
+*.log.*
+logs/**/*.log
+!**/.gitkeep
+
+# === Локальне сховище (файли користувачів — НІКОЛИ в репозиторій) ===
+storage/**
+!storage/**/
+!storage/**/.gitkeep
+
+# === Дампи БД ===
+*.dump
+*.sql.gz
+
+# === Локальні налаштування Claude Code (особисті, не для репо) ===
+.claude/settings.local.json
+.claude/hooks/
+
+# === UI-процес (dev/docs/NEW_UI.md): локальні знімки, зокрема чужих сайтів-референсів ===
+dev/docs/ui/*/screenshots/
+
+# === IDE / редактори ===
+.vscode/
+.idea/
+*.swp
+*~
+
+# === ОС ===
+.DS_Store
+Thumbs.db
+desktop.ini

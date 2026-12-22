@@ -1,0 +1,101 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans "Головна" %}{% endblock %}</title>
+  <script>
+    // Тема ставиться ДО першого малювання (inline, у <head>), інакше сторінка
+    // на мить блимає світлою темою навіть коли обрано темну (FOUC теми).
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {
+        /* localStorage недоступний (приватне вікно тощо) — лишаємо системну тему */
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-fg: #1b1e22;
+      --color-accent: #2f6feb;
+      --color-border: #d8dde3;
+    }
+    html[data-theme="dark"] {
+      --color-bg: #14171a;
+      --color-fg: #e8eaed;
+      --color-accent: #6ea8fe;
+      --color-border: #333a42;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --color-bg: #14171a;
+        --color-fg: #e8eaed;
+        --color-accent: #6ea8fe;
+        --color-border: #333a42;
+      }
+    }
+    body {
+      background: var(--color-bg);
+      color: var(--color-fg);
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+    }
+    header {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    button, select {
+      font: inherit;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-fg);
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+    }
+    a { color: var(--color-accent); }
+  </style>
+  <meta name="htmx-config" content='{"scrollIntoViewOnBoost": false}'>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong>{% trans "Кістяк Django + htmx" %}</strong>
+
+    <form action="{% url 'set_language' %}" method="post">
+      {% csrf_token %}
+      <input name="next" type="hidden" value="{{ request.path }}">
+      <select name="language" onchange="this.form.submit()">
+        {% get_current_language as CURRENT_LANGUAGE %}
+        {% get_available_languages as LANGUAGES %}
+        {% for lang_code, lang_name in LANGUAGES %}
+          <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>
+            {{ lang_name }}
+          </option>
+        {% endfor %}
+      </select>
+    </form>
+
+    <button type="button" id="theme-toggle" onclick="
+      var html = document.documentElement;
+      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    ">{% trans "Перемкнути тему" %}</button>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

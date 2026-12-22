@@ -1,0 +1,85 @@
+name: <project>
+
+# <Опис деплою одним абзацом: які сервіси, навіщо кожен.>
+#
+# Портів на хост НЕ публікуємо: увесь зовнішній трафік іде через Nginx зі спільного стека.
+# Перед запуском основа стека має вже працювати:
+#   docker compose -f /srv/stack/docker/compose.yml up -d
+#
+# Запуск цього деплою (з будь-якої теки, шляхи всередині відносні до цього файлу):
+#   docker compose -f /srv/stack/<шлях>/docker/docker-compose.yml up -d
+#
+# Конфігурація — у власному ../.env проєкту (зразок: ../.env.example). Стековий
+# /srv/stack/docker/.env сюди свідомо НЕ підмішується: у ньому креди суперкористувача
+# Postgres і секрети чужих проєктів. Дефолти значень живуть у коді проєкту —
+# тут вони не дублюються, щоб не було двох джерел правди.
+
+x-common: &common
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+  restart: always
+  # Ім'я, а не UID: користувача створює docker/Dockerfile, тож воно завжди
+  # резолвиться в образі. На хості теки томів віддає йому сервіс <project>-init.
+  user: "<project>"
+  # Процес не набуває привілеїв (setuid-бінарники, file capabilities).
+  security_opt:
+    - no-new-privileges:true
+  env_file:
+    - ../.env
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+
+services:
+
+  # Готує теки томів ПЕРЕД стартом: bind-mount, якого ще немає на хості, Docker
+  # створює власником root, і контейнер під непривілейованим користувачем у нього
+  # не запише. Єдиний сервіс від root; робить chown і одразу виходить.
+  <project>-init:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: <project>-init
+    user: "root"
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    entrypoint: ["/bin/sh", "-c"]
+    # Скрипт — ОДНИМ елементом списку. Рядковий command compose ріже на слова,
+    # і `sh -c` отримав би лише перше («mkdir: missing operand»).
+    command: ["mkdir -p /mnt/logs /mnt/storage && chown -R <project>:<project> /mnt/logs /mnt/storage"]
+    volumes:
+      - /srv/stack/logs/<project>:/mnt/logs
+      - /srv/stack/data/<project>/storage:/mnt/storage
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "1"
+
+  <project>-app:
+    <<: *common
+    container_name: <project>-app
+    command: ["python3", "main.py"]
+    depends_on:
+      <project>-init:
+        condition: service_completed_successfully
+    expose:
+      - "8080"
+    volumes:
+      - /srv/stack/logs/<project>:/app/logs
+      - /srv/stack/data/<project>/storage:/app/storage
+    # Docker healthcheck-а немає навмисно: Docker щопівхвилини запускав би процес у контейнері,
+    # а на статус ніхто не реагує. /health раз на хвилину опитує один зовнішній монітор
+    # (STACKS.md кістяка, «Моніторинг»).
+
+# Спільна інфраструктурна мережа зі stack/docker/compose.yml.
+# Postgres, Redis і Nginx доступні за іменами контейнерів. Redis — БД 1 і свій користувач проєкту (змінні —
+# блок Redis у .env.example).
+networks:
+  default:
+    external: true
+    name: shared_net

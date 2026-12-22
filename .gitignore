@@ -1,0 +1,15 @@
+# Projects deployed from the template are repositories of their own
+/sites/
+/bots/
+
+.env
+.claude/settings.local.json
+
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+/dev/PROJECT_TEMPLATE/stacks/api-spa/web/dist/
+*.tsbuildinfo

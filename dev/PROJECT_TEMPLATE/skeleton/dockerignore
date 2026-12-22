@@ -1,0 +1,39 @@
+# Тримаємо образ чистим: у контейнер їде лише код застосунку.
+
+# --- Секрети (передаються через environment, не в образ) ---
+.env
+*.env
+.env.*
+!.env.example
+
+# --- VCS / IDE / ОС ---
+.git
+.gitignore
+.dockerignore
+.claude
+.vscode
+.idea
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Python ---
+# Шаблони без `**/` не переходять через «/» — кеш із підтек лишився б в образі.
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+
+# --- Персистентне (монтується томами, не запікається в образ) ---
+storage/
+logs/
+
+# --- Dev / документація ---
+dev/
+*.md
+**/*.md

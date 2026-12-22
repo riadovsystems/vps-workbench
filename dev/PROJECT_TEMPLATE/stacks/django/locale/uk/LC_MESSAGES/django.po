@@ -1,0 +1,29 @@
+# Базова мова коду (uk) — msgid і msgstr тут однакові навмисно: цей каталог є
+# еталонним списком ключів, з яким перевірка повноти (dev/tools/check_locale_completeness.py)
+# звіряє кожну іншу мову профілю.
+msgid ""
+msgstr ""
+"Project-Id-Version: webapp\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Головна"
+msgstr "Головна"
+
+msgid "Кістяк Django + htmx"
+msgstr "Кістяк Django + htmx"
+
+msgid "Перемкнути тему"
+msgstr "Перемкнути тему"
+
+msgid "Мінімальна сторінка кістяка Django + htmx."
+msgstr "Мінімальна сторінка кістяка Django + htmx."
+
+msgid "Запитати сервер (htmx)"
+msgstr "Запитати сервер (htmx)"
+
+msgid "Сервер відповів"
+msgstr "Сервер відповів"
