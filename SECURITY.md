@@ -15,6 +15,8 @@ It helps if the report says:
 
 Do not include real passwords, tokens or personal data, even in a private report.
 
+Confirmed vulnerabilities get fixed, but there are no promised deadlines for a reply or a fix.
+
 There are no numbered versions yet, so please check the problem against the latest commit on `main`.
 
 ## What to report here

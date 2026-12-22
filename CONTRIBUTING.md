@@ -2,6 +2,15 @@
 
 English | [Українська](CONTRIBUTING.uk.md)
 
+## What gets accepted
+
+This is a working template: the maintainer builds it first of all for their own company and shares it because it may be useful to
+others. Pull requests are welcome, but only changes that are useful for that work are merged. A good idea may still be
+declined, and there is no promise about when a pull request will be looked at.
+
+For anything bigger than a small fix, open an issue first and describe the idea, so you do not spend time on a change that will
+not be merged. If you need something different, fork the repository: the [MIT license](LICENSE) allows it.
+
 ## Two kinds of files
 
 - **Everything outside `dev/`** (the README files, `docs/`, `src/`, `tests/`, CI, the plugin manifests, `skills/`, `hooks/`) lives in this

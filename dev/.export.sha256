@@ -60,8 +60,8 @@ acf0b7578276d9a59819263e2d3d2dc066b1dc54ec71e30038c6066d58a92649  dev/PROJECT_TE
 65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5  dev/PROJECT_TEMPLATE/stacks/api-spa/web/env.d.ts
 2d73e3c23565288eb397c24b7ae3503bfad16a0cedc45f9a1eac97483295f719  dev/PROJECT_TEMPLATE/stacks/api-spa/web/eslint.config.ts
 952352794eddaa7b5cb80705a5ed30effbb273a0b80e3834ab2f8d7f1e2b5062  dev/PROJECT_TEMPLATE/stacks/api-spa/web/index.html
-dd62d3df9319c8a7a76203d39edcc68b33a1f1d5b37b77e412fabfdbd2164438  dev/PROJECT_TEMPLATE/stacks/api-spa/web/package-lock.json
-a315dde1d87d02aa25e46b647a1706669a05b64179fe7d78d74e1c6724eefe47  dev/PROJECT_TEMPLATE/stacks/api-spa/web/package.json
+50cfee16a65c90f7d68cad02ad18d208d1e67b0cb6de544f7f67ab4fe6640600  dev/PROJECT_TEMPLATE/stacks/api-spa/web/package-lock.json
+698ae172494bff0c5b31c76f06d5deec6aec9bc585e9ec223015c0f2e37e80da  dev/PROJECT_TEMPLATE/stacks/api-spa/web/package.json
 70b078a17b2bf936cb3e95760028f91bffd6b6be39e1b20afd080bd1796ce0cb  dev/PROJECT_TEMPLATE/stacks/api-spa/web/src/App.vue
 26580ca76b71ee74f6d2ecb77885d042712cfe0953010b8129b06519b6d32f30  dev/PROJECT_TEMPLATE/stacks/api-spa/web/src/__tests__/home.spec.ts
 cd5ed540d84135b32644f5159d420f0a22fa0c0b5562d87dba503ba71b964612  dev/PROJECT_TEMPLATE/stacks/api-spa/web/src/locales/en.ts
