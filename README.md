@@ -13,7 +13,12 @@ stay with you.
 
 ## What it is
 
-You clone this repository and create your projects inside the clone. The clone is called "the stack":
+There are two ways to use it:
+
+- **One command, no clone.** `init` creates a project in any directory, and `sync` later brings it the shared rules of a
+  newer version. This is the [quick start](#quick-start).
+- **A clone, for several projects.** You keep a clone of this repository, called "the stack", and create the projects inside
+  it. There you can change the shared rules for all of them, use the overlays and let Claude Code set a project up.
 
 ```text
 ai-stack-wip/             your clone, "the stack"
@@ -36,8 +41,9 @@ A new project starts with everything the agent needs to work step by step:
 - **An optional Claude Code plugin.** It brings the same two agents, a skill that starts a project and a hook that warns
   before an expensive turn. How to install it: [Claude Code plugin](docs/plugin.md).
 - **Two overlays with starter code.** `django` (Django, templates, htmx) and `api-spa` (FastAPI, Vite, Vue 3, TypeScript).
-- **One place for shared rules.** Change a rule in the skeleton, and `sync_skeleton.py` shows the difference and copies it
-  to all your projects.
+- **Shared rules that can be updated.** `sync --check` shows how a project differs from the template, `sync --write` updates
+  the shared part. It leaves the project's own part alone and does not overwrite your edits unless you tell it to. In a clone,
+  `sync_skeleton.py` does the same for all your projects at once.
 
 ## Who it is for
 
@@ -46,40 +52,22 @@ A person who runs one or several projects with Claude Code and wants the same or
 ## Requirements
 
 - Python: checked with 3.12 and 3.15. The scripts use only the standard library; the checks need `ruff` and `pytest`.
-- Git. On Windows, run the commands below in Git Bash.
+- Git.
+- [uv](https://docs.astral.sh/uv/) for the quick start. In a clone you can do without it.
 - Claude Code for the agent's work. The scripts and checks run without it.
 - Optional: Node 24 (the browser part of `api-spa`), Docker (deployment), Playwright with Chromium (the layout check
   `ui_check.py`).
 
 ## Quick start
 
-These commands create a project called `demo_app` and run its checks. They take up to two minutes. They were run as
-written in a clean Linux container and on Windows 11 in Git Bash with a virtual environment.
+These commands create a project called `demo_app` in the current directory and run its checks. They take about two minutes.
 
 ```bash
-git clone https://github.com/riadovsystems/ai-stack-wip && cd ai-stack-wip
-python -m pip install -r requirements-dev.txt
-
-# 1. Copy the skeleton; its dotfiles are stored without the dot
-mkdir -p sites
-cp -r dev/PROJECT_TEMPLATE/skeleton sites/demo_app
-cd sites/demo_app
-for f in gitignore gitattributes dockerignore env.example dev/tools/gitkeep dev/docs/archive/gitkeep; do mv "$f" "$(dirname "$f")/.$(basename "$f")"; done
-
-# 2. Placeholders and an empty profile
-grep -rIlE '<project>|<PROJECT>|<uid>|<Назва>|РРРР-ММ-ДД' . | xargs sed -i -e 's/<project>/demo_app/g' -e 's/<PROJECT>/DEMO_APP/g' -e 's/<uid>/10005/g' -e 's/<Назва>/Demo/g' -e "s/РРРР-ММ-ДД/$(date +%F)/g"
-sed -i -E 's/^(- [^:]+): \.\.\.$/\1: —/' dev/docs/WORKFLOW.md
-
-# 3. Shared rules: puts them back as they are in the skeleton and records their hashes
-cd ../..
-echo '{"projects": {"sites/demo_app": "demo"}}' > dev/PROJECT_TEMPLATE/sync_projects.json
-python dev/PROJECT_TEMPLATE/sync_skeleton.py --write
-
-# 4. The project's repository and its checks
-cd sites/demo_app
-git init -b main
+uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip init demo_app
+cd demo_app
 git add -A
 git commit -m "Project from the template"
+python -m pip install pytest ruff
 python tests/check_docs_process.py
 python dev/tools/run_tests.py --all
 ```
@@ -94,7 +82,28 @@ OK тести (--all): 6 з 6
 You now have a project with rules, an empty queue and passing checks. There is no application code in it yet: the skeleton
 has none, and starter code comes only with the overlays.
 
-What each step does, how to add an overlay and what to fill in next: [Getting started](docs/getting-started.md).
+What `init` does, how to add an overlay and what to fill in next: [Getting started](docs/getting-started.md).
+
+### Update the shared rules
+
+In the project, look at what has changed in the template since:
+
+```bash
+uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --check
+```
+
+If you agree, run the same command with `--write` instead of `--check`, then run the checks and commit.
+
+### In a clone
+
+```bash
+git clone https://github.com/riadovsystems/ai-stack-wip
+cd ai-stack-wip
+python -m pip install -r requirements-dev.txt
+python src/stack_cli/cli.py init sites/demo_app
+```
+
+The project uses the template of your clone, with your changes to the rules. The rest is the same as above, from `git add`.
 
 ### Or let Claude Code set it up
 
@@ -151,7 +160,11 @@ Checked locally on a clean clone on 2026-12-22, before the first push. The steps
 | A sample with `django`: the same, plus pytest, `manage.py check`, migrations, complete translations | OK (3.15) | OK (3.15) |
 | A sample with `api-spa`: the same, plus pytest | OK (3.15) | OK (3.15) |
 | The browser part of `api-spa`: ESLint, types, 3 tests, build | not run | OK (Node 24.22.3) |
+| The command line from a wheel: `init`, the project's 6 checks, `sync` of an outdated and of an edited file | OK (3.15) | OK (3.12, 3.15) |
+| The quick start, the update and the clone commands above, as written | OK (3.15, PowerShell) | OK (3.15) |
 | Secret scan of the whole history, gitleaks 8.30.1 | OK | OK |
+
+The repository was not on GitHub yet, so the commands with its address ran against a local git copy in its place.
 
 For both overlays the Docker image builds and `docker compose config` passes.
 
@@ -162,8 +175,9 @@ ago makes gitleaks fail.
 
 **Not checked:**
 
-- the workflow on GitHub Actions itself: at the time of the check the repository was not on GitHub yet;
-- macOS, where `sed -i` works differently, and PowerShell for the quick start;
+- the commands with the GitHub address against GitHub itself;
+- the workflows on GitHub Actions: the checks, the weekly look at the dependencies and the release;
+- macOS;
 - Python 3.13 and 3.14;
 - starting a project through `NEW_START.md` with a live model;
 - installing the plugin from GitHub itself, and its agents and skill with a live model;
@@ -194,16 +208,16 @@ other agents too, but this has not been tested.
 ## Container UIDs («UID контейнерів»)
 
 Each project's container runs as its own user, and the UID must be unique within your stack. Keep the list here, in your
-clone: take the largest number plus one and add a row. The agent looks for this table by its Ukrainian name when it
+clone: take the largest number plus one, give it to `init` as `--uid` and add a row. The agent looks for this table by its Ukrainian name when it
 creates a project, so keep the name in the heading.
 
 | UID | Користувач (user) | Проєкт (project) |
 |-----|-------------------|------------------|
-| 10005 | `demo_app` | `sites/demo_app`, the sample from the quick start |
+| 10005 | `demo_app` | `sites/demo_app`, the sample from the commands above |
 
 ## Documents
 
-- [Getting started](docs/getting-started.md): the quick start step by step, overlays, updating shared rules
+- [Getting started](docs/getting-started.md): what the commands do, overlays, updating shared rules
 - [One cycle in detail](docs/example-cycle.md)
 - [Skeleton map](docs/skeleton-map.md): what each file is for, with a glossary of the Ukrainian words
 - [Claude Code plugin](docs/plugin.md): what it brings, how to install and update it

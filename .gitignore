@@ -11,5 +11,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 node_modules/
+/build/
+/dist/
 /dev/PROJECT_TEMPLATE/stacks/api-spa/web/dist/
 *.tsbuildinfo

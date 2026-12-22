@@ -6,36 +6,35 @@ The commands are in the [README](../README.md#quick-start). This page explains w
 
 ## What the commands do
 
-**Preparation.** `requirements-dev.txt` installs two packages, `pytest` and `ruff`.
+**`init demo_app`** creates the directory `demo_app` and does this:
 
-**Step 1, copying the skeleton.** `skeleton/` is a ready project root. Six files in it are stored without the leading dot,
-because a real `.gitignore` inside `dev/` would act on the stack repository itself. The loop puts the dots back.
+1. Copies the skeleton. Six files in it are stored without the leading dot, because a real `.gitignore` inside `dev/` would act
+   on the repository of the template itself; the project gets them with the dot.
+2. Replaces the placeholders:
 
-**Step 2, placeholders.** The commands replace these:
+   | Placeholder | Meaning | Value |
+   |-------------|---------|-------|
+   | `<project>` | technical name: directory, containers, user | the name of the directory, `demo_app` |
+   | `<PROJECT>` | the same name in capitals, the prefix of environment variables | `DEMO_APP` |
+   | `<Назва>` | public name that users see | `--title "My shop"`; without it, the technical name |
+   | `<uid>` | UID of the container user, unique on your server | `--uid 10006`; without it, `10005` |
+   | `РРРР-ММ-ДД` | a date (the Ukrainian for YYYY-MM-DD) | today |
 
-| Placeholder | Meaning | In the quick start |
-|-------------|---------|--------------------|
-| `<project>` | technical name: directory, containers, user | `demo_app` |
-| `<PROJECT>` | the same name in capitals, the prefix of environment variables | `DEMO_APP` |
-| `<Назва>` | public name that users see | `Demo` |
-| `<uid>` | UID of the container user, unique within your stack | `10005` |
-| `РРРР-ММ-ДД` | a date (the Ukrainian for YYYY-MM-DD) | today |
+   The name of the directory must be lowercase Latin letters, digits and `_`, starting with a letter.
+3. Puts a dash into every empty field of the project profile; a dash means "does not apply".
+4. Saves the hashes of the shared rules in `dev/docs/.skeleton.sha256`. By them the project knows whether someone edited the
+   shared text. Placeholders inside the shared rules are part of their text and stay as they are.
+5. Runs `git init`. The commit is yours.
 
-For your own project, change `demo_app`, `DEMO_APP`, `Demo` and `10005` in the commands. Use lowercase Latin letters, digits
-and `_` in the technical name. The second `sed` puts a dash into every empty field of the project profile; a dash means
-"does not apply".
+In a clone, for a project in `sites/` or `bots/`, `init` takes the template from the clone and also adds the project to
+`dev/PROJECT_TEMPLATE/sync_projects.json`, the list of projects that `sync_skeleton.py` updates.
 
-**Step 3, shared rules.** Step 2 also changes text inside the shared rules, where `РРРР-ММ-ДД` and `<...>` are part of the
-rule itself. `sync_skeleton.py --write` puts that text back and saves the hashes in `dev/docs/.skeleton.sha256`. So the
-order matters: first the placeholders, then the shared rules. Placeholders that remain in the shared rules after step 3 are
-normal.
+**The checks.** `check_docs_process.py` checks the process files. `run_tests.py --all` runs all six checks of the project; it
+took from half a minute to a minute and a quarter. The check of `ui_check.py` reports SKIP if Playwright with Chromium is not
+installed.
 
-`sync_projects.json` is the list of projects that receive the shared rules. The `echo` command overwrites it, so for a
-second project add a line to `projects` by hand instead.
-
-**Step 4, checks.** `check_docs_process.py` checks the process files. `run_tests.py --all` runs all six checks of the project;
-it took 29 seconds on Linux and 53 seconds on Windows. The check of `ui_check.py` reports SKIP if Playwright with Chromium is
-not installed.
+**Without uv** any tool that installs a Python package from git will do, for example
+`python -m pip install git+https://github.com/riadovsystems/ai-stack-wip`. Then the command is just `ai-stack-wip init demo_app`.
 
 ## What to fill in next
 
@@ -46,12 +45,31 @@ not installed.
    outside contracts.
 3. **`README.md`** of the project: what it is, how to run it.
 4. **`.env.example`**: the variables your project really uses.
-5. **UID**: add a row to the table in the [README](../README.md) of your clone.
+5. **UID**, if you use a clone: add a row to the table in its [README](../README.md).
 
 In your clone, commit the UID row and `sync_projects.json` separately: the project is a repository of its own.
 
 Do not edit the text between the `<!-- SKELETON:BEGIN ... -->` and `<!-- SKELETON:END ... -->` markers inside a project. It is
 shared, and `check_docs_process.py` fails if it was changed by hand.
+
+## Updating a project
+
+`sync` compares the shared rules of a project with the template: the text between the markers and the files that are shared as
+a whole. Run it in the project or name its directory at the end of the command.
+
+```bash
+uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --check
+uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --write
+```
+
+- `--check` prints the differences and writes nothing. The exit code is 1 if there are any, so it also works in CI.
+- `--write` updates the shared rules and the hashes. Everything outside the markers, your code and your state files stay as they
+  are. Run the project's checks afterwards and commit; `sync` does neither.
+- If you edited the shared text, `--write` names the place and writes nothing at all. Move your rule to «Правила проєкту» in
+  `dev/docs/WORKFLOW.md`, or add `--force` to overwrite the edit.
+- The address above means the latest commit. To stay on a release, add its tag from the releases page after an `@`. If the
+  package is installed with `pip`, install it again with `--force-reinstall` to get a newer template.
+- For a project in `sites/` or `bots/` of a clone, the template of that clone is used: update the clone first.
 
 ## The first plan
 
@@ -81,8 +99,9 @@ An overlay is a set of files that goes on top of the skeleton and brings minimal
 - `dev/PROJECT_TEMPLATE/stacks/django/`: Django, templates, htmx;
 - `dev/PROJECT_TEMPLATE/stacks/api-spa/`: FastAPI, Vite, Vue 3, TypeScript.
 
-The steps are in each overlay's `README.md` (in Ukrainian). When to choose which stack is in
-`dev/PROJECT_TEMPLATE/STACKS.md`.
+`init` does not add an overlay. Create the project in your clone, then follow the overlay's `README.md` (in Ukrainian); copying
+the skeleton, which it starts with, is already done. The overlay's files have the same placeholders: give them the same values.
+When to choose which stack is in `dev/PROJECT_TEMPLATE/STACKS.md`.
 
 To look at a finished sample first, deploy one into an empty directory. For Django:
 
@@ -94,7 +113,7 @@ python tests/check_deploy.py --stack django --keep DIR
 Replace `DIR` with your path. The script creates a small copy of the stack there with the project `sites/demo_app` and runs
 its checks. For the other overlay, use `api-spa` instead of `django` in both commands.
 
-## Changing a rule in all projects
+## Changing a rule in all projects of a clone
 
 1. Change the rule in `dev/PROJECT_TEMPLATE/skeleton/`, not in a project.
 2. See the difference. Nothing is written yet:
@@ -103,7 +122,8 @@ its checks. For the other overlay, use `api-spa` instead of `django` in both com
    python dev/PROJECT_TEMPLATE/sync_skeleton.py
    ```
 
-3. Write it to every project listed in `sync_projects.json`:
+3. Write it to every project listed in `sync_projects.json`. Unlike `sync`, this script overwrites manual edits of the shared
+   text; step 2 names them at the end:
 
    ```bash
    python dev/PROJECT_TEMPLATE/sync_skeleton.py --write
@@ -137,6 +157,6 @@ its own `requirements/development.txt`.
 | Message | What it means |
 |---------|---------------|
 | `у профілі проєкту не заповнено «...»` | A profile field is still `...`. Fill it in or put a dash. |
-| `спільне змінено в обхід розкладки` | Shared text was edited inside the project. Make the change in the skeleton and run `sync_skeleton.py --write`. |
-| `дрейф не перевірявся` | Not a failure, but the shared rules were not compared: `sync_skeleton.py --write` has not been run for this project. Check that it is listed in `sync_projects.json`. |
+| `спільне змінено в обхід розкладки` | Shared text was edited inside the project. Move the change to «Правила проєкту», then run `sync --write --force`. In a clone you can change the skeleton instead. |
+| `дрейф не перевірявся` | Not a failure, but the shared rules were not compared: `dev/docs/.skeleton.sha256` is missing. Look at `sync --check`, then run `sync --write --force`. |
 | `статуси розійшлись` | The item has different statuses in the plan and in the queue. Make them the same. |

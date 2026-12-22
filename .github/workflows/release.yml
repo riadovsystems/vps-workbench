@@ -1,0 +1,53 @@
+name: release
+
+# A tag `v<version>` makes a GitHub Release with the text from CHANGELOG.md and the wheel:
+#   package: the tag, the package, the plugin and CHANGELOG.md have the same version (tests/check_release.py); the wheel;
+#   ci: every check of ci.yml on the commit of the tag;
+#   github-release: only after both, the only job that may write to the repository.
+# Nothing is published to PyPI.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - run: mkdir release
+      - run: python tests/check_release.py --tag "$GITHUB_REF_NAME" --notes release/notes.md
+      - run: python -m pip wheel --no-deps -w release .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  github-release:
+    needs: [package, ci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release/
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file release/notes.md release/*.whl

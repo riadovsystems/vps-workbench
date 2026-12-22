@@ -4,7 +4,7 @@ English | [Українська](CONTRIBUTING.uk.md)
 
 ## Two kinds of files
 
-- **Everything outside `dev/`** (the README files, `docs/`, `tests/`, CI, the plugin manifests, `skills/`, `hooks/`) lives in this
+- **Everything outside `dev/`** (the README files, `docs/`, `src/`, `tests/`, CI, the plugin manifests, `skills/`, `hooks/`) lives in this
   repository. Change it with an ordinary pull request.
 - **`dev/`** (the template, the rules, the tools) is generated from a private source and is not edited here directly. You can
   still open a pull request with a change to `dev/`: the maintainer moves it to the source, and it comes back with the next
@@ -21,14 +21,19 @@ Install the tools once:
 python -m pip install -r requirements-dev.txt
 ```
 
-Add your files with `git add`, because `check_deploy.py` copies only files that git already tracks. Then run:
+Add your files with `git add`, because `check_deploy.py` and `check_cli.py` copy only files that git already tracks. Then run:
 
 ```bash
 python -m ruff check .
 python -m ruff format --check .
+python tests/check_release.py
+python -m pytest -q tests
 python tests/check_plugin.py
 python tests/check_deploy.py
+python tests/check_cli.py
 ```
+
+`check_cli.py` needs the network, and its `uvx` part needs uv.
 
 If you changed an overlay, check it too. For Django:
 
@@ -48,6 +53,22 @@ skeleton is missing from the manifest or has a second copy.
 
 A change to the agents, the skill or the hook reaches users only with a new `version` in `.claude-plugin/plugin.json`. The
 maintainer raises it for a release; leave it as it is in a pull request.
+
+## Versions and releases
+
+The package and the plugin have one version: `version` in `pyproject.toml` and in `.claude-plugin/plugin.json`. In a pull request
+describe the change under `## Unreleased` in `CHANGELOG.md`, above the releases.
+
+For a release the maintainer raises both versions and turns `## Unreleased` into `## 1.2.3 - 2026-01-31`. The tag `v1.2.3` on
+that commit starts `.github/workflows/release.yml`: it compares the tag, both versions and `CHANGELOG.md`, runs all the checks
+and only then makes a GitHub Release with the wheel. The same comparison before the tag:
+
+```bash
+python tests/check_release.py --tag v1.2.3
+```
+
+`.github/workflows/deps.yml` looks once a week for vulnerabilities and newer versions of the pinned dependencies. It changes
+nothing by itself. For the Python packages and the GitHub Actions the same can be run by hand: `python tests/check_deps.py`.
 
 ## Commits and texts
 

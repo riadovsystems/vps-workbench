@@ -26,6 +26,9 @@
 справні проєкти. Порівняння йде на нормалізованому тексті (перенос `\\n`); файл записується
 з тим самим переносом рядка, що був у ньому до правки.
 
+За цим самим файлом скрипт називає правлене в проєкті руками, перш ніж `--write` його затре. З `keep_edits=True`
+(так викликає CLI публічного репо) `run` у цьому разі не пише нічого.
+
 Запуск (стандартна бібліотека, без мережі):
 
     python dev/PROJECT_TEMPLATE/sync_skeleton.py                  # показати диф
@@ -233,18 +236,38 @@ class Change:
     new_file: TextFile
 
 
+def shared_hashes(root: Path, marked: tuple, whole: tuple, where: str) -> dict[str, str]:
+    """Спільне, як воно є в теці: `файл#блок` або цілий файл → хеш. Файла немає — немає й рядка."""
+    rows: dict[str, str] = {}
+    for rel in marked:
+        current = TextFile.read(root / rel)
+        blocks = find_blocks(current.lines, f"{where}/{rel}")
+        for name, (begin, end) in sorted(blocks.items(), key=lambda kv: kv[1][0]):
+            rows[f"{rel}#{name}"] = digest("\n".join(current.lines[begin + 1 : end]))
+    for rel in whole:
+        if (root / rel).is_file():
+            rows[rel] = digest(TextFile.read(root / rel).text)
+    return rows
+
+
 def canonical_hashes(skeleton: Path, marked: tuple, whole: tuple) -> str:
     """Вміст `HASH_FILE`, яким він має бути одразу після розкладки."""
-    rows: list[str] = []
-    for rel in marked:
-        canon = TextFile.read(skeleton / rel)
-        blocks = find_blocks(canon.lines, f"кістяк/{rel}")
-        for name, (begin, end) in sorted(blocks.items(), key=lambda kv: kv[1][0]):
-            block_text = "\n".join(canon.lines[begin + 1 : end])
-            rows.append(f"{digest(block_text)}  {rel}#{name}")
-    for rel in whole:
-        rows.append(f"{digest(TextFile.read(skeleton / rel).text)}  {rel}")
-    return HASH_HEADER + "\n".join(rows) + "\n"
+    rows = shared_hashes(skeleton, marked, whole, "кістяк")
+    return HASH_HEADER + "".join(f"{value}  {key}\n" for key, value in rows.items())
+
+
+def hand_edits(name: str, root: Path, skeleton: Path, marked: tuple, whole: tuple) -> list[str]:
+    """Спільне, яке в проєкті відрізняється і від останньої розкладки, і від кістяка: розкладка затре чиюсь правку.
+
+    Сюди ж — власний файл проєкту на шляху, який кістяк зайняв щойно. Без `HASH_FILE` звіряти немає з чим.
+    """
+    if not (root / HASH_FILE).is_file():
+        return []
+    rows = [line for line in TextFile.read(root / HASH_FILE).lines if line and not line.startswith("#")]
+    last = {key: value for value, _, key in (row.partition("  ") for row in rows)}
+    canon = shared_hashes(skeleton, marked, whole, "кістяк")
+    current = shared_hashes(root, marked, whole, name)
+    return [key for key, value in current.items() if value not in (last.get(key), canon.get(key))]
 
 
 def plan_project(name: str, root: Path, skeleton: Path, marked: tuple, whole: tuple) -> list[Change]:
@@ -312,17 +335,19 @@ def run(
     marked: tuple[str, ...] = MARKED_FILES,
     whole: tuple[str, ...] = WHOLE_FILES,
     skip: dict[str, tuple[str, ...]] | None = None,
+    keep_edits: bool = False,
     out=None,
 ) -> int:
     """Основна логіка; `targets` — пари (ім'я для звіту, корінь проєкту).
 
     `skip` — ім'я цілі → цілі файли, яких у неї не кладемо (за замовчуванням `SKIP_FILES`); їх немає й
-    у її файлі хешів.
+    у її файлі хешів. `keep_edits` — не писати нічого, якщо запис затер би правку, зроблену в проєкті руками.
     """
     out = out or sys.stdout
     skip = SKIP_FILES if skip is None else skip
     errors: list[str] = []
     changes: list[Change] = []
+    edits: list[str] = []
     for name, root in targets:
         if not root.is_dir():
             errors.append(f"{name}: немає теки проєкту {root}")
@@ -330,6 +355,7 @@ def run(
         own_whole = tuple(rel for rel in whole if rel not in skip.get(name, ()))
         try:
             changes.extend(plan_project(name, root, skeleton, marked, own_whole))
+            edits.extend(f"{name}: {key}" for key in hand_edits(name, root, skeleton, marked, own_whole))
         except MarkupError as exc:
             errors.append(str(exc))
 
@@ -352,8 +378,16 @@ def run(
         files = ", ".join(c.rel + (" (новий)" if c.old_text is None else "") for c in changes if c.project == project)
         print(f"  {project}: {files}", file=out)
 
+    if edits:
+        print("Змінено в проєкті після останньої розкладки — запис затре цю правку:", file=out)
+        for edit in edits:
+            print(f"  {edit}", file=out)
+
     if not write:
         print("Нічого не записано. Запис — з прапорцем --write.", file=out)
+        return 1
+    if edits and keep_edits:
+        print("Нічого не записано: спершу перенести правку або дозволити її затерти.", file=out)
         return 1
 
     for change in changes:

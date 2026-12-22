@@ -79,7 +79,7 @@ claude plugin marketplace remove ai-stack-wip
 
 | What | Where it comes from |
 |------|---------------------|
-| Rules: `CLAUDE.md`, `dev/docs/` | The skeleton. `sync_skeleton.py` updates the shared ones in your projects |
+| Rules: `CLAUDE.md`, `dev/docs/` | The skeleton. [`sync`](getting-started.md#updating-a-project) updates the shared ones in your projects |
 | Scripts and checks: `finish_item.py`, `run_tests.py`, `tests/` | The skeleton, the same way |
 | Settings in `.claude/settings.json`: environment variables, permissions, model | The skeleton has a file with one variable. It sets no permissions or model: add your own |
 | Status line | `dev/tools/claude_setup/statusline.py` in the project; you switch it on in your own settings, as described at the top of the script |

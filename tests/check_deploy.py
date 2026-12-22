@@ -1,9 +1,8 @@
 """A project deployed from the template works: its own checks and Ruff are green.
 
-Copies the tracked files of this repository to a temporary directory and deploys a sample project there by the steps
-of dev/PROJECT_TEMPLATE/README.md: copy the skeleton, put the overlay of the stack on top, restore the dots in the
-file names, replace the placeholders, fill in the profile, run sync_skeleton.py. Then runs every tests/check_*.py of
-the sample, Ruff, and the tests of the overlay.
+Copies the tracked files of this repository to a temporary directory and deploys a sample project there with the code
+behind `init` (src/stack_cli/cli.py), putting the overlay of the stack on top of the skeleton before the placeholders
+are replaced. Then runs sync_skeleton.py, every tests/check_*.py of the sample, Ruff, and the tests of the overlay.
 
     python tests/check_deploy.py                    # the skeleton alone; needs git and requirements-dev.txt
     python tests/check_deploy.py --stack django     # with an overlay; needs the overlay requirements/development.txt
@@ -15,7 +14,6 @@ The web/ part of the api-spa overlay is Node: see its README.md. Exit code: 0 or
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import shutil
@@ -25,8 +23,10 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from stack_cli import cli  # noqa: E402
+
 TEMPLATE = Path("dev/PROJECT_TEMPLATE")
-DOTTED = ("gitignore", "gitattributes", "dockerignore", "env.example", "dev/tools/gitkeep", "dev/docs/archive/gitkeep")
 ENV = {**os.environ, "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
 OVERLAY_COMMANDS = {
     "": [],
@@ -68,33 +68,14 @@ def apply_overlay(root: Path, project: Path, stack: str) -> None:
 
 def deploy(root: Path, slug: str, stack: str) -> Path:
     project = root / "sites" / slug
-    shutil.copytree(root / TEMPLATE / "skeleton", project)
+    cli.copy_skeleton(root / TEMPLATE, project)
     if stack:
         apply_overlay(root, project, stack)
-    for name in DOTTED:
-        path = project / name
-        path.rename(path.with_name("." + path.name))
-
-    values = {"<project>": slug, "<PROJECT>": slug.upper(), "<uid>": "10005", "<Назва>": "Demo"}
-    values["РРРР-ММ-ДД"] = "2026-01-31"
+    values = cli.placeholders(slug, "Demo", 10005)
     if stack == "django":
         values["webapp"] = slug
-    for path in filter(Path.is_file, project.rglob("*")):
-        raw = path.read_bytes()
-        if b"\0" in raw:
-            continue
-        text = raw.decode("utf-8")
-        for old, new in values.items():
-            text = text.replace(old, new)
-        path.write_bytes(text.encode("utf-8"))
-    # An empty profile field is `...`; a dash means "does not apply".
-    workflow = project / "dev/docs/WORKFLOW.md"
-    text = re.sub(r"^(- [^\n:]+): \.\.\.$", r"\1: —", workflow.read_text(encoding="utf-8"), flags=re.MULTILINE)
-    workflow.write_bytes(text.encode("utf-8"))
-
-    # Puts the shared rules back as they are in the skeleton and records their hashes.
-    config = {"projects": {f"sites/{slug}": "sample"}}
-    (root / TEMPLATE / "sync_projects.json").write_text(json.dumps(config), encoding="utf-8")
+    cli.fill(project, values)
+    cli.register(root / TEMPLATE, f"sites/{slug}", "sample")
     subprocess.run(["git", "init", "-q"], cwd=project, check=True)
     return project
 

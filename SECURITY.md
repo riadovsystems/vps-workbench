@@ -20,12 +20,14 @@ There are no numbered versions yet, so please check the problem against the late
 ## What to report here
 
 - the template and the overlays: code or settings that make a project created from them vulnerable;
-- the scripts in `dev/` and `tests/`;
-- the GitHub Actions workflow;
+- the command line in `src/`, the scripts in `dev/` and `tests/`;
+- the GitHub Actions workflows;
 - a secret or personal data that got into the repository or its history.
 
 ## What the repository already does
 
-- The CI workflow can only read the repository (`contents: read`).
+- The workflows can only read the repository (`contents: read`). The one exception is the last job of the release, which creates
+  the GitHub Release after all the checks.
+- Once a week the pinned dependencies are checked for known vulnerabilities.
 - GitHub Actions are pinned to full commit hashes, and the checkout step does not keep the access token.
 - gitleaks scans the whole history for secrets, not only the last commit. Its download is verified by SHA-256.

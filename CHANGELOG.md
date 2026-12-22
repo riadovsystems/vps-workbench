@@ -7,3 +7,4 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 - First public version: the project skeleton, the Django and FastAPI + Vue overlays, the working rules, the tools and
   the `executor` and `texts` agents.
 - Claude Code plugin 0.1.0: the two agents, the `start-project` skill and the context guard hook.
+- Command line 0.1.0: `init` creates a project, `sync --check` and `sync --write` keep its shared rules up to date.

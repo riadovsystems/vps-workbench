@@ -4,7 +4,7 @@
 
 ## Два види файлів
 
-- **Усе поза `dev/`** (файли README, `docs/`, `tests/`, CI, маніфести плагіна, `skills/`, `hooks/`) живе в цьому
+- **Усе поза `dev/`** (файли README, `docs/`, `src/`, `tests/`, CI, маніфести плагіна, `skills/`, `hooks/`) живе в цьому
   репозиторії. Зміни — звичайним pull request.
 - **`dev/`** (шаблон, правила, інструменти) генерується з приватного джерела, і тут його напряму не правлять. Pull request зі
   зміною в `dev/` усе одно можна відкрити: супровідник перенесе правку в джерело, і вона повернеться з наступним оновленням.
@@ -20,14 +20,19 @@
 python -m pip install -r requirements-dev.txt
 ```
 
-Додайте свої файли через `git add`: `check_deploy.py` копіює лише ті, які git уже відстежує. Потім запустіть:
+Додайте свої файли через `git add`: `check_deploy.py` і `check_cli.py` копіюють лише ті, які git уже відстежує. Потім запустіть:
 
 ```bash
 python -m ruff check .
 python -m ruff format --check .
+python tests/check_release.py
+python -m pytest -q tests
 python tests/check_plugin.py
 python tests/check_deploy.py
+python tests/check_cli.py
 ```
+
+Для `check_cli.py` потрібна мережа, а для його частини про `uvx` — uv.
 
 Якщо змінили оверлей, перевірте і його. Для Django:
 
@@ -47,6 +52,22 @@ python tests/check_deploy.py --stack django
 
 Зміна в агентах, скілі чи хуку доходить до користувачів лише з новою `version` у `.claude-plugin/plugin.json`. Її піднімає
 супровідник для релізу; у pull request залиште як є.
+
+## Версії й релізи
+
+У пакета й плагіна одна версія: `version` у `pyproject.toml` і в `.claude-plugin/plugin.json`. У pull request опишіть зміну в
+`CHANGELOG.md` під `## Unreleased`, вище за релізи (журнал ведеться англійською).
+
+Для релізу супровідник піднімає обидві версії й перетворює `## Unreleased` на `## 1.2.3 - 2026-01-31`. Тег `v1.2.3` на цьому
+коміті запускає `.github/workflows/release.yml`: він звіряє тег, обидві версії й `CHANGELOG.md`, проганяє всі перевірки й лише
+тоді створює GitHub Release із wheel. Та сама звірка до тегу:
+
+```bash
+python tests/check_release.py --tag v1.2.3
+```
+
+`.github/workflows/deps.yml` раз на тиждень шукає вразливості й новіші версії закріплених залежностей. Сам він нічого не міняє.
+Для пакетів Python і GitHub Actions те саме можна запустити руками: `python tests/check_deps.py`.
 
 ## Коміти й тексти
 
