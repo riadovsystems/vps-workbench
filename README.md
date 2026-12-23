@@ -189,7 +189,7 @@ ago makes gitleaks fail.
 
 - **How many agents run at once.** The default is at most two. It was chosen for the $100 Claude plan with two or three conversations open at a time.
   If you have a higher limit or a single conversation, raise it; if you hit the limit quickly, lower it. The rule is the paragraph «Ліміт» in
-  `dev/docs/rules/ORCHESTRATOR.md`. Change it in the template of your clone (`dev/PROJECT_TEMPLATE/skeleton/`) and distribute it with `sync`: the
+  `dev/docs/rules/ORCHESTRATOR.md`. Change it in the template of your clone (`dev/PROJECT_TEMPLATE/skeleton/`) and distribute it with `sync_skeleton.py`: the
   check treats an edit made directly in a project as an error.
 - **`/loop` and parallel branches** are optional. You can do one item per conversation and close each one yourself.
 - **The plugin** is optional: the rules and scripts work without it.
