@@ -1,12 +1,12 @@
 {
-  "name": "ai-stack-wip",
+  "name": "vps-workbench",
   "version": "0.1.0",
   "description": "Agents, a skill and a hook for working on a project with Claude Code one plan item at a time",
   "author": {
-    "name": "ai-stack-wip maintainers"
+    "name": "vps-workbench maintainers"
   },
-  "homepage": "https://github.com/riadovsystems/ai-stack-wip",
-  "repository": "https://github.com/riadovsystems/ai-stack-wip",
+  "homepage": "https://github.com/riadovsystems/vps-workbench",
+  "repository": "https://github.com/riadovsystems/vps-workbench",
   "license": "MIT",
   "agents": [
     "./dev/PROJECT_TEMPLATE/skeleton/.claude/agents/executor.md",

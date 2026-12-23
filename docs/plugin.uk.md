@@ -8,9 +8,9 @@
 
 | Частина | Назва | Що робить |
 |---------|-------|-----------|
-| Агент | `ai-stack-wip:executor` | Виконує рівно один пункт плану. Працює за `CLAUDE.md` і `dev/docs/WORKFLOW.md` проєкту, тож йому потрібен проєкт із шаблону |
-| Агент | `ai-stack-wip:texts` | Пише тексти для публікації; у ньому задано модель Opus і високий рівень зусиль |
-| Скіл | `/ai-stack-wip:start-project` | Створює проєкт із шаблону у вашому клоні за `NEW_START.md`. Запускається, лише коли ви його введете |
+| Агент | `vps-workbench:executor` | Виконує рівно один пункт плану. Працює за `CLAUDE.md` і `dev/docs/WORKFLOW.md` проєкту, тож йому потрібен проєкт із шаблону |
+| Агент | `vps-workbench:texts` | Пише тексти для публікації; у ньому задано модель Opus і високий рівень зусиль |
+| Скіл | `/vps-workbench:start-project` | Створює проєкт із шаблону у вашому клоні за `NEW_START.md`. Запускається, лише коли ви його введете |
 | Хук | `UserPromptSubmit` | Попереджає перед дорогим ходом: контекст понад 300 тис. токенів або пауза понад 60 хвилин при контексті понад 100 тис. Щоб усе одно надіслати, повторіть повідомлення |
 
 Інструкції агентів і попередження хука — українською.
@@ -24,7 +24,7 @@
 Потрібен Claude Code 2.1.275 або новіший. У терміналі:
 
 ```bash
-claude plugin install ai-stack-wip --marketplace riadovsystems/ai-stack-wip
+claude plugin install vps-workbench --marketplace riadovsystems/vps-workbench
 ```
 
 Так плагін ставиться для вас у всіх проєктах. Після цього почніть нову сесію або виконайте `/reload-plugins` у відкритій.
@@ -36,15 +36,15 @@ claude plugin install ai-stack-wip --marketplace riadovsystems/ai-stack-wip
 ```json
 {
   "extraKnownMarketplaces": {
-    "ai-stack-wip": {
+    "vps-workbench": {
       "source": {
         "source": "github",
-        "repo": "riadovsystems/ai-stack-wip"
+        "repo": "riadovsystems/vps-workbench"
       }
     }
   },
   "enabledPlugins": {
-    "ai-stack-wip@ai-stack-wip": true
+    "vps-workbench@vps-workbench": true
   }
 }
 ```
@@ -52,14 +52,14 @@ claude plugin install ai-stack-wip --marketplace riadovsystems/ai-stack-wip
 Файл вмикає плагін, але не ставить його. На кожній машині один раз виконайте в теці проєкту:
 
 ```bash
-claude plugin install ai-stack-wip --marketplace riadovsystems/ai-stack-wip --scope project
+claude plugin install vps-workbench --marketplace riadovsystems/vps-workbench --scope project
 ```
 
 ## Як оновити
 
 ```bash
-claude plugin marketplace update ai-stack-wip
-claude plugin update ai-stack-wip@ai-stack-wip
+claude plugin marketplace update vps-workbench
+claude plugin update vps-workbench@vps-workbench
 ```
 
 Потім почніть нову сесію або виконайте `/reload-plugins`. Потрібні обидві команди: одразу після іншого оновлення друга сама може
@@ -71,8 +71,8 @@ claude plugin update ai-stack-wip@ai-stack-wip
 ## Як видалити
 
 ```bash
-claude plugin uninstall ai-stack-wip@ai-stack-wip
-claude plugin marketplace remove ai-stack-wip
+claude plugin uninstall vps-workbench@vps-workbench
+claude plugin marketplace remove vps-workbench
 ```
 
 ## Чого в плагіні немає

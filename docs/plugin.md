@@ -8,9 +8,9 @@ This repository is also a Claude Code plugin. The plugin is optional: a project 
 
 | Part | Name | What it does |
 |------|------|--------------|
-| Agent | `ai-stack-wip:executor` | Does exactly one plan item. It works by the project's `CLAUDE.md` and `dev/docs/WORKFLOW.md`, so it needs a project from the template |
-| Agent | `ai-stack-wip:texts` | Writes texts for publication; set to the Opus model with high effort |
-| Skill | `/ai-stack-wip:start-project` | Creates a project from the template in your clone, following `NEW_START.md`. Runs only when you type it |
+| Agent | `vps-workbench:executor` | Does exactly one plan item. It works by the project's `CLAUDE.md` and `dev/docs/WORKFLOW.md`, so it needs a project from the template |
+| Agent | `vps-workbench:texts` | Writes texts for publication; set to the Opus model with high effort |
+| Skill | `/vps-workbench:start-project` | Creates a project from the template in your clone, following `NEW_START.md`. Runs only when you type it |
 | Hook | `UserPromptSubmit` | Warns before an expensive turn: a context over 300,000 tokens, or a pause of more than 60 minutes with a context over 100,000. Send the message again to let it through |
 
 The agents' instructions and the hook's warning are in Ukrainian.
@@ -24,7 +24,7 @@ message still goes through and Claude Code shows a hook error. To switch the hoo
 You need Claude Code 2.1.275 or later. In a terminal:
 
 ```bash
-claude plugin install ai-stack-wip --marketplace riadovsystems/ai-stack-wip
+claude plugin install vps-workbench --marketplace riadovsystems/vps-workbench
 ```
 
 This installs the plugin for you in all projects. Start a new session afterwards, or run `/reload-plugins` in an open one.
@@ -36,15 +36,15 @@ Put this into the project's `.claude/settings.json`, next to what is already the
 ```json
 {
   "extraKnownMarketplaces": {
-    "ai-stack-wip": {
+    "vps-workbench": {
       "source": {
         "source": "github",
-        "repo": "riadovsystems/ai-stack-wip"
+        "repo": "riadovsystems/vps-workbench"
       }
     }
   },
   "enabledPlugins": {
-    "ai-stack-wip@ai-stack-wip": true
+    "vps-workbench@vps-workbench": true
   }
 }
 ```
@@ -52,14 +52,14 @@ Put this into the project's `.claude/settings.json`, next to what is already the
 The file switches the plugin on but does not install it. On each machine, run this once in the project's directory:
 
 ```bash
-claude plugin install ai-stack-wip --marketplace riadovsystems/ai-stack-wip --scope project
+claude plugin install vps-workbench --marketplace riadovsystems/vps-workbench --scope project
 ```
 
 ## Update
 
 ```bash
-claude plugin marketplace update ai-stack-wip
-claude plugin update ai-stack-wip@ai-stack-wip
+claude plugin marketplace update vps-workbench
+claude plugin update vps-workbench@vps-workbench
 ```
 
 Then start a new session or run `/reload-plugins`. Run both commands: right after another update, the second one alone may not
@@ -71,8 +71,8 @@ Claude Code does not update plugins from third-party marketplaces on its own by 
 ## Remove
 
 ```bash
-claude plugin uninstall ai-stack-wip@ai-stack-wip
-claude plugin marketplace remove ai-stack-wip
+claude plugin uninstall vps-workbench@vps-workbench
+claude plugin marketplace remove vps-workbench
 ```
 
 ## What the plugin does not bring

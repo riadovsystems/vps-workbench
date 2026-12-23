@@ -3,7 +3,7 @@ requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ai-stack-wip"
+name = "vps-workbench"
 # The same number as in .claude-plugin/plugin.json: tests/check_release.py compares them.
 version = "0.1.0"
 description = "Create a project for step-by-step work with Claude Code and keep its shared rules up to date"
@@ -11,7 +11,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-authors = [{ name = "ai-stack-wip maintainers" }]
+authors = [{ name = "vps-workbench maintainers" }]
 classifiers = [
     # PyPI refuses packages with this classifier. Remove it when publishing there is decided.
     "Private :: Do Not Upload",
@@ -21,11 +21,11 @@ classifiers = [
 ]
 
 [project.scripts]
-ai-stack-wip = "stack_cli.cli:main"
+vps-workbench = "stack_cli.cli:main"
 
 [project.urls]
-Source = "https://github.com/riadovsystems/ai-stack-wip"
-Changelog = "https://github.com/riadovsystems/ai-stack-wip/blob/main/CHANGELOG.md"
+Source = "https://github.com/riadovsystems/vps-workbench"
+Changelog = "https://github.com/riadovsystems/vps-workbench/blob/main/CHANGELOG.md"
 
 # The template goes into the package as it is. The overlays do not: `init` does not use them.
 [tool.hatch.build.targets.wheel]

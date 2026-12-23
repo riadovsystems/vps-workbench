@@ -5,7 +5,7 @@
 ## Як повідомити про вразливість
 
 Будь ласка, не відкривайте публічний issue чи pull request. Надішліть приватне повідомлення через GitHub:
-[повідомити про вразливість](https://github.com/riadovsystems/ai-stack-wip/security/advisories/new).
+[повідомити про вразливість](https://github.com/riadovsystems/vps-workbench/security/advisories/new).
 
 Добре, якщо в повідомленні є:
 

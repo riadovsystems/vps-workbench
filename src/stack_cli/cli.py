@@ -1,8 +1,8 @@
 """Create a project from the template and keep its shared rules up to date.
 
-    ai-stack-wip init demo_app          # a new project in ./demo_app
-    ai-stack-wip sync --check           # in a project: what differs from the template; writes nothing
-    ai-stack-wip sync --write           # update the shared rules; never overwrites a manual edit without --force
+    vps-workbench init demo_app          # a new project in ./demo_app
+    vps-workbench sync --check           # in a project: what differs from the template; writes nothing
+    vps-workbench sync --write           # update the shared rules; never overwrites a manual edit without --force
 
 The template travels inside the package. A project that lives in a clone of the repository, in `sites/` or `bots/`, uses
 the template of that clone instead: its owner may have changed the rules there. In a clone nothing has to be installed:
@@ -31,7 +31,7 @@ from importlib import metadata
 from pathlib import Path
 from types import ModuleType
 
-NAME = "ai-stack-wip"
+NAME = "vps-workbench"
 HERE = Path(__file__).resolve().parent
 IN_REPOSITORY = Path("dev/PROJECT_TEMPLATE")
 GROUPS = ("sites", "bots")

@@ -5,7 +5,7 @@ English | [Українська](SECURITY.uk.md)
 ## Reporting a vulnerability
 
 Please do not open a public issue or pull request. Send a private report through GitHub:
-[report a vulnerability](https://github.com/riadovsystems/ai-stack-wip/security/advisories/new).
+[report a vulnerability](https://github.com/riadovsystems/vps-workbench/security/advisories/new).
 
 It helps if the report says:
 

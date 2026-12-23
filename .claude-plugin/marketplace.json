@@ -1,12 +1,12 @@
 {
-  "name": "ai-stack-wip",
-  "description": "The Claude Code plugin of the ai-stack-wip project template",
+  "name": "vps-workbench",
+  "description": "The Claude Code plugin of the vps-workbench project template",
   "owner": {
-    "name": "ai-stack-wip maintainers"
+    "name": "vps-workbench maintainers"
   },
   "plugins": [
     {
-      "name": "ai-stack-wip",
+      "name": "vps-workbench",
       "source": "./"
     }
   ]

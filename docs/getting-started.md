@@ -34,7 +34,7 @@ took from half a minute to a minute and a quarter. The check of `ui_check.py` re
 installed.
 
 **Without uv** any tool that installs a Python package from git will do, for example
-`python -m pip install git+https://github.com/riadovsystems/ai-stack-wip`. Then the command is just `ai-stack-wip init demo_app`.
+`python -m pip install git+https://github.com/riadovsystems/vps-workbench`. Then the command is just `vps-workbench init demo_app`.
 
 ## What to fill in next
 
@@ -58,8 +58,8 @@ shared, and `check_docs_process.py` fails if it was changed by hand.
 a whole. Run it in the project or name its directory at the end of the command.
 
 ```bash
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --check
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --write
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench sync --check
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench sync --write
 ```
 
 - `--check` prints the differences and writes nothing. The exit code is 1 if there are any, so it also works in CI.

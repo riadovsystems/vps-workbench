@@ -1,4 +1,4 @@
-# ai-stack-wip
+# vps-workbench
 
 [English](README.md) | Українська
 
@@ -19,7 +19,7 @@
   всередині. Там можна змінити спільні правила для всіх проєктів, узяти оверлей і доручити старт Claude Code.
 
 ```text
-ai-stack-wip/             ваш клон, «стек»
+vps-workbench/             ваш клон, «стек»
   dev/PROJECT_TEMPLATE/   шаблон: кістяк, оверлеї, скрипт оновлення спільних правил
   sites/<назва>/          ваші проєкти: сайти, вебзастосунки, API
   bots/<назва>/           ваші проєкти: боти
@@ -61,7 +61,7 @@ ai-stack-wip/             ваш клон, «стек»
 Ці команди створюють проєкт `demo_app` у поточній теці й запускають його перевірки. Це займає близько двох хвилин.
 
 ```bash
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip init demo_app
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench init demo_app
 cd demo_app
 git add -A
 git commit -m "Project from the template"
@@ -87,7 +87,7 @@ OK тести (--all): 6 з 6
 Подивіться в проєкті, що відтоді змінилося в шаблоні:
 
 ```bash
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --check
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench sync --check
 ```
 
 Якщо згодні, запустіть ту саму команду з `--write` замість `--check`, потім перевірки, і зробіть коміт.
@@ -95,8 +95,8 @@ uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync -
 ### У клоні
 
 ```bash
-git clone https://github.com/riadovsystems/ai-stack-wip
-cd ai-stack-wip
+git clone https://github.com/riadovsystems/vps-workbench
+cd vps-workbench
 python -m pip install -r requirements-dev.txt
 python src/stack_cli/cli.py init sites/demo_app
 ```

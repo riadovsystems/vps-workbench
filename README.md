@@ -1,4 +1,4 @@
-# ai-stack-wip
+# vps-workbench
 
 English | [Українська](README.uk.md)
 
@@ -21,7 +21,7 @@ There are two ways to use it:
   it. There you can change the shared rules for all of them, use the overlays and let Claude Code set a project up.
 
 ```text
-ai-stack-wip/             your clone, "the stack"
+vps-workbench/             your clone, "the stack"
   dev/PROJECT_TEMPLATE/   the template: skeleton, overlays, the script that updates shared rules
   sites/<name>/           your projects: sites, web apps, APIs
   bots/<name>/            your projects: bots
@@ -63,7 +63,7 @@ A person who runs one or several projects with Claude Code and wants the same or
 These commands create a project called `demo_app` in the current directory and run its checks. They take about two minutes.
 
 ```bash
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip init demo_app
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench init demo_app
 cd demo_app
 git add -A
 git commit -m "Project from the template"
@@ -89,7 +89,7 @@ What `init` does, how to add an overlay and what to fill in next: [Getting start
 In the project, look at what has changed in the template since:
 
 ```bash
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --check
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench sync --check
 ```
 
 If you agree, run the same command with `--write` instead of `--check`, then run the checks and commit.
@@ -97,8 +97,8 @@ If you agree, run the same command with `--write` instead of `--check`, then run
 ### In a clone
 
 ```bash
-git clone https://github.com/riadovsystems/ai-stack-wip
-cd ai-stack-wip
+git clone https://github.com/riadovsystems/vps-workbench
+cd vps-workbench
 python -m pip install -r requirements-dev.txt
 python src/stack_cli/cli.py init sites/demo_app
 ```

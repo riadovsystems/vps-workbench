@@ -33,7 +33,7 @@
 від пів хвилини до хвилини з чвертю. Перевірка `ui_check.py` пише SKIP, якщо Playwright із Chromium не встановлено.
 
 **Без uv** підійде будь-який інструмент, що ставить Python-пакет із git, наприклад
-`python -m pip install git+https://github.com/riadovsystems/ai-stack-wip`. Далі команда — просто `ai-stack-wip init demo_app`.
+`python -m pip install git+https://github.com/riadovsystems/vps-workbench`. Далі команда — просто `vps-workbench init demo_app`.
 
 ## Що заповнити далі
 
@@ -57,8 +57,8 @@
 або допишіть теку проєкту в кінці команди.
 
 ```bash
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --check
-uvx --from git+https://github.com/riadovsystems/ai-stack-wip ai-stack-wip sync --write
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench sync --check
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench sync --write
 ```
 
 - `--check` показує різницю й нічого не записує. Якщо вона є, код виходу — 1, тож команда годиться і для CI.
