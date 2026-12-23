@@ -185,6 +185,15 @@ ago makes gitleaks fail.
 - the layout check in a clean environment: without Chromium its test reports SKIP;
 - agents other than Claude Code.
 
+## What you can change
+
+- **How many agents run at once.** The default is at most two. It was chosen for the $100 Claude plan with two or three conversations open at a time.
+  If you have a higher limit or a single conversation, raise it; if you hit the limit quickly, lower it. The rule is the paragraph «Ліміт» in
+  `dev/docs/rules/ORCHESTRATOR.md`. Change it in the template of your clone (`dev/PROJECT_TEMPLATE/skeleton/`) and distribute it with `sync`: the
+  check treats an edit made directly in a project as an error.
+- **`/loop` and parallel branches** are optional. You can do one item per conversation and close each one yourself.
+- **The plugin** is optional: the rules and scripts work without it.
+
 ## Limits
 
 - **Deployment needs your own infrastructure.** The sample `docker-compose.yml` expects an external Docker network
