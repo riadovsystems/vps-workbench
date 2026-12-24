@@ -27,7 +27,7 @@ OK   check_docs_process: ... звірено з розкладкою — 31
 OK тести (--all): 8 з 8
 ```
 
-Клон дає більше: спільні правила можна змінити для всіх проєктів одразу, і є оверлеї зі стартовим кодом.
+Клон дає більше: спільні правила можна змінити для всіх проєктів одразу, і сервер теж там.
 
 ## Що роблять команди
 
@@ -119,33 +119,30 @@ uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench sync
 
 Як виглядає закриття пункту — [один цикл докладно](example-cycle.uk.md).
 
-## Як додати оверлей
+## Стартовий код
 
-Оверлей — це файли, що кладуться поверх кістяка й дають мінімальний робочий код:
+Сам `init` дає правила й перевірки. З `--stack` він додає ще й мінімальний робочий код — оверлей поверх кістяка:
 
-- `dev/PROJECT_TEMPLATE/stacks/django/`: Django, шаблони, htmx;
-- `dev/PROJECT_TEMPLATE/stacks/api-spa/`: FastAPI, Vite, Vue 3, TypeScript.
+| `--stack` | Що це | Докладно |
+|-----------|-------|----------|
+| `django` | Django, шаблони, htmx, PostgreSQL | `dev/PROJECT_TEMPLATE/stacks/django/README.md` |
+| `api-spa` | FastAPI, Vite, Vue 3, TypeScript | `dev/PROJECT_TEMPLATE/stacks/api-spa/README.md` |
 
-`init` оверлею не додає. Створіть проєкт у клоні, а далі йдіть за `README.md` оверлею; копію кістяка, з якої він починає, вже
-зроблено. У файлах оверлею ті самі плейсхолдери: дайте їм ті самі значення. Коли який стек брати — у
-`dev/PROJECT_TEMPLATE/STACKS.md`.
-
-Щоб спершу подивитися на готовий зразок, розгорніть його в порожню теку. Для Django:
+У клоні, для магазину на Django:
 
 ```bash
-python -m pip install -r dev/PROJECT_TEMPLATE/stacks/django/requirements/development.txt
-python tests/check_deploy.py --stack django --keep DIR
+python src/stack_cli/cli.py init sites/my_shop --stack django --title "My shop" --uid 10006
 ```
 
-Замість `DIR` — ваш шлях. Скрипт створить там невелику копію стека з проєктом `sites/demo_app` і запустить його перевірки. Для
-другого оверлею замініть `django` на `api-spa` в обох командах.
+Коли який стек брати — у `dev/PROJECT_TEMPLATE/STACKS.md`.
 
 ## Як поставити проєкт на сервер
 
-Потрібні запущений [стек](server.uk.md) і код, який стартує: в оверлеї він є, у самому кістяку — ні. На сервері проєкт лежить у
-`sites/my_shop`, склонований туди з власного репозиторію. У теці стека:
+Потрібні запущений [стек](server.uk.md) і проєкт із кодом, наприклад зі `--stack django`. На сервері він лежить у `sites/my_shop`,
+склонований туди з власного репозиторію. У теці стека:
 
-1. Створіть налаштування проєкту й впишіть те, що йому потрібно:
+1. Створіть налаштування проєкту й впишіть те, що йому потрібно. Для Django це три останні рядки: випадковий `DJANGO_SECRET_KEY`
+   (`openssl rand -hex 32`), `DJANGO_ALLOWED_HOSTS=shop.example.com,localhost` і `DJANGO_CSRF_TRUSTED_ORIGINS=https://shop.example.com`.
 
    ```bash
    cp sites/my_shop/.env.example sites/my_shop/.env
@@ -163,14 +160,29 @@ python tests/check_deploy.py --stack django --keep DIR
    docker compose -f sites/my_shop/docker/docker-compose.yml up -d --build
    ```
 
-4. Дайте йому адресу. Оверлеї слухають порт 8000:
+4. Для Django: створіть таблиці, зберіть статику й заведіть адміністратора. Перші дві команди повторюйте після оновлення проєкту.
+
+   ```bash
+   docker compose -f sites/my_shop/docker/docker-compose.yml run --rm my_shop-app python manage.py migrate
+   docker compose -f sites/my_shop/docker/docker-compose.yml run --rm my_shop-app python manage.py collectstatic --noinput
+   docker compose -f sites/my_shop/docker/docker-compose.yml run --rm my_shop-app python manage.py createsuperuser
+   ```
+
+5. Дайте йому адресу. Обидва варіанти стартового коду слухають порт 8000:
 
    ```bash
    python3 scripts/stack.py site my_shop shop.example.com --type proxy --to http://my_shop-app:8000
    ```
 
-Далі — сертифікат, як для [будь-якого сайту](server.uk.md#4-додати-сайт). Проєкту на Django потрібні ще змінні `DJANGO_*` і міграції: про це в
-`README.md` оверлею. Щоб дізнатися, коли проєкт перестане відповідати, додайте його в [монітор](notifications.uk.md#монітор).
+6. Для Django: нехай статику віддає nginx, інакше адмінка буде без стилів. Розкоментуйте `../data/my_shop/static` у томах `nginx` у
+   `docker/compose.yml` і `location /static/` у `docker/nginx/conf.d/my_shop.conf`, потім:
+
+   ```bash
+   python3 scripts/stack.py up
+   ```
+
+Далі — сертифікат, як для [будь-якого сайту](server.uk.md#4-додати-сайт). Поки https немає, увійти в Django не вийде: його cookie ходять лише через
+https. Щоб дізнатися, коли проєкт перестане відповідати, додайте його в [монітор](notifications.uk.md#монітор).
 
 ## Як змінити правило в усіх проєктах клону
 
@@ -232,11 +244,12 @@ python tests/check_deploy.py --stack django
 | Зразок з оверлеєм `api-spa`: те саме, pytest | OK (3.15) | OK (3.15) |
 | Фронтенд `api-spa`: ESLint, типи, 3 тести, збірка | не запускали | OK (Node 24.22.3) |
 | CLI з wheel: `init`, 8 перевірок проєкту, `sync` застарілого й зміненого руками файла | OK (3.15) | OK (3.12, 3.15) |
+| [Проєкт на Django на сервері](#як-поставити-проєкт-на-сервер), за командами цієї сторінки: база, адреса, статика, вхід, повідомлення у фейковий Telegram, бекап і відновлення; `python tests/live_project.py`, 2026-12-24 | OK | OK |
 | Команди без клону й у клоні, дослівно | OK (3.15, PowerShell) | OK (3.15) |
 | Пошук секретів по всій історії, gitleaks 8.30.1 | OK | OK |
 
-Репозиторію на GitHub ще не було, тож замість його адреси команди отримували локальну git-копію. Для обох оверлеїв образ Docker збирається, а
-`docker compose config` проходить.
+Репозиторію на GitHub ще не було, тож замість його адреси команди отримували локальну git-копію. Образ Docker для
+`api-spa` зібрано й відкрито через nginx 2026-12-24: сторінка й api відповідають.
 
 Самі перевірки теж перевірено: зіпсоване правило в кістяку валить `check_deploy.py`, а токен у давно видаленому файлі — gitleaks.
 

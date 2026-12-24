@@ -42,9 +42,12 @@ stacks/api-spa/
 
 ## Як застосувати оверлей
 
+У клоні це робить одна команда: `python src/stack_cli/cli.py init sites/<project> --stack api-spa`. Вручну лишаються кроки
+4–6. Нижче — усе покроково.
+
 1. Скопіювати `skeleton/` у теку проєкту, потім вміст цього оверлею **поверх** тієї самої
    теки — `pyproject.toml`, `docker/Dockerfile`, `docker/docker-compose.yml` кістяка
-   замінюються цілком.
+   замінюються цілком. `README.md` оверлею не копіювати: він про оверлей, а не про проєкт.
 2. Замінити `<project>` (слаг) і `<uid>` (вільний UID зі `stack/README.md`) в
    `docker/Dockerfile` і `docker/docker-compose.yml` — до підстановки
    `docker compose config --quiet` на плейсхолдерах закономірно падає (не помилка оверлею).

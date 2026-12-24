@@ -152,7 +152,7 @@ def commands(script: str) -> list[tuple[str, str]]:
         text = read(rel)
         lines = [line for _, _, block in FENCE.findall(text) for line in block.splitlines()]
         for line in [*lines, *CODE.findall(FENCE.sub("", text))]:
-            if line == "manage.py check":  # of Django
+            if line == "manage.py check" or "python manage.py " in line:  # of Django
                 continue
             if match := re.search(rf"(?:^|[\s/]){re.escape(script)} ([^\"|#]+)", line):
                 found.append((rel, match[1].strip()))

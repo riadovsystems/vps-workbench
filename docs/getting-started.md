@@ -27,7 +27,7 @@ OK   check_docs_process: ... звірено з розкладкою — 31
 OK тести (--all): 8 з 8
 ```
 
-A clone gives more: the shared rules can be changed for all your projects at once, and there are overlays with starter code.
+A clone gives more: the shared rules can be changed for all your projects at once, and the server is there too.
 
 ## What the commands do
 
@@ -122,33 +122,30 @@ In English: "Read `NEW_PLAN.md` and make a plan from this list". By that instruc
 
 What closing an item looks like: [One cycle in detail](example-cycle.md).
 
-## Adding an overlay
+## Starter code
 
-An overlay is a set of files that goes on top of the skeleton and brings minimal working code:
+`init` alone gives rules and checks. With `--stack` it also adds minimal working code, an overlay on top of the skeleton:
 
-- `dev/PROJECT_TEMPLATE/stacks/django/`: Django, templates, htmx;
-- `dev/PROJECT_TEMPLATE/stacks/api-spa/`: FastAPI, Vite, Vue 3, TypeScript.
+| `--stack` | What it is | About it, in Ukrainian |
+|-----------|------------|------------------------|
+| `django` | Django, templates, htmx, PostgreSQL | `dev/PROJECT_TEMPLATE/stacks/django/README.md` |
+| `api-spa` | FastAPI, Vite, Vue 3, TypeScript | `dev/PROJECT_TEMPLATE/stacks/api-spa/README.md` |
 
-`init` does not add an overlay. Create the project in your clone, then follow the overlay's `README.md` (in Ukrainian); copying
-the skeleton, which it starts with, is already done. The overlay's files have the same placeholders: give them the same values.
-When to choose which stack is in `dev/PROJECT_TEMPLATE/STACKS.md`.
-
-To look at a finished sample first, deploy one into an empty directory. For Django:
+In your clone, for a shop in Django:
 
 ```bash
-python -m pip install -r dev/PROJECT_TEMPLATE/stacks/django/requirements/development.txt
-python tests/check_deploy.py --stack django --keep DIR
+python src/stack_cli/cli.py init sites/my_shop --stack django --title "My shop" --uid 10006
 ```
 
-Replace `DIR` with your path. The script creates a small copy of the stack there with the project `sites/demo_app` and runs
-its checks. For the other overlay, use `api-spa` instead of `django` in both commands.
+When to choose which stack is in `dev/PROJECT_TEMPLATE/STACKS.md`.
 
 ## Putting a project on the server
 
-You need a running [stack](server.md) and code that starts: an overlay has it, the bare skeleton does not. On the server the project is in
-`sites/my_shop`, cloned there from its own repository. In the directory of the stack:
+You need a running [stack](server.md) and a project with code, for example with `--stack django`. On the server it is in `sites/my_shop`, cloned
+there from its own repository. In the directory of the stack:
 
-1. Make the settings of the project and fill in what it needs:
+1. Make the settings of the project and fill in what it needs. For Django these are the last three lines: a random `DJANGO_SECRET_KEY`
+   (`openssl rand -hex 32`), `DJANGO_ALLOWED_HOSTS=shop.example.com,localhost` and `DJANGO_CSRF_TRUSTED_ORIGINS=https://shop.example.com`.
 
    ```bash
    cp sites/my_shop/.env.example sites/my_shop/.env
@@ -166,14 +163,29 @@ You need a running [stack](server.md) and code that starts: an overlay has it, t
    docker compose -f sites/my_shop/docker/docker-compose.yml up -d --build
    ```
 
-4. Give it an address. The overlays listen on port 8000:
+4. For Django: make the tables, collect the static files and make an administrator. Repeat the first two after an update of the project.
+
+   ```bash
+   docker compose -f sites/my_shop/docker/docker-compose.yml run --rm my_shop-app python manage.py migrate
+   docker compose -f sites/my_shop/docker/docker-compose.yml run --rm my_shop-app python manage.py collectstatic --noinput
+   docker compose -f sites/my_shop/docker/docker-compose.yml run --rm my_shop-app python manage.py createsuperuser
+   ```
+
+5. Give it an address. Both kinds of starter code listen on port 8000:
 
    ```bash
    python3 scripts/stack.py site my_shop shop.example.com --type proxy --to http://my_shop-app:8000
    ```
 
-Then comes the certificate, as for [any site](server.md#4-add-a-site). A Django project also needs its settings `DJANGO_*` and its migrations: see the
-`README.md` of the overlay. To hear when the project stops answering, add it to [the monitor](notifications.md#the-monitor).
+6. For Django: let nginx give out the static files, otherwise the admin panel has no styles. Uncomment `../data/my_shop/static` in the volumes of
+   `nginx` in `docker/compose.yml` and `location /static/` in `docker/nginx/conf.d/my_shop.conf`, then:
+
+   ```bash
+   python3 scripts/stack.py up
+   ```
+
+Then comes the certificate, as for [any site](server.md#4-add-a-site). Until there is https, nobody can sign in to Django: its cookies go only over
+https. To hear when the project stops answering, add it to [the monitor](notifications.md#the-monitor).
 
 ## Changing a rule in all projects of a clone
 
@@ -235,11 +247,12 @@ were repeated on 2026-12-24.
 | A sample with `api-spa`: the same, plus pytest | OK (3.15) | OK (3.15) |
 | The browser part of `api-spa`: ESLint, types, 3 tests, build | not run | OK (Node 24.22.3) |
 | The command line from a wheel: `init`, the project's 8 checks, `sync` of an outdated and of an edited file | OK (3.15) | OK (3.12, 3.15) |
+| [A Django project on the server](#putting-a-project-on-the-server), by the commands of this page: database, address, static files, signing in, a message to a fake Telegram, backup and restore; `python tests/live_project.py`, 2026-12-24 | OK | OK |
 | The commands without a clone and in a clone, as written | OK (3.15, PowerShell) | OK (3.15) |
 | Secret scan of the whole history, gitleaks 8.30.1 | OK | OK |
 
-The repository was not on GitHub yet, so the commands with its address ran against a local git copy in its place. For both overlays the Docker
-image builds and `docker compose config` passes.
+The repository was not on GitHub yet, so the commands with its address ran against a local git copy in its place. The Docker
+image of `api-spa` was built and opened through nginx on 2026-12-24: the page and the api answer.
 
 The checks were tested too: a broken rule in the skeleton makes `check_deploy.py` fail, and a token in a file deleted long ago makes gitleaks fail.
 

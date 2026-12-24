@@ -82,7 +82,7 @@ python dev/tools/run_tests.py --all
 ```
 
 The last line should be `OK тести (--all): 8 з 8`: all eight checks have passed. The project has rules, an empty queue and checks, but no code
-of an application yet.
+of an application yet: for that add `--stack django` or `--stack api-spa` to `init`.
 
 Or open Claude Code in the root of the clone and describe what you want:
 
@@ -113,6 +113,7 @@ Claude Code permissions enforce it.
 | Backups | 2026-12-24, on Windows 11 and Linux: the stack was deleted and restored from the copies | [Backup](docs/backup.md#what-has-been-checked) |
 | Notifications | 2026-12-24, on Windows 11, with a fake Telegram | [Notifications](docs/notifications.md#what-has-been-checked) |
 | Project template, command line | 2026-12-22 and 2026-12-24, on Windows 11 and Linux | [Getting started](docs/getting-started.md#what-has-been-checked) |
+| The way of a Django project: database, address, notification, backup, restore | 2026-12-24, on Windows 11 and Linux, with a fake Telegram | [Getting started](docs/getting-started.md#what-has-been-checked) |
 | Plugin | 2026-12-22, on Windows 11 and Linux, with a stand-in for the model | [Plugin](docs/plugin.md#what-has-been-checked) |
 | Auditors, statistics | their tests on made-up data | [Auditors](docs/auditors.md#what-has-been-checked), [Statistics](docs/seo.md#what-has-been-checked) |
 

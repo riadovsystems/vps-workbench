@@ -1,7 +1,7 @@
 """The command line, installed the way a user gets it, creates a working project and keeps its rules up to date.
 
 Works on a temporary git copy of the tracked files of this repository:
-- the wheel carries the whole skeleton and nothing else of the template;
+- the wheel carries the whole skeleton and the overlays, and nothing else of the template;
 - installed into an empty virtual environment, `init` creates a project whose own tests/ are green;
 - after the template moved on, `sync --check` names the outdated file and writes nothing, `sync --write` updates it and
   leaves the part of the project alone;
@@ -70,8 +70,8 @@ def check_wheel(repo: Path, wheel: Path) -> None:
     prefix = "stack_cli/template/"
     with zipfile.ZipFile(wheel) as archive:
         packed = {name.removeprefix(prefix): archive.read(name) for name in archive.namelist() if prefix in name}
-    source = snapshot(repo / TEMPLATE / "skeleton")
-    want = {f"skeleton/{rel}": raw for rel, raw in source.items()}
+    parts = ("skeleton", "stacks")
+    want = {f"{part}/{rel}": raw for part in parts for rel, raw in snapshot(repo / TEMPLATE / part).items()}
     want["sync_skeleton.py"] = (repo / TEMPLATE / "sync_skeleton.py").read_bytes()
     differ = sorted(rel for rel in {*want, *packed} if want.get(rel) != packed.get(rel))
     check(not differ, f"the template in the wheel differs from the repository: {differ}")
@@ -176,6 +176,9 @@ def main() -> int:
         run([sys.executable, "-m", "pip", "--python", env / python, "install", "-q", "--no-index", wheel], tmp)
         run([env / command, "init", "demo_app"], work)
         check_project(work / "demo_app")
+        for stack, code in (("django", "with_code/settings/base.py"), ("api-spa", "app/main.py")):
+            run([env / command, "init", f"{stack}/with_code", "--stack", stack], work)
+            check((work / stack / "with_code" / code).is_file(), f"--stack {stack}: no {code}")
         check_refusals(env / command, work)
         template = next(env.rglob("stack_cli/template"))
         check_sync(env / command, work / "demo_app", template)

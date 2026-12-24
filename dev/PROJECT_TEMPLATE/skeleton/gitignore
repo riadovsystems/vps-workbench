@@ -36,6 +36,9 @@ logs/**/*.log
 storage/**
 !storage/**/
 !storage/**/.gitkeep
+# Django: зібрана статика й завантажені файли
+/staticfiles/
+/mediafiles/
 
 # === Дампи БД ===
 *.dump

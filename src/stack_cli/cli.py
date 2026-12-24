@@ -1,6 +1,7 @@
 """Create a project from the template and keep its shared rules up to date.
 
     vps-workbench init demo_app          # a new project in ./demo_app
+    vps-workbench init demo_app --stack django    # the same with starter code
     vps-workbench sync --check           # in a project: what differs from the template; writes nothing
     vps-workbench sync --write           # update the shared rules; never overwrites a manual edit without --force
 
@@ -38,6 +39,8 @@ IN_REPOSITORY = Path("dev/PROJECT_TEMPLATE")
 GROUPS = ("sites", "bots")
 # Stored without the dot: a real .gitignore inside dev/ would act on the repository of the template itself.
 DOTTED = ("gitignore", "gitattributes", "dockerignore", "env.example", "dev/tools/gitkeep", "dev/docs/archive/gitkeep")
+STACKS = ("django", "api-spa")
+DJANGO_PACKAGE = "webapp"  # the package of settings in the overlay; in a project it has the name of the project
 CACHES = ("__pycache__", ".pytest_cache", ".ruff_cache")
 SLUG = re.compile(r"[a-z][a-z0-9_]*")
 
@@ -73,6 +76,26 @@ def copy_skeleton(template: Path, project: Path) -> None:
     for name in DOTTED:
         path = project / name
         path.rename(path.with_name(f".{path.name}"))
+
+
+def copy_overlay(template: Path, project: Path, stack: str) -> None:
+    """Starter code on top of the skeleton: what has the same name is replaced, `env.example` is added to the end."""
+    source = template / "stacks" / stack
+    # The README describes the overlay, not the project
+    skip = shutil.ignore_patterns(*CACHES, "node_modules", "dist")
+    ignore = lambda folder, names: {  # noqa: E731
+        *skip(folder, names),
+        *({"README.md", "env.example"} if Path(folder) == source else ()),
+    }
+    shutil.copytree(source, project, dirs_exist_ok=True, ignore=ignore)
+    (project / "requirements.txt").unlink()  # the overlay has requirements/
+    if (source / "env.example").is_file():
+        example = project / ".env.example"
+        example.write_bytes(example.read_bytes() + (source / "env.example").read_bytes())
+    for path in [path for path in project.rglob("gitkeep") if path.is_file()]:
+        path.rename(path.with_name(".gitkeep"))
+    if (project / DJANGO_PACKAGE).is_dir():
+        (project / DJANGO_PACKAGE).rename(project / project.name)
 
 
 def fill(project: Path, values: dict[str, str]) -> None:
@@ -114,7 +137,7 @@ def project_name(project: Path, clone: Path | None) -> str:
     return project.relative_to(clone).as_posix() if clone else project.name
 
 
-def init(project: Path, title: str, uid: int) -> int:
+def init(project: Path, title: str, uid: int, stack: str = "") -> int:
     if not SLUG.fullmatch(project.name):
         raise CliError(f"{project.name}: name the directory with lowercase Latin letters, digits and _, a letter first")
     if project.exists() and (not project.is_dir() or any(project.iterdir())):
@@ -122,7 +145,11 @@ def init(project: Path, title: str, uid: int) -> int:
     clone = clone_of(project)
     template, name = find_template(clone), project_name(project, clone)
     copy_skeleton(template, project)
-    fill(project, placeholders(project.name, title or project.name, uid))
+    values = placeholders(project.name, title or project.name, uid)
+    if stack:
+        copy_overlay(template, project, stack)
+        values[DJANGO_PACKAGE] = project.name
+    fill(project, values)
     if clone:
         register(template, name, title or project.name)
     out = io.StringIO()
@@ -176,6 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     new.add_argument("path", type=Path, help="directory of the project, new or empty; its name is the technical name")
     new.add_argument("--title", default="", help="public name that users see; the technical name by default")
     new.add_argument("--uid", type=int, default=10005, help="UID of the container user (default: %(default)s)")
+    new.add_argument("--stack", choices=STACKS, default="", help="starter code; without it only the skeleton")
 
     update = commands.add_parser("sync", help="compare the shared rules of a project with the template, or update them")
     update.add_argument("path", type=Path, nargs="?", default=Path(), help="directory of the project (default: here)")
@@ -187,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
-            return init(args.path.resolve(), args.title, args.uid)
+            return init(args.path.resolve(), args.title, args.uid, args.stack)
         return sync(args.path.resolve(), write=args.write, force=args.force)
     except CliError as exc:
         print(f"ERROR {exc}", file=sys.stderr)

@@ -34,6 +34,9 @@ url = "tcp://redis:6379"
 # [[target]]
 # name = "my_shop"
 # url = "http://my_shop-app:8000/health"
+# The starter code has other pages: /api/health in FastAPI, /health/ in Django, which also wants a name:
+# url = "http://my_shop-app:8000/health/"
+# host = "localhost"  # one of DJANGO_ALLOWED_HOSTS
 
 # A site through nginx, the way a visitor gets it
 # [[target]]

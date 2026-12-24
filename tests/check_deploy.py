@@ -1,8 +1,8 @@
 """A project deployed from the template works: its own checks and Ruff are green.
 
-Copies the tracked files of this repository to a temporary directory and deploys a sample project there with the code
-behind `init` (src/stack_cli/cli.py), putting the overlay of the stack on top of the skeleton before the placeholders
-are replaced. Then runs sync_skeleton.py, every tests/check_*.py of the sample, Ruff, and the tests of the overlay.
+Copies the tracked files of this repository to a temporary directory and creates a sample project there with `init`
+(src/stack_cli/cli.py), with the overlay of the stack if it is named. Then runs sync_skeleton.py, every tests/check_*.py
+of the sample, Ruff, and the tests of the overlay.
 
     python tests/check_deploy.py                    # the skeleton alone; needs git and requirements-dev.txt
     python tests/check_deploy.py --stack django     # with an overlay; needs the overlay requirements/development.txt
@@ -55,28 +55,9 @@ def copy_repository(target: Path) -> None:
         shutil.copyfile(ROOT / rel, target / rel)
 
 
-def apply_overlay(root: Path, project: Path, stack: str) -> None:
-    ignore = shutil.ignore_patterns("node_modules", "dist", "__pycache__", ".pytest_cache", ".ruff_cache")
-    shutil.copytree(root / TEMPLATE / "stacks" / stack, project, dirs_exist_ok=True, ignore=ignore)
-    # The README of an overlay describes the overlay, not the project.
-    shutil.copyfile(root / TEMPLATE / "skeleton/README.md", project / "README.md")
-    (project / "requirements.txt").unlink()  # replaced by requirements/
-    if stack == "django":
-        (project / "webapp").rename(project / project.name)
-        (project / "static/gitkeep").rename(project / "static/.gitkeep")
-
-
 def deploy(root: Path, slug: str, stack: str) -> Path:
     project = root / "sites" / slug
-    cli.copy_skeleton(root / TEMPLATE, project)
-    if stack:
-        apply_overlay(root, project, stack)
-    values = cli.placeholders(slug, "Demo", 10005)
-    if stack == "django":
-        values["webapp"] = slug
-    cli.fill(project, values)
-    cli.register(root / TEMPLATE, f"sites/{slug}", "sample")
-    subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+    cli.init(project, "Demo", 10005, stack)
     return project
 
 

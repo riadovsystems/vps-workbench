@@ -16,6 +16,9 @@ their code, in `api/tests/` and `bots/service_bot/tests/`, because they need pac
 `live_backup.py` makes a backup of a stack with data, deletes that stack and builds it again from the copies. Run it after a change in
 `backups/`, and after an update of PostgreSQL, MySQL or Redis.
 
+`live_project.py` goes the whole way of one Django project by the commands of `docs/getting-started.md`: its database, address, notifications,
+backup and restore. Run it after a change in that page, in the Django overlay or in `src/stack_cli/`.
+
 Run what your change concerns, or everything:
 
 ```bash
@@ -44,6 +47,9 @@ python dev/tools/run_tests.py --all
 
 `live_backup.py` робить бекап стека з даними, видаляє цей стек і відновлює його з копій. Запускайте після змін у `backups/` і після
 оновлення PostgreSQL, MySQL чи Redis.
+
+`live_project.py` проходить увесь шлях одного проєкту на Django за командами з `docs/getting-started.md`: база, адреса, сповіщення, бекап і
+відновлення. Запускайте після змін у цій сторінці, в оверлеї Django чи в `src/stack_cli/`.
 
 Запускайте те, чого стосується зміна, або все одразу: команди вище. `--all` триває кілька хвилин і потребує мережі. `--fast`
 пропускає повільні перевірки, перелічені в `dev/tools/run_tests.json`.

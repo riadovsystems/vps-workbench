@@ -43,6 +43,7 @@ services:
       - ../logs/nginx:/var/log/nginx
       # Files that a project writes itself (uploads, collected static): one line per project, never the whole data/,
       # because the databases and the keys of the certificates are there too.
+      # - ../data/my_shop/static:/var/www/static/my_shop:ro
       # - ../data/my_shop/media:/var/www/media/my_shop:ro
 
   postgres:

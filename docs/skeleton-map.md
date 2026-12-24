@@ -12,7 +12,7 @@ The files listed here are in Ukrainian. This page says in English what each one 
 | `README.md` | The template in detail: manual setup, checklist, updating shared rules |
 | `STACKS.md` | Five stacks: when to choose each, how to check it, known pitfalls |
 | `skeleton/` | The root of a new project, copied as a whole |
-| `stacks/django/`, `stacks/api-spa/` | Overlays with starter code; each has a `README.md` with the steps |
+| `stacks/django/`, `stacks/api-spa/` | Overlays with starter code for `init --stack`; each has a `README.md` about it |
 | `sync_skeleton.py` | Shows how projects differ from the shared rules; with `--write`, updates them |
 | `sync_projects.example.json` | An example of `sync_projects.json`, the list of your projects |
 

@@ -27,6 +27,7 @@ stacks/django/
     uk/LC_MESSAGES/django.po   базова мова — еталонний список ключів
     en/LC_MESSAGES/django.po   переклад, звіряється з базовим
   static/                 порожня (свій CSS/JS проєкту)
+  env.example             змінні `DJANGO_*` для production — у кінець `.env.example`
   requirements/           base.txt, development.txt, production.txt
   docker/                 ЗАМІНЮЄ Dockerfile і docker-compose.yml кістяка
   dev/
@@ -36,10 +37,15 @@ stacks/django/
 
 ## Як застосувати оверлей
 
+У клоні це робить одна команда: `python src/stack_cli/cli.py init sites/<project> --stack django`. Вручну лишаються кроки
+4, 6 і 7. Нижче — усе покроково.
+
 1. Скопіювати `skeleton/` у теку проєкту (`dev/PROJECT_TEMPLATE/README.md`, крок 1–2).
 2. Скопіювати вміст цього оверлею **поверх** тієї самої теки, замінюючи
    `pyproject.toml`, `docker/Dockerfile`, `docker/docker-compose.yml` кістяка цілком
    (не зливати руками — оверлей навмисно інший). `requirements.txt` кістяка видалити: тут `requirements/*.txt`.
+   `README.md` оверлею не копіювати — він про оверлей; `env.example` дописати в кінець `.env.example`;
+   `static/gitkeep` перейменувати на `.gitkeep`.
 3. Перейменувати пакет `webapp/` на технічний слаг проєкту й замінити **кожне** літеральне
    входження `webapp` на слаг **одною командою**, а не переліком файлів руками (перелік застарів
    би при першій же правці оверлею — саме так сухий прогін знайшов пропущені
@@ -65,9 +71,8 @@ stacks/django/
 4. Замінити приклад профілю (мови/теми/ширини) у `<project>/settings/base.py` і в
    `dev/ui_shots.py` (`LANGUAGES`, `THEMES`, `WIDTHS`) на реальний профіль проєкту з
    `dev/docs/WORKFLOW.md`.
-5. У `settings/{development,production}.py` замінити `<PROJECT>` на префікс змінних проєкту: база читається з
-   `<PROJECT>_POSTGRES_*`, як у `.env.example`. У `.env.example` дописати змінні продакшну: `DJANGO_SECRET_KEY` (випадкова,
-   обов'язкова), `DJANGO_ALLOWED_HOSTS` і `DJANGO_CSRF_TRUSTED_ORIGINS` (`https://домен`), через кому.
+5. Замінити плейсхолдери `<project>`, `<PROJECT>`, `<uid>` тими самими значеннями, що в кістяку: база читається з
+   `<PROJECT>_POSTGRES_*`, як у `.env.example`.
 6. `apps/home` — приклад; лишити для першого прогону перевірок, потім видалити або
    перейменувати разом із першою реальною сторінкою проєкту.
 7. Записати в «Специфіку проєкту» `dev/docs/WORKFLOW.md` команди перевірок (розділ нижче).
@@ -77,6 +82,8 @@ stacks/django/
 - Не запускає `collectstatic` автоматично при білді чи старті контейнера (навмисно —
   STACKS.md, «Відомі граблі»). Після кожного релізу зі зміненою статикою —
   `docker compose run --rm <project>-app python manage.py collectstatic --noinput`.
+- Не роздає `/static/` і `/media/`: у production їх віддає Nginx стека з `data/<project>/static` і `data/<project>/media`
+  (рядок у томах nginx і `location` у vhost). Без цього адмінка відкривається без стилів.
 - Не запускає міграції сам: після першого запуску й після кожної нової міграції —
   `docker compose run --rm <project>-app python manage.py migrate`.
 - Не ставить систему авторизації/ролей понад стандартний `django.contrib.auth` — це

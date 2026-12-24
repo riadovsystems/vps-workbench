@@ -21,4 +21,4 @@ The first public version.
 - Search Console, GA4 and page speed for your sites (`dev/tools/seo/`), with read-only access to Google.
 - Five auditors: cleanup, dependencies, documents, database queries, security. They read and write a report, nothing else.
 - Claude Code plugin 0.1.0: the agents, the `start-project` skill and the context guard hook.
-- Command line 0.1.0: `init` creates a project, `sync --check` and `sync --write` keep its shared rules up to date.
+- Command line 0.1.0: `init` creates a project, with starter code if you want, `sync --check` and `sync --write` keep its shared rules up to date.

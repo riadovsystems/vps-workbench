@@ -106,8 +106,9 @@ them without a stop. If there is a mistake, nginx keeps working with the old one
 - **A second name.** Add it to `server_name` before you run `cert`: `server_name example.com www.example.com;`.
 - **PHP** runs as the user with the number 82. A directory for uploads has to belong to it: `sudo chown -R 82:82 sites/my_shop/public/uploads`.
   A site sees only its own directory. All PHP sites share one container, so give a large or untrusted one a container of its own.
-- **Uploads of an application.** nginx sees only `sites/`. For files that a project keeps in `data/`, add a line to the volumes of
-  `nginx` in `docker/compose.yml`; there is an example next to them.
+- **Static files and uploads of an application.** nginx sees only `sites/`. For files that a project keeps in `data/`, uncomment the lines
+  in the volumes of `nginx` in `docker/compose.yml` and `location` in the settings of the site, put the name of the project there and
+  run `stack.py up`.
 
 A name that no site has gets no answer: the connection is closed.
 

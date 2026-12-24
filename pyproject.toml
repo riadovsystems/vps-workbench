@@ -27,9 +27,14 @@ vps-workbench = "stack_cli.cli:main"
 Source = "https://github.com/riadovsystems/vps-workbench"
 Changelog = "https://github.com/riadovsystems/vps-workbench/blob/main/CHANGELOG.md"
 
-# The template goes into the package as it is. The overlays do not: `init` does not use them.
+# The template goes into the package as it is, with the overlays for `init --stack`.
 [tool.hatch.build.targets.wheel]
-only-include = ["src/stack_cli", "dev/PROJECT_TEMPLATE/skeleton", "dev/PROJECT_TEMPLATE/sync_skeleton.py"]
+only-include = [
+    "src/stack_cli",
+    "dev/PROJECT_TEMPLATE/skeleton",
+    "dev/PROJECT_TEMPLATE/stacks",
+    "dev/PROJECT_TEMPLATE/sync_skeleton.py",
+]
 
 [tool.hatch.build.targets.wheel.sources]
 "src/stack_cli" = "stack_cli"

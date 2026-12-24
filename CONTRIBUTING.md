@@ -44,7 +44,7 @@ python dev/tools/run_tests.py --all
 
 It takes several minutes. `check_cli.py` and `check_deps.py` need the network, and the `uvx` part of the first one needs uv.
 
-If you changed the server, the backup or the notifications, run the matching `tests/live_*.py` too: it needs Docker. The api and the service bot
+If you changed the server, the backup, the notifications or the Django overlay, run the matching `tests/live_*.py` too: it needs Docker. The api and the service bot
 have tests of their own, see their `README.md`.
 
 If you changed an overlay, check it too. For Django:
