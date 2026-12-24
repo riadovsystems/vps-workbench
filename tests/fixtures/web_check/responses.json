@@ -1,0 +1,67 @@
+{
+  "_doc": "Записані відповіді для tests/check_web_check.py: ключ «МЕТОД url» (неіснуюча сторінка — /__404__), «TLS хост» — днів до кінця сертифіката або рядок помилки. Немає ключа — 404 з порожнім тілом, TLS — 90 днів. bad.* ламає кожну перевірку, good.* — чистий.",
+  "GET https://good.example.com/": {"status": 302, "headers": [["Location", "/uk/"]], "body": ""},
+  "GET https://good.example.com/uk/": {
+    "status": 200,
+    "headers": [
+      ["Server", "nginx"],
+      ["Strict-Transport-Security", "max-age=31536000; includeSubDomains"],
+      ["Content-Security-Policy", "default-src 'self'"],
+      ["X-Content-Type-Options", "nosniff"],
+      ["Referrer-Policy", "strict-origin-when-cross-origin"],
+      ["Permissions-Policy", "camera=()"],
+      ["Set-Cookie", "sessionid=1; Path=/; Secure; HttpOnly; SameSite=Lax"],
+      ["Set-Cookie", "csrftoken=2; Path=/; Secure; SameSite=Lax"]
+    ],
+    "body": "<html>good</html>"
+  },
+  "HEAD http://good.example.com/": {"status": 301, "headers": [["Location", "https://good.example.com/"]], "body": ""},
+  "TLS good.example.com": 80,
+  "GET https://good.example.com/admin": {"status": 200, "headers": [], "body": "<html>good</html>"},
+  "GET https://good.example.com/__404__": {"status": 404, "headers": [], "body": "<html>Сторінки немає</html>"},
+
+  "GET https://bad.example.com/": {
+    "status": 200,
+    "headers": [
+      ["Server", "nginx/1.27.0"],
+      ["X-Powered-By", "PHP/8.3.1"],
+      ["Set-Cookie", "sessionid=abc; Path=/"],
+      ["Access-Control-Allow-Origin", "https://example.org"],
+      ["Access-Control-Allow-Credentials", "true"]
+    ],
+    "body": "<html>bad</html>"
+  },
+  "HEAD http://bad.example.com/": {"status": 200, "headers": [], "body": ""},
+  "TLS bad.example.com": 5,
+  "GET https://bad.example.com/.env": {"status": 200, "headers": [], "body": "DB_PASSWORD=x\nSECRET_KEY=y\n"},
+  "GET https://bad.example.com/.git/HEAD": {"status": 200, "headers": [], "body": "ref: refs/heads/main\n"},
+  "GET https://bad.example.com/server-status": {"status": 200, "headers": [], "body": "<h1>Apache Server Status for bad</h1>"},
+  "GET https://bad.example.com/admin": {"status": 200, "headers": [], "body": "<html>admin login</html>"},
+  "GET https://bad.example.com/__404__": {
+    "status": 404,
+    "headers": [],
+    "body": "Traceback (most recent call last):\n  File app.py\n<address>Apache/2.4.62 Server at bad Port 443</address>"
+  },
+
+  "GET https://tunnel.example.com/": {
+    "status": 301,
+    "headers": [
+      ["Location", "https://evil.example.org/"],
+      ["Access-Control-Allow-Origin", "https://example.org"],
+      ["Access-Control-Allow-Credentials", "true"]
+    ],
+    "body": ""
+  },
+  "GET https://tunnel.example.com/admin": {"status": 301, "headers": [["Location", "https://tunnel.example.com/admin/"]], "body": ""},
+  "TLS tunnel.example.com": "SSLCertVerificationError: hostname mismatch",
+  "GET https://tunnel.example.com/__404__": {"status": 200, "headers": [], "body": "<html>spa</html>"},
+
+  "GET https://www.good.example.com/": {
+    "status": 200,
+    "headers": [["Access-Control-Allow-Origin", "*"], ["Access-Control-Allow-Credentials", "true"]],
+    "body": "<html>www</html>"
+  },
+  "GET https://www.good.example.com/admin": {"status": 302, "headers": [["Location", "/accounts/login/?next=/admin/"]], "body": ""},
+
+  "GET https://down.example.com/": {"status": 0, "error": "ConnectionRefusedError: [Errno 111]"}
+}

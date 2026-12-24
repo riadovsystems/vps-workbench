@@ -1,0 +1,4 @@
+PGSSINFO	0	1734300000
+PGSS	time	shop	182000	91000	0.50	182000	SELECT id, name FROM orders WHERE shop_id = $1
+PGSS	time	blog	5000	42000	8.40	5000	SELECT * FROM accounts WHERE token = '?' AND phone = ?
+PGSS	calls	shop	182000	91000	0.50	182000	SELECT id, name FROM orders WHERE shop_id = $1

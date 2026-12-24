@@ -1,0 +1,4 @@
+{
+  "_doc": "Свідомі винятки dev/tools/audit/security_scan.py. rule — ID правила semgrep чи gitleaks, place — <проєкт>/<файл> (в обох * — будь-що, і /), reason — чому це не дефект і коли звірено. Запис без reason не діє. Самих секретів сюди не писати.",
+  "allow": []
+}

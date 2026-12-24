@@ -10,6 +10,7 @@ This repository is also a Claude Code plugin. The plugin is optional: a project 
 |------|------|--------------|
 | Agent | `vps-workbench:executor` | Does exactly one plan item. It works by the project's `CLAUDE.md` and `dev/docs/WORKFLOW.md`, so it needs a project from the template |
 | Agent | `vps-workbench:texts` | Writes texts for publication; set to the Opus model with high effort |
+| Agents | `vps-workbench:cleanup-auditor`, `deps-auditor`, `docs-auditor`, `query-auditor`, `security-auditor` | Look for problems in the stack and its projects and write a report: [Auditors](auditors.md). They work in a clone of this repository; anywhere else they stop and say so |
 | Skill | `/vps-workbench:start-project` | Creates a project from the template in your clone, following `NEW_START.md`. Runs only when you type it |
 | Hook | `UserPromptSubmit` | Warns before an expensive turn: a context over 300,000 tokens, or a pause of more than 60 minutes with a context over 100,000. Send the message again to let it through |
 
@@ -101,10 +102,11 @@ was new and not signed in.
 | Installation with the command above | OK | OK |
 | Installation for one project | OK | not run |
 | A new version arrives with the update commands | OK | not run |
-| Claude Code finds both agents, the skill and the hook | OK | OK |
-| Both agents start by their full names, and the skill gets your request | OK, with a stand-in for the model | not run |
+| Claude Code finds `executor` and `texts`, the skill and the hook | OK | OK |
+| Both of them start by their full names, and the skill gets your request | OK, with a stand-in for the model | not run |
 | The hook stops an expensive turn and lets the repeated message through | the script only | OK, in an interactive session with a stand-in for the model |
 
-Not checked: installation from GitHub itself, the agents and the skill with a live model, auto-update, macOS.
+Not checked: installation from GitHub itself, the agents and the skill with a live model, the auditors (added later) in an
+installed plugin, auto-update, macOS.
 
 `claude plugin details` in 2.1.295 shows `Agents (0)` for this plugin although both agents load; 2.1.355 shows them.

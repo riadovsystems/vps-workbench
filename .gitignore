@@ -24,6 +24,10 @@
 !/frozen/**/*.sha256
 /frozen/*/code/
 
+# === Reports of the auditors: they name the weak places of your server ===
+/dev/maintenance/reports/*
+!/dev/maintenance/reports/README.md
+
 # === Secrets ===
 .env
 .env.*

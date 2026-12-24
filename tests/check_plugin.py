@@ -4,7 +4,7 @@ The plugin is the repository itself (`"source": "./"`), so its agents and hook s
 under dev/, not copies.
 Checked here:
 - plugin.json and marketplace.json agree on the name, and the version is set in one place only;
-- plugin.json lists every agent of the skeleton, and there is no second copy in agents/;
+- plugin.json lists every agent of the skeleton and every auditor, and there is no second copy in agents/;
 - the hook command finds a working Python by any of its names and blocks an expensive turn, from a path with a space;
 - the files the skill names exist;
 - the settings snippet in docs/plugin.md and docs/plugin.uk.md matches the manifests;
@@ -30,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENTS = "dev/PROJECT_TEMPLATE/skeleton/.claude/agents"
+AUDITORS = ".claude/agents"
 GUARD = "dev/tools/claude_setup/context_guard.py"
 DOCS = ("docs/plugin.md", "docs/plugin.uk.md")
 EXPECTED_WARNING = "CLAUDE.md at the plugin root is not loaded"
@@ -53,10 +54,11 @@ def check_manifests(plugin: dict, market: dict) -> list[str]:
 
 
 def check_agents(plugin: dict) -> list[str]:
-    want = sorted(f"./{AGENTS}/{path.name}" for path in (ROOT / AGENTS).glob("*.md"))
+    files = [*(ROOT / AGENTS).glob("*.md"), *(ROOT / AUDITORS).glob("*-auditor.md")]
+    want = sorted(f"./{path.relative_to(ROOT).as_posix()}" for path in files)
     problems = [] if sorted(plugin["agents"]) == want else [f"plugin.json: agents must be {want}"]
     if (ROOT / "agents").exists():
-        problems.append("agents/: a second copy of the agents; plugin.json points at the skeleton")
+        problems.append("agents/: a second copy of the agents; plugin.json points at the originals")
     return problems
 
 

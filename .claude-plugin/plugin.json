@@ -9,6 +9,11 @@
   "repository": "https://github.com/riadovsystems/vps-workbench",
   "license": "MIT",
   "agents": [
+    "./.claude/agents/cleanup-auditor.md",
+    "./.claude/agents/deps-auditor.md",
+    "./.claude/agents/docs-auditor.md",
+    "./.claude/agents/query-auditor.md",
+    "./.claude/agents/security-auditor.md",
     "./dev/PROJECT_TEMPLATE/skeleton/.claude/agents/executor.md",
     "./dev/PROJECT_TEMPLATE/skeleton/.claude/agents/texts.md"
   ]

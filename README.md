@@ -39,7 +39,8 @@ vps-workbench/             your clone, "the stack"; on a server usually /opt/sta
 All the directories are there from the start, and each has a `README.md` that says what to put in it. `api/`, `docker/`,
 `scripts/` and `backups/` have nothing but that file yet. The whole picture: [What goes where](docs/directories.md).
 
-One tool works already: [Search Console, GA4 and page speed](docs/seo.md) for your sites, with read-only access to Google.
+Two things work already: [Search Console, GA4 and page speed](docs/seo.md) for your sites, with read-only access to Google, and five
+[auditors](docs/auditors.md), agents that check the stack and its projects and only write a report.
 
 Every project is a git repository of its own; the stack ignores what is in `sites/`, `bots/` and `libs/`.
 
@@ -52,7 +53,7 @@ A new project starts with everything the agent needs to work step by step:
 - **Checks of the process itself.** `check_docs_process.py` fails when the plan and the queue disagree, or when someone
   edited the shared rules by hand.
 - **Two Claude Code agents.** `executor` does exactly one plan item; `texts` writes texts for publication.
-- **An optional Claude Code plugin.** It brings the same two agents, a skill that starts a project and a hook that warns
+- **An optional Claude Code plugin.** It brings the same two agents, the auditors, a skill that starts a project and a hook that warns
   before an expensive turn. How to install it: [Claude Code plugin](docs/plugin.md).
 - **Two overlays with starter code.** `django` (Django, templates, htmx) and `api-spa` (FastAPI, Vite, Vue 3, TypeScript).
 - **Shared rules that can be updated.** `sync --check` shows how a project differs from the template, `sync --write` updates
@@ -245,6 +246,7 @@ creates a project, so keep the name in the heading.
 - [One cycle in detail](docs/example-cycle.md)
 - [Skeleton map](docs/skeleton-map.md): what each file is for, with a glossary of the Ukrainian words
 - [Claude Code plugin](docs/plugin.md): what it brings, how to install and update it
+- [Auditors](docs/auditors.md): when to call which one and where the report is
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Changelog](CHANGELOG.md)
 
 ## License

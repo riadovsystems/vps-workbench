@@ -1,0 +1,25 @@
+NOW	1797500000
+HOST	vps-test
+REPO	/opt/stack
+HEAD	/opt/stack	0123456789abcdef0123456789abcdef01234567	1797400000	main
+AB	/opt/stack	0	0
+HASHES	/opt/stack	0123456 1111aaa
+REPO	/opt/stack/bots/foo_bot
+HEAD	/opt/stack/bots/foo_bot	abcdef1000000000000000000000000000000000	1797300000	main
+ST	/opt/stack/bots/foo_bot	 M app/main.py
+ST	/opt/stack/bots/foo_bot	?? .env.pre-new05
+AB	/opt/stack/bots/foo_bot	0	3
+HASHES	/opt/stack/bots/foo_bot	abcdef1 c0ffee2 1a2b3c4 deadbe3
+REPO	/opt/stack/bots/news_bot
+HEAD	/opt/stack/bots/news_bot	9f8e7d6000000000000000000000000000000000	1797300000	main
+AB	/opt/stack/bots/news_bot	1	0
+HASHES	/opt/stack/bots/news_bot	9f8e7d6 5a4b3c2
+REPO	/opt/stack/bots/quiz_bot
+HEAD	/opt/stack/bots/quiz_bot	9f8e7d6000000000000000000000000000000000	1797300000	main
+AB	/opt/stack/bots/quiz_bot	1	0
+HASHES	/opt/stack/bots/quiz_bot	9f8e7d6 5a4b3c2
+CTR	/opt/stack/bots/foo_bot	foo_bot	1797000000	1	1797200000
+CTR	/opt/stack/bots/foo_bot	foo_db	1797000000	0	1797200000
+CTR	/opt/stack/bots/foo_bot	foo_fresh	1797250000	1	1797200000
+CTR	/opt/stack	api	1797000000	1	1797200000
+END

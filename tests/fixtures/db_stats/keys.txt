@@ -1,0 +1,6 @@
+shop_bot:user_lang:secret-key-name
+shop_bot:lock:1
+news_bot:fsm:nottl:1
+news_bot:fsm:2
+@PHONE@:proxy:nottl
+12345678
