@@ -285,6 +285,35 @@ def check(stack: Stack) -> None:
     answer = redis(stack, "my_shop", shop["MY_SHOP_REDIS_PASS"], "SELECT 1", "GET my_shop:a")
     expect(answer.split() == ["OK", "7"], "after a restart: the users and data of Redis are there")
     expect("static page" in get_https(secure_port, "static.example.org"), "after a restart: the site opens")
+    check_new_file(stack, secure_port)
+
+
+def check_new_file(stack: Stack, secure_port: int) -> None:
+    """`git pull` does not write into nginx.conf, it puts a new file in its place."""
+    conf, new = stack.root / "docker/nginx/nginx.conf", stack.root / "docker/nginx/nginx.conf.new"
+    good = conf.read_text(encoding="utf-8")
+    opens = lambda: "static page" in get_https(secure_port, "static.example.org")  # noqa: E731
+
+    def replace(text: str) -> None:
+        new.write_text(text, encoding="utf-8", newline="\n")
+        new.replace(conf)
+
+    expect("restarts" not in stack.script("up"), "stack.py up restarts nothing without a reason")
+    replace(good.replace("server_tokens off;", "server_tokens off;\n    client_header_timeout 41s;"))
+    stack.script("up")
+    wait("the site with a new nginx.conf", opens)
+    expect(
+        "client_header_timeout 41s" in stack.compose("exec", "-T", "nginx", "nginx", "-T")[1], "nginx has the new file"
+    )
+    replace(good + "a mistake\n")
+    try:
+        stack.script("up")
+        expect(False, "stack.py up says that nginx.conf has a mistake")
+    except RuntimeError as problem:
+        expect("does not accept" in str(problem), "stack.py up says that nginx.conf has a mistake")
+    expect(opens(), "with a mistake in nginx.conf the site still opens")
+    replace(good)
+    stack.script("up")
 
 
 def remove(stack: Stack) -> None:

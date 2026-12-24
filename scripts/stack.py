@@ -157,6 +157,33 @@ def running(service: str) -> bool:
     return service in compose("ps", "--services", "--status", "running", quiet=True).stdout.split()
 
 
+# Files that compose.yml mounts one by one, and how to check a new one. `git pull` puts a new file in place of the old,
+# and the container keeps the old one until a restart: a reload is not enough. servers.json of pgAdmin is not here:
+# it is read only at the very first start.
+SINGLE_FILES = {
+    "nginx": ("nginx/nginx.conf", "/etc/nginx/nginx.conf", ["nginx", "-t"]),
+    "apache": ("apache/httpd.conf", "/usr/local/apache2/conf/httpd.conf", ["httpd", "-t"]),
+    "redis": ("redis/start.sh", "/start.sh", ["sh", "-n", "/start.sh"]),
+}
+
+
+def restart_changed() -> None:
+    """Restart the services that still have an old version of such a file. A mistake leaves the old one at work."""
+    for service, (source, target, test) in SINGLE_FILES.items():
+        if not running(service):
+            continue
+        inside = compose("exec", "-T", service, "cat", target, quiet=True).stdout
+        if inside == (DOCKER / source).read_bytes().decode("utf-8", "replace"):
+            continue
+        # A new container gets the new file
+        fresh = ["run", "--rm", "--no-deps", "-T", "--entrypoint", test[0], service, *test[1:]]
+        tested = compose(*fresh, check=False, quiet=True)
+        if tested.returncode:
+            raise Problem(f"{service} does not accept docker/{source}\n{tested.stdout}{tested.stderr}".rstrip())
+        print(f"docker/{source} has changed: {service} restarts")
+        compose("restart", service, quiet=True)
+
+
 def reload_web() -> None:
     """Check the settings of the web servers and apply them without a stop. A mistake leaves the old ones at work."""
     for service, test, reload in (
@@ -187,6 +214,7 @@ def start() -> None:
         raise Problem(
             f"did not start: {', '.join(broken)}\n{compose('logs', '--tail', '15', *broken, quiet=True).stdout}"
         )
+    restart_changed()
     reload_web()
     compose("ps")
 

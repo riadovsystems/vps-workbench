@@ -102,6 +102,7 @@ the site to https. Not sure that the domain already works? Add `--dry-run` to `c
 
 The result is `docker/nginx/conf.d/my_shop.conf`. It is yours: edit it, then run `stack.py up`, which checks the settings and applies
 them without a stop. If there is a mistake, nginx keeps working with the old ones.
+Only when `docker/nginx/nginx.conf` itself has changed, for example after `git pull`, `up` restarts nginx: the sites stop for a second or two.
 
 - **A second name.** Add it to `server_name` before you run `cert`: `server_name example.com www.example.com;`.
 - **PHP** runs as the user with the number 82. A directory for uploads has to belong to it: `sudo chown -R 82:82 sites/my_shop/public/uploads`.
