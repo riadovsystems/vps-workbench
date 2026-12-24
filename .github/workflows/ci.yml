@@ -57,6 +57,40 @@ jobs:
           python-version: "3.12"
       - run: python tests/live_stack.py
 
+  # The api and the service bot: a real HTTP server in place of the bot and of Telegram
+  notifications:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [api, bots/service_bot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  # The same in Docker from a clean copy: from a request to a message in a fake Telegram
+  notifications-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python tests/live_notifications.py
+
   # The Claude Code plugin; a sample project from the skeleton alone: its own checks and Ruff
   deploy:
     strategy:

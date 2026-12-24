@@ -47,10 +47,10 @@ HIDDEN = (
     "dev/maintenance/reports/security_2026-01-31.md",
 )
 VISIBLE = (
-    "api/app/main.py",
+    "api/app/my_part/router.py",
     "backups/backup.sh",
     "dev/tools/my_report/report.py",
-    "api/.env.example",
+    "scripts/.env.example",
     "docker/nginx/conf.d/my_shop.conf",
     "frozen/old/FROZEN.md",
     "frozen/old/old.tar.zst.age.sha256",

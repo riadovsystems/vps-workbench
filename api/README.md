@@ -1,21 +1,25 @@
 # api
 
-The internal API of the stack: a small service that your sites, bots and scripts call, for example to send you a notification.
+The internal API of the stack. Your sites, bots and scripts send notifications to it, and it hands them to the service bot:
+[Notifications](../docs/notifications.md).
 
-- **Put here:** the code, the `Dockerfile` and the tests of that one service.
+- **Put here:** the code and tests of this one service. A new part goes next to `app/notify/` and gets its line in `app/main.py`.
 - **Do not put here:** the API of a product (that is a project of its own, in `sites/`), tokens and passwords (they go to `.env`).
-- **Example:** `api/app/main.py`, `api/Dockerfile`, `api/tests/`.
+- **Example:** `examples/notify.py`, a file to copy into your project; `examples/notify.sh`, the same with curl.
 
-The directory has no code yet.
+`python3 bots/service_bot/manage.py` makes `api/.env` and changes it. Tests: `python -m pip install -r requirements-dev.txt`, then
+`python -m pytest`, both in this directory.
 
 ---
 
 # api (українською)
 
-Внутрішній API стека: невеликий сервіс, до якого звертаються ваші сайти, боти й скрипти, наприклад щоб надіслати вам сповіщення.
+Внутрішній API стека. Ваші сайти, боти й скрипти надсилають йому сповіщення, а він передає їх службовому боту:
+[Сповіщення](../docs/notifications.uk.md).
 
-- **Що сюди класти:** код, `Dockerfile` і тести цього одного сервісу.
+- **Що сюди класти:** код і тести цього одного сервісу. Нова частина стає поруч з `app/notify/` і отримує рядок в `app/main.py`.
 - **Чого не класти:** API продукту (це окремий проєкт у `sites/`), токени й паролі (їм місце в `.env`).
-- **Приклад:** `api/app/main.py`, `api/Dockerfile`, `api/tests/`.
+- **Приклад:** `examples/notify.py` — файл, який копіюють у свій проєкт; `examples/notify.sh` — те саме через curl.
 
-Коду в теці ще немає.
+`api/.env` створює і змінює `python3 bots/service_bot/manage.py`. Тести: `python -m pip install -r requirements-dev.txt`, потім
+`python -m pytest`, обидві команди в цій теці.

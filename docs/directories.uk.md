@@ -74,7 +74,7 @@ python dev/PROJECT_TEMPLATE/sync_skeleton.py --write
 !/bots/my_bot/
 ```
 
-Його `.env` git ігноруватиме й далі. Для `sites/` і `libs/` — так само.
+Так тут лежить службовий бот стека, `bots/service_bot/`. `.env` такого проєкту git ігноруватиме й далі. Для `sites/` і `libs/` — так само.
 
 ## Якщо чогось немає в `git status`
 

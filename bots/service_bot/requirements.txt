@@ -1,0 +1,2 @@
+# Exact versions; constraints.txt has everything that they bring with them
+pyTelegramBotAPI==4.38.0

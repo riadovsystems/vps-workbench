@@ -10,6 +10,9 @@ Checks of the stack itself.
 `live_stack.py` is not among them: it starts the whole stack in Docker under a name of its own and removes it afterwards. Run it
 after a change in `docker/` or `scripts/`.
 
+`live_notifications.py` does the same for the notifications, with a fake Telegram. The tests of the api and of the service bot are next to
+their code, in `api/tests/` and `bots/service_bot/tests/`, because they need packages of their own.
+
 Run what your change concerns, or everything:
 
 ```bash
@@ -32,6 +35,9 @@ python dev/tools/run_tests.py --all
 
 `live_stack.py` до них не належить: він піднімає весь стек у Docker під власною назвою, а потім прибирає його. Запускайте після
 змін у `docker/` чи `scripts/`.
+
+`live_notifications.py` робить те саме для сповіщень, з фейковим Telegram. Тести api і службового бота лежать поруч із кодом, в
+`api/tests/` і `bots/service_bot/tests/`: їм потрібні свої пакети.
 
 Запускайте те, чого стосується зміна, або все одразу: команди вище. `--all` триває кілька хвилин і потребує мережі. `--fast`
 пропускає повільні перевірки, перелічені в `dev/tools/run_tests.json`.

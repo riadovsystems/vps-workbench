@@ -18,6 +18,8 @@ To try it on your own computer first, go to [On a laptop](#on-a-laptop).
 | `pgadmin` | PostgreSQL in the browser | profile `pgadmin` |
 | `cloudflared` | sites without open ports, through Cloudflare | profile `tunnel` |
 | `fail2ban` | blocks those who guess passwords; Linux server only | profile `fail2ban` |
+| `api`, `service_bot` | [notifications](notifications.md) to your Telegram | profile `notify` |
+| `service_bot_monitor` | tells you when a service does not answer | profile `notify` |
 | `certbot` | gets certificates of Let's Encrypt; runs and exits | by command |
 
 The project templates need the three that are always on. The others wait for you to name their profile in the line
@@ -180,8 +182,8 @@ restart it.
 Instead:
 
 - `restart: unless-stopped` brings back a service that has stopped, also after a reboot of the server;
-- each application has a cheap page `/health`, and one monitor opens all of them once a minute. This repository has no monitor
-  yet; any ready one will do, for example Uptime Kuma;
+- each application has a cheap page `/health`, and one monitor opens all of them once a minute and
+  writes to your Telegram: [Notifications](notifications.md#the-monitor);
 - `loadwatch` shows what was happening at the moment of a failure.
 
 ## On a laptop

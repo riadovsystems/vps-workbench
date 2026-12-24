@@ -1,0 +1,6 @@
+**
+!bot/**
+!monitor/targets.example.toml
+!requirements.txt
+!constraints.txt
+**/__pycache__

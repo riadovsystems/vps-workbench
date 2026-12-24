@@ -75,7 +75,7 @@ Usually a project has its own repository. If a small service belongs to the serv
 !/bots/my_bot/
 ```
 
-Its `.env` stays ignored. For `sites/` and `libs/` it works the same way.
+The service bot of the stack, `bots/service_bot/`, is kept this way. The `.env` of such a project stays ignored. For `sites/` and `libs/` it works the same way.
 
 ## If something is missing from `git status`
 

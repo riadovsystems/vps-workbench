@@ -1,0 +1,49 @@
+# The services that the monitor watches. Your own list: copy this file to targets.toml, change it, and restart the
+# monitor: docker compose -f docker/compose.yml restart service_bot_monitor
+# While there is no targets.toml, this file is used.
+#
+#   name      how the service is called in the message
+#   url       http://CONTAINER:PORT/PATH in the network of the stack, or https://..., or tcp://CONTAINER:PORT, which
+#             only checks that the port is open. Do not use tcp:// with MySQL: it blocks those who connect and leave
+#   host      the name of the site, when nginx or Django wants to know it
+#   expect    the expected status; interval and timeout are in seconds; failures: how many in a row before a message
+
+[defaults]
+expect = 200
+interval = 60
+timeout = 5
+failures = 3
+
+[[target]]
+name = "api"
+url = "http://api:8000/health"
+
+[[target]]
+name = "service_bot"
+url = "http://service_bot:8080/health"
+
+[[target]]
+name = "postgres"
+url = "tcp://postgres:5432"
+
+[[target]]
+name = "redis"
+url = "tcp://redis:6379"
+
+# An application in its own container
+# [[target]]
+# name = "my_shop"
+# url = "http://my_shop-app:8000/health"
+
+# A site through nginx, the way a visitor gets it
+# [[target]]
+# name = "my_shop site"
+# url = "http://nginx/"
+# host = "shop.example.com"
+# expect = 301        # a site on https sends there
+
+# Something outside this server
+# [[target]]
+# name = "shop.example.com"
+# url = "https://shop.example.com/"
+# interval = 300

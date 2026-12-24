@@ -1,0 +1,21 @@
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+
+# The examples run where your projects run, and Python may be older there
+[tool.ruff.per-file-target-version]
+"examples/*" = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+# B006: FastAPI copies a default, so an empty list there is safe
+extend-ignore = ["DTZ", "BLE001", "S310"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/notify/router.py" = ["B006"]
+"examples/*" = ["UP", "S110"]
+"tests/*" = ["S101", "S105", "S106", "S603", "S607"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "examples"]
+testpaths = ["tests"]

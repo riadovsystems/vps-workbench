@@ -5,6 +5,8 @@
     "tests/check_ui_check.py"
   ],
   "map": {
+    "api/": ["tests/check_docker.py"],
+    "bots/service_bot/": ["tests/check_docker.py", "tests/test_stack.py"],
     "docker/": ["tests/check_docker.py", "tests/test_stack.py"],
     "docs/server": ["tests/check_docker.py"],
     "scripts/": ["tests/check_docker.py", "tests/test_stack.py", "tests/check_loadwatch.py"],

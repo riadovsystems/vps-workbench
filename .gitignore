@@ -5,6 +5,7 @@
 # To keep one of them in this repository, add an exception below the group: !/bots/my_bot/
 /bots/*
 !/bots/README.md
+!/bots/service_bot/
 /sites/*
 !/sites/README.md
 /libs/*

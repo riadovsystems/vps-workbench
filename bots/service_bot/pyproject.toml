@@ -1,0 +1,22 @@
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+
+# manage.py runs on the server itself, where Python may be 3.12
+[tool.ruff.per-file-target-version]
+"manage.py" = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+extend-ignore = ["DTZ", "BLE001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bot", "stack"]
+
+[tool.ruff.lint.per-file-ignores]
+"manage.py" = ["S310", "UP"]
+"tests/*" = ["S101", "S105", "S106", "S310", "S603"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]

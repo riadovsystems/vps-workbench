@@ -34,7 +34,7 @@ DOCKER = ROOT / "docker"
 ENV_FILE = DOCKER / ".env"
 VHOSTS = DOCKER / "nginx/conf.d"
 APACHE_SITES = DOCKER / "apache/sites"
-PROFILES = ("php", "mysql", "phpmyadmin", "pgadmin", "tunnel", "fail2ban")
+PROFILES = ("php", "mysql", "phpmyadmin", "pgadmin", "tunnel", "fail2ban", "notify")
 VOLUMES = {"POSTGRES_DATA": "postgres_data", "MYSQL_DATA": "mysql_data", "REDIS_DATA": "redis_data"}
 VARIABLE = re.compile(r"^([A-Z][A-Z0-9_]*)=(.*)$")
 NAME = re.compile(r"[a-z][a-z0-9_-]{0,27}")  # 28 characters: with "_app" it fits into 32, the limit of MySQL

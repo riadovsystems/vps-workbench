@@ -1,0 +1,3 @@
+# Your list of services; targets.example.toml stays in git
+/monitor/targets.toml
+/storage/

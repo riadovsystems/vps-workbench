@@ -31,7 +31,13 @@ GITLEAKS = re.compile(r"GITLEAKS_VERSION: (\S+)")
 def pins() -> dict[tuple[str, str], list[str]]:
     """(package, version) -> files that pin it."""
     found: dict[tuple[str, str], list[str]] = {}
-    patterns = ("requirements*.txt", "dev/tools/*/requirements.txt", "dev/PROJECT_TEMPLATE/**/requirements/*.txt")
+    patterns = (
+        "requirements*.txt",
+        "api/requirements*.txt",
+        "bots/service_bot/requirements*.txt",
+        "dev/tools/*/requirements.txt",
+        "dev/PROJECT_TEMPLATE/**/requirements/*.txt",
+    )
     files = sorted({path for pattern in patterns for path in ROOT.glob(pattern)})
     texts = {path.relative_to(ROOT).as_posix(): path.read_text(encoding="utf-8") for path in files}
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
