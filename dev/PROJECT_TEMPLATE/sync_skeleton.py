@@ -63,14 +63,15 @@ STACK_ROOT = TEMPLATE_DIR.parents[1]
 # явний, а не маска, бо нова тека в `sites/` не має мовчки потрапляти під розкладку. Новий проєкт дописується туди
 # кроком розгортання (див. `dev/PROJECT_TEMPLATE/README.md`), зразок — `sync_projects.example.json`. Ключі:
 #   `projects` — тека проєкту → примітка;
-#   `self` — ім'я репозиторію, у якому лежить кістяк, якщо він сам живе за цим процесом (порожнє — ні);
+#   `self` — ім'я репозиторію, у якому лежить кістяк, якщо він сам живе за цим процесом (порожнє — ні); без ключа —
+#     `stack`, коли в його корені є `dev/docs/WORKFLOW.md`;
 #   `whole_files_after` — цілий файл зі списку → власні цілі файли, що йдуть одразу за ним (порядок важливий: у ньому
 #     записано хеші в `.skeleton.sha256` проєктів);
 #   `skip_files` — ціль → цілі файли, яких у неї не кладемо (шлях зайнятий її власним файлом).
 CONFIG_FILE = TEMPLATE_DIR / "sync_projects.json"
 CONFIG: dict = json.loads(CONFIG_FILE.read_text(encoding="utf-8")) if CONFIG_FILE.is_file() else {}
 PROJECTS: tuple[str, ...] = tuple(CONFIG.get("projects", {}))
-STACK_NAME: str = CONFIG.get("self", "")
+STACK_NAME: str = CONFIG.get("self", "stack" if (STACK_ROOT / "dev/docs/WORKFLOW.md").is_file() else "")
 
 # Файли зі спільними блоками між маркерами. `CLAUDE.md` — блоки `nuances` і `loop`: без розкладки їх
 # копіювали руками, і в половині проєктів вони розійшлися з кістяком.

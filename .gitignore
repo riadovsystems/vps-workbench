@@ -1,10 +1,43 @@
-# Projects deployed from the template are repositories of their own
-/sites/
-/bots/
+# Your projects, their data, logs and secrets never get into this repository. The directories themselves do, each with a
+# README.md that says what goes there. A new directory needs no rule here; tests/check_layout.py checks these.
 
+# === Projects: every one is a git repository of its own ===
+# To keep one of them in this repository, add an exception below the group: !/bots/my_bot/
+/bots/*
+!/bots/README.md
+/sites/*
+!/sites/README.md
+/libs/*
+!/libs/README.md
+
+# === What the running server writes ===
+/data/*
+!/data/README.md
+/logs/*
+!/logs/README.md
+/backups/db/
+/backups/files/
+/backups/logs/
+/backups/temp/
+/frozen/**/*.age
+/frozen/**/*.tar*
+!/frozen/**/*.sha256
+/frozen/*/code/
+
+# === Secrets ===
 .env
+.env.*
+!.env.example
+*.pem
+*.key
 .claude/settings.local.json
 
+# === Database dumps and logs, wherever they are ===
+*.dump
+*.sql.gz
+*.log
+
+# === Development ===
 __pycache__/
 *.py[cod]
 .venv/
@@ -15,3 +48,6 @@ node_modules/
 /dist/
 /dev/PROJECT_TEMPLATE/stacks/api-spa/web/dist/
 *.tsbuildinfo
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,21 @@
+{
+  "tests": ["tests/test_*.py", "tests/check_*.py"],
+  "slow": [
+    "tests/check_cli.py", "tests/check_deploy.py", "tests/check_deps.py", "tests/check_run_tests.py",
+    "tests/check_ui_check.py"
+  ],
+  "map": {
+    ".gitignore": ["tests/check_layout.py"],
+    ".claude-plugin/": ["tests/check_plugin.py", "tests/check_release.py"],
+    "hooks/": ["tests/check_plugin.py"],
+    "skills/": ["tests/check_plugin.py"],
+    "dev/tools/claude_setup/": ["tests/check_plugin.py"],
+    "dev/tools/finish_item.py": ["tests/check_finish_item.py"],
+    "dev/tools/run_tests.py": ["tests/check_run_tests.py"],
+    "dev/tools/gen_map.py": ["tests/check_gen_map.py"],
+    "dev/tools/ui_check.py": ["tests/check_ui_check.py"
+  ],
+    "dev/tools/clean_shots.py": ["tests/check_clean_shots.py"],
+    "dev/PROJECT_TEMPLATE/": ["tests/check_layout.py"]
+  }
+}

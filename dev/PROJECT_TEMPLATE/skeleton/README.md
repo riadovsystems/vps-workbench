@@ -41,8 +41,8 @@ python <точка входу>
 Основа стека має вже працювати (Postgres, Redis, Nginx у мережі `shared_net`):
 
 ```bash
-docker compose -f /srv/stack/docker/compose.yml up -d
-docker compose -f /srv/stack/<шлях до проєкту>/docker/docker-compose.yml up -d
+docker compose -f /opt/stack/docker/compose.yml up -d
+docker compose -f /opt/stack/<шлях до проєкту>/docker/docker-compose.yml up -d
 ```
 
 Портів на хост проєкт не публікує — увесь зовнішній трафік іде через Nginx стека.

@@ -33,12 +33,12 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command: ["mkdir -p /mnt/logs && chown -R <project>:<project> /mnt/logs"]
     volumes:
-      - /srv/stack/logs/<project>:/mnt/logs
+      - ${STACK_ROOT:-/opt/stack}/logs/<project>:/mnt/logs
     logging:
       driver: json-file
       options:
-        max-size: "1m"
-        max-file: "1"
+        max-size: "5m"
+        max-file: "3"
 
   <project>-app:
     <<: *common
@@ -50,7 +50,7 @@ services:
     expose:
       - "8000"
     volumes:
-      - /srv/stack/logs/<project>:/app/logs
+      - ${STACK_ROOT:-/opt/stack}/logs/<project>:/app/logs
     # Docker healthcheck-а немає навмисно: Docker щопівхвилини запускав би процес у контейнері,
     # а на статус ніхто не реагує. /api/health раз на хвилину опитує один зовнішній монітор
     # (STACKS.md кістяка, «Моніторинг»).

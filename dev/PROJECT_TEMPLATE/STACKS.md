@@ -61,7 +61,7 @@
 `python -m pytest`; `python manage.py check`; `python manage.py runserver` піднімається
 без помилок; `python manage.py makemigrations --check --dry-run` (немає забутих міграцій).
 
-**Збірка й деплой.** `docker/Dockerfile` (`python:3.15.2-slim-trixie`, non-root UID) із двома шарами
+**Збірка й деплой.** `docker/Dockerfile` (`python:3.15.3-slim-trixie`, non-root UID) із двома шарами
 кешу — спершу `requirements/*.txt` окремо від коду; статика — **окремою командою**
 `manage.py collectstatic --noinput`, **не** на старті контейнера (в еталоні перезбірка образу
 не запускає `collectstatic` автоматично — якщо оверлей це змінить, сказати явно в README, щоб
@@ -120,7 +120,7 @@ CRUD-сторінки з логіном і формами, де сервер м�
   не 26 (типи — під рантайм `node:24`, інакше компілятор пропустить API, якого в Node 24 немає);
 - збірка фронта — у Docker-образі на `node:24.22.3-alpine` (у еталоні: `engines.node` пакета —
   `^22.18.0 || >=24.12.0`), двоетапний `docker/Dockerfile`: `web/dist` збирається в
-  build-стадії й копіюється у фінальний `python:3.15.2-slim-trixie` — Node у продакшн-образі немає,
+  build-стадії й копіюється у фінальний `python:3.15.3-slim-trixie` — Node у продакшн-образі немає,
   FastAPI сам роздає статику (`StaticFiles(html=True)`), окремого Nginx-контейнера не заводимо.
 
 **Telegram Mini App — опційний шар**, не в базі оверлею: `web/src/telegram/webapp.ts` і

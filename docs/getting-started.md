@@ -122,14 +122,14 @@ its checks. For the other overlay, use `api-spa` instead of `django` in both com
    python dev/PROJECT_TEMPLATE/sync_skeleton.py
    ```
 
-3. Write it to every project listed in `sync_projects.json`. Unlike `sync`, this script overwrites manual edits of the shared
+3. Write it to the root of the stack and to every project listed in `sync_projects.json`. Unlike `sync`, this script overwrites manual edits of the shared
    text; step 2 names them at the end:
 
    ```bash
    python dev/PROJECT_TEMPLATE/sync_skeleton.py --write
    ```
 
-4. Run `python tests/check_docs_process.py` in each project and commit there. The script does not commit or push.
+4. Run `python tests/check_docs_process.py` in the root and in each project, and commit there. The script does not commit or push.
 
 ## Optional helpers for Claude Code
 

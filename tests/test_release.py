@@ -1,5 +1,7 @@
 """check_release.py lets a consistent release through and stops every kind of mismatch."""
 
+import sys
+
 import pytest
 from check_release import find_problems, notes
 
@@ -48,3 +50,7 @@ def test_mismatch(case, expected):
 
 def test_notes():
     assert notes(READY, "0.2.0") == "- New."
+
+
+if __name__ == "__main__":  # dev/tools/run_tests.py runs every file as a script
+    sys.exit(pytest.main(["-q", __file__]))

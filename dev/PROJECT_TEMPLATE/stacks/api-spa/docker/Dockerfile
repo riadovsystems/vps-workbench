@@ -1,5 +1,5 @@
 # Оверлей API + SPA: ЗАМІНЮЄ docker/Dockerfile кістяка. Двоетапна збірка:
-# node:24.22.3-alpine збирає web/dist, python:3.15.2-slim-trixie роздає API й готову статику
+# node:24.22.3-alpine збирає web/dist, python:3.15.3-slim-trixie роздає API й готову статику
 # — Node у фінальному образі немає.
 
 FROM node:24.22.3-alpine AS web-build
@@ -9,7 +9,7 @@ RUN npm ci --no-audit --no-fund
 COPY web/ .
 RUN npm run build
 
-FROM python:3.15.2-slim-trixie
+FROM python:3.15.3-slim-trixie
 
 WORKDIR /app
 

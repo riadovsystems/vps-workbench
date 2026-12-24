@@ -16,6 +16,9 @@ The files listed here are in Ukrainian. This page says in English what each one 
 | `sync_skeleton.py` | Shows how projects differ from the shared rules; with `--write`, updates them |
 | `sync_projects.example.json` | An example of `sync_projects.json`, the list of your projects |
 
+The stack itself works by the same rules: `CLAUDE.md`, `dev/docs/` and `dev/tools/` in its root are described below, under "In a
+project". What the other directories are for: [What goes where](directories.md).
+
 ## In a project
 
 ### Work files

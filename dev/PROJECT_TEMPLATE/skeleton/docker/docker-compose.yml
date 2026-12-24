@@ -4,13 +4,16 @@ name: <project>
 #
 # Портів на хост НЕ публікуємо: увесь зовнішній трафік іде через Nginx зі спільного стека.
 # Перед запуском основа стека має вже працювати:
-#   docker compose -f /srv/stack/docker/compose.yml up -d
+#   docker compose -f /opt/stack/docker/compose.yml up -d
 #
 # Запуск цього деплою (з будь-якої теки, шляхи всередині відносні до цього файлу):
-#   docker compose -f /srv/stack/<шлях>/docker/docker-compose.yml up -d
+#   docker compose -f /opt/stack/<шлях>/docker/docker-compose.yml up -d
+#
+# Стек лежить не в /opt/stack (інша тека, ноутбук) — задати його корінь змінною оточення:
+#   STACK_ROOT=/шлях/до/стека docker compose -f … up -d
 #
 # Конфігурація — у власному ../.env проєкту (зразок: ../.env.example). Стековий
-# /srv/stack/docker/.env сюди свідомо НЕ підмішується: у ньому креди суперкористувача
+# /opt/stack/docker/.env сюди свідомо НЕ підмішується: у ньому креди суперкористувача
 # Postgres і секрети чужих проєктів. Дефолти значень живуть у коді проєкту —
 # тут вони не дублюються, щоб не було двох джерел правди.
 
@@ -52,13 +55,13 @@ services:
     # і `sh -c` отримав би лише перше («mkdir: missing operand»).
     command: ["mkdir -p /mnt/logs /mnt/storage && chown -R <project>:<project> /mnt/logs /mnt/storage"]
     volumes:
-      - /srv/stack/logs/<project>:/mnt/logs
-      - /srv/stack/data/<project>/storage:/mnt/storage
+      - ${STACK_ROOT:-/opt/stack}/logs/<project>:/mnt/logs
+      - ${STACK_ROOT:-/opt/stack}/data/<project>/storage:/mnt/storage
     logging:
       driver: json-file
       options:
-        max-size: "1m"
-        max-file: "1"
+        max-size: "5m"
+        max-file: "3"
 
   <project>-app:
     <<: *common
@@ -70,8 +73,8 @@ services:
     expose:
       - "8080"
     volumes:
-      - /srv/stack/logs/<project>:/app/logs
-      - /srv/stack/data/<project>/storage:/app/storage
+      - ${STACK_ROOT:-/opt/stack}/logs/<project>:/app/logs
+      - ${STACK_ROOT:-/opt/stack}/data/<project>/storage:/app/storage
     # Docker healthcheck-а немає навмисно: Docker щопівхвилини запускав би процес у контейнері,
     # а на статус ніхто не реагує. /health раз на хвилину опитує один зовнішній монітор
     # (STACKS.md кістяка, «Моніторинг»).

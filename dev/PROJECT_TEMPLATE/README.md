@@ -27,7 +27,7 @@ skeleton/
   pyproject.toml         конфіг Ruff (той самий у всіх проєктах стека)
   requirements.txt       залежності рантайму, пін по версії
   docker/
-    Dockerfile           python:3.15.2-slim-trixie, TZ=Etc/UTC, non-root UID
+    Dockerfile           python:3.15.3-slim-trixie, TZ=Etc/UTC, non-root UID
     docker-compose.yml   init-сервіс + застосунок, мережа shared_net як external
   dev/
     docs/
@@ -57,7 +57,7 @@ skeleton/
 | Параметр | Значення в шаблоні | Де вживається |
 |----------|--------------------|---------------|
 | команда Python | `python` | документація й підказки скриптів; самі скрипти беруть інтерпретатор, яким їх запущено |
-| корінь стека на сервері | `/srv/stack` | `docker/`, `README.md` проєкту: теки `data/`, `logs/`, спільний compose |
+| корінь стека на сервері | `/opt/stack` | `docker/`, `README.md` проєкту: теки `data/`, `logs/`, спільний compose. Для compose проєкту інший корінь досить задати змінною оточення `STACK_ROOT` |
 | спільна мережа Docker | `shared_net` | `docker/docker-compose.yml`; створює її спільний compose (Postgres, Redis, Nginx) |
 | часовий пояс | `Etc/UTC` | `docker/Dockerfile`, `.env.example`, `TIME_ZONE` оверлею Django |
 
@@ -80,8 +80,8 @@ skeleton/
 
 ```bash
 # 1. Скопіювати кістяк у майбутню теку проєкту
-cp -r /srv/stack/dev/PROJECT_TEMPLATE/skeleton /srv/stack/sites/<project>
-cd /srv/stack/sites/<project>
+cp -r /opt/stack/dev/PROJECT_TEMPLATE/skeleton /opt/stack/sites/<project>
+cd /opt/stack/sites/<project>
 
 # 2. Повернути крапки в імена
 mv gitignore .gitignore

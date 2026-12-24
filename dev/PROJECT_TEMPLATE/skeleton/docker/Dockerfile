@@ -1,6 +1,6 @@
 # Образ <project>. Один образ на всі контейнери деплою; різні ролі задаються
 # через `command` у docker-compose.yml, а не окремими образами.
-FROM python:3.15.2-slim-trixie
+FROM python:3.15.3-slim-trixie
 
 WORKDIR /app
 

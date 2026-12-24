@@ -13,10 +13,15 @@
 
 ## Два види файлів
 
-- **Усе поза `dev/`** (файли README, `docs/`, `src/`, `tests/`, CI, маніфести плагіна, `skills/`, `hooks/`) живе в цьому
-  репозиторії. Зміни — звичайним pull request.
-- **`dev/`** (шаблон, правила, інструменти) генерується з приватного джерела, і тут його напряму не правлять. Pull request зі
-  зміною в `dev/` усе одно можна відкрити: супровідник перенесе правку в джерело, і вона повернеться з наступним оновленням.
+- **Генеровані: `dev/PROJECT_TEMPLATE/` і `dev/tools/claude_setup/`.** Їх беруть із приватного джерела, і тут напряму не правлять.
+  Pull request зі зміною в них усе одно можна відкрити: супровідник перенесе правку в джерело, і вона повернеться з наступним
+  оновленням.
+
+  Спільні правила в корені — копії з цього шаблону: текст між маркерами `SKELETON` у `CLAUDE.md` і `dev/docs/WORKFLOW.md` та
+  файли, перелічені в `dev/docs/.skeleton.sha256`. Міняйте шаблон, а не копію.
+- **Усе інше** живе в цьому репозиторії. Зміни — звичайним pull request.
+
+Чергу, журнал і рішення в `dev/docs/` лишайте порожніми: вони для власника клону.
 
 Деякі українські слова в `dev/` шукають скрипти. Перш ніж міняти заголовок, перевірте
 [список слів, які не можна міняти](docs/skeleton-map.uk.md#слова-які-не-можна-міняти).
@@ -29,12 +34,14 @@
 python -m pip install -r requirements-dev.txt
 ```
 
-Додайте свої файли через `git add`: `check_deploy.py` і `check_cli.py` копіюють лише ті, які git уже відстежує. Потім запустіть:
+Додайте свої файли через `git add`: `check_layout.py`, `check_deploy.py` і `check_cli.py` копіюють лише ті, які git уже відстежує. Потім запустіть:
 
 ```bash
 python -m ruff check .
 python -m ruff format --check .
 python tests/check_release.py
+python tests/check_layout.py
+python tests/check_docs_process.py
 python -m pytest -q tests
 python tests/check_plugin.py
 python tests/check_deploy.py

@@ -13,11 +13,15 @@ not be merged. If you need something different, fork the repository: the [MIT li
 
 ## Two kinds of files
 
-- **Everything outside `dev/`** (the README files, `docs/`, `src/`, `tests/`, CI, the plugin manifests, `skills/`, `hooks/`) lives in this
-  repository. Change it with an ordinary pull request.
-- **`dev/`** (the template, the rules, the tools) is generated from a private source and is not edited here directly. You can
-  still open a pull request with a change to `dev/`: the maintainer moves it to the source, and it comes back with the next
-  update.
+- **Generated: `dev/PROJECT_TEMPLATE/` and `dev/tools/claude_setup/`.** They come from a private source and are not edited here
+  directly. You can still open a pull request with a change to them: the maintainer moves it to the source, and it comes back
+  with the next update.
+
+  The shared rules in the root are copies from that template: the text between the `SKELETON` markers in `CLAUDE.md` and
+  `dev/docs/WORKFLOW.md`, and the files listed in `dev/docs/.skeleton.sha256`. Change the template, not the copy.
+- **Everything else** lives in this repository. Change it with an ordinary pull request.
+
+Leave the queue, the log and the decisions in `dev/docs/` empty: they are for the owner of a clone.
 
 The rules and templates in `dev/` are in Ukrainian. The scripts look for some of those words, so check the
 [list of words that must stay](docs/skeleton-map.md#words-that-must-stay-in-ukrainian) before you change a heading.
@@ -30,12 +34,14 @@ Install the tools once:
 python -m pip install -r requirements-dev.txt
 ```
 
-Add your files with `git add`, because `check_deploy.py` and `check_cli.py` copy only files that git already tracks. Then run:
+Add your files with `git add`, because `check_layout.py`, `check_deploy.py` and `check_cli.py` copy only files that git already tracks. Then run:
 
 ```bash
 python -m ruff check .
 python -m ruff format --check .
 python tests/check_release.py
+python tests/check_layout.py
+python tests/check_docs_process.py
 python -m pytest -q tests
 python tests/check_plugin.py
 python tests/check_deploy.py

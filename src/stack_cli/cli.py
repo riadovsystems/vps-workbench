@@ -5,7 +5,8 @@
     vps-workbench sync --write           # update the shared rules; never overwrites a manual edit without --force
 
 The template travels inside the package. A project that lives in a clone of the repository, in `sites/` or `bots/`, uses
-the template of that clone instead: its owner may have changed the rules there. In a clone nothing has to be installed:
+the template of that clone instead: its owner may have changed the rules there. The root of the clone too. In a clone
+nothing has to be installed:
 
     python src/stack_cli/cli.py init sites/demo_app
 
@@ -46,10 +47,9 @@ class CliError(Exception):
 
 
 def clone_of(project: Path) -> Path | None:
-    """The clone of the repository in which this project lives, if it does."""
-    root = project.parent.parent
-    inside = project.parent.name in GROUPS and (root / IN_REPOSITORY / "sync_skeleton.py").is_file()
-    return root if inside else None
+    """The clone of the repository in which this project lives, if it does. The clone itself counts too."""
+    roots = [project, *([project.parent.parent] if project.parent.name in GROUPS else [])]
+    return next((root for root in roots if (root / IN_REPOSITORY / "sync_skeleton.py").is_file()), None)
 
 
 def find_template(clone: Path | None) -> Path:
@@ -106,6 +106,8 @@ def register(template: Path, name: str, title: str) -> None:
 
 
 def project_name(project: Path, clone: Path | None) -> str:
+    if project == clone:
+        return "stack"  # the name sync_skeleton.py gives to the repository of the template itself
     return project.relative_to(clone).as_posix() if clone else project.name
 
 

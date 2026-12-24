@@ -8,7 +8,8 @@ Checked here:
 - the hook command finds a working Python by any of its names and blocks an expensive turn, from a path with a space;
 - the files the skill names exist;
 - the settings snippet in docs/plugin.md and docs/plugin.uk.md matches the manifests;
-- `claude plugin validate --strict`, if Claude Code is installed (otherwise SKIP).
+- `claude plugin validate --strict`, if Claude Code is installed (otherwise SKIP). One warning is expected:
+  the CLAUDE.md in the root is not loaded with the plugin. It is not meant to be: it is for work on the stack.
 
     python tests/check_plugin.py
 
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AGENTS = "dev/PROJECT_TEMPLATE/skeleton/.claude/agents"
 GUARD = "dev/tools/claude_setup/context_guard.py"
 DOCS = ("docs/plugin.md", "docs/plugin.uk.md")
+EXPECTED_WARNING = "CLAUDE.md at the plugin root is not loaded"
 INTERPRETERS = ("python3", "python", "py")
 
 
@@ -160,7 +162,11 @@ def check_cli() -> list[str]:
             encoding="utf-8",
             errors="replace",
         )
-    return [f"claude plugin validate:\n{proc.stdout}{proc.stderr}"] if proc.returncode else []
+    output = proc.stdout + proc.stderr
+    found = re.findall(r"Found (\d+) (error|warning)", output)
+    if proc.returncode == 0 or (found == [("1", "warning")] and EXPECTED_WARNING in output):
+        return []
+    return [f"claude plugin validate:\n{output}"]
 
 
 def main() -> int:

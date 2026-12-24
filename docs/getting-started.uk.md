@@ -120,14 +120,14 @@ python tests/check_deploy.py --stack django --keep DIR
    python dev/PROJECT_TEMPLATE/sync_skeleton.py
    ```
 
-3. Запишіть її в усі проєкти зі списку `sync_projects.json`. На відміну від `sync`, цей скрипт затирає ручні правки спільного
+3. Запишіть її в корінь стека й у всі проєкти зі списку `sync_projects.json`. На відміну від `sync`, цей скрипт затирає ручні правки спільного
    тексту; крок 2 називає їх наприкінці:
 
    ```bash
    python dev/PROJECT_TEMPLATE/sync_skeleton.py --write
    ```
 
-4. У кожному проєкті запустіть `python tests/check_docs_process.py` і зробіть коміт. Сам скрипт не комітить і не пушить.
+4. У корені й у кожному проєкті запустіть `python tests/check_docs_process.py` і зробіть коміт. Сам скрипт не комітить і не пушить.
 
 ## Необов'язкові помічники для Claude Code
 

@@ -21,13 +21,25 @@ There are two ways to use it:
   it. There you can change the shared rules for all of them, use the overlays and let Claude Code set a project up.
 
 ```text
-vps-workbench/             your clone, "the stack"
-  dev/PROJECT_TEMPLATE/   the template: skeleton, overlays, the script that updates shared rules
+vps-workbench/             your clone, "the stack"; on a server usually /opt/stack
   sites/<name>/           your projects: sites, web apps, APIs
   bots/<name>/            your projects: bots
+  libs/<name>/            your libraries for several projects
+  api/                    the internal API of the stack
+  docker/                 settings of the shared services
+  scripts/                commands for the server
+  backups/                backup scripts; the copies stay out of git
+  data/  logs/            what the services write; stays out of git
+  frozen/                 projects you have stopped
+  tests/                  checks of the stack
+  dev/PROJECT_TEMPLATE/   the template: skeleton, overlays, the script that updates shared rules
+  dev/docs/               the queue, plans, log and decisions of the stack itself
 ```
 
-Every project is a git repository of its own; the stack ignores `sites/` and `bots/`.
+All the directories are there from the start, and each has a `README.md` that says what to put in it. `api/`, `docker/`,
+`scripts/` and `backups/` have nothing but that file yet. The whole picture: [What goes where](docs/directories.md).
+
+Every project is a git repository of its own; the stack ignores what is in `sites/`, `bots/` and `libs/`.
 
 A new project starts with everything the agent needs to work step by step:
 
@@ -226,6 +238,7 @@ creates a project, so keep the name in the heading.
 
 ## Documents
 
+- [What goes where](docs/directories.md): the directories of the stack
 - [Getting started](docs/getting-started.md): what the commands do, overlays, updating shared rules
 - [One cycle in detail](docs/example-cycle.md)
 - [Skeleton map](docs/skeleton-map.md): what each file is for, with a glossary of the Ukrainian words

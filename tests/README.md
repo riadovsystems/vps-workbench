@@ -1,0 +1,31 @@
+# tests
+
+Checks of the stack itself.
+
+- **Put here:** `check_*.py`, a script that ends with exit code 0 or 1, and `test_*.py` for pytest. `run_tests.py` starts
+  every file as a script, so end a pytest file with a call of `pytest.main`, as in `test_release.py`.
+- **Do not put here:** tests of a project (they live in its own `tests/`), real tokens or personal data as samples.
+- **Example:** `python tests/check_layout.py`.
+
+Run what your change concerns, or everything:
+
+```bash
+python dev/tools/run_tests.py --changed
+python dev/tools/run_tests.py --all
+```
+
+`--all` takes several minutes and needs the network. `--fast` leaves out the slow checks, listed in `dev/tools/run_tests.json`.
+
+---
+
+# tests (українською)
+
+Перевірки самого стека.
+
+- **Що сюди класти:** `check_*.py` — скрипт, що завершується кодом 0 або 1, і `test_*.py` для pytest. `run_tests.py`
+  запускає кожен файл як скрипт, тож наприкінці файла pytest викличте `pytest.main`, як у `test_release.py`.
+- **Чого не класти:** тести проєкту (вони в його власній теці `tests/`), справжні токени чи персональні дані як зразки.
+- **Приклад:** `python tests/check_layout.py`.
+
+Запускайте те, чого стосується зміна, або все одразу: команди вище. `--all` триває кілька хвилин і потребує мережі. `--fast`
+пропускає повільні перевірки, перелічені в `dev/tools/run_tests.json`.

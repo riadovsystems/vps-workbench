@@ -6,7 +6,7 @@ Works on a temporary git copy of the tracked files of this repository:
 - after the template moved on, `sync --check` names the outdated file and writes nothing, `sync --write` updates it and
   leaves the part of the project alone;
 - `sync --write` does not overwrite a manual edit of the shared text without --force;
-- in a clone, in sites/, the template of the clone is used, and its sync_skeleton.py knows the new project;
+- in a clone the template of the clone is used, in sites/ and in its root, and its sync_skeleton.py knows them all;
 - `uvx --from git+...` creates a project and picks up a newer commit (SKIP without uv).
 
     python tests/check_cli.py       # needs git, requirements-dev.txt and the network, for the build backend
@@ -132,8 +132,12 @@ def check_clone(command: Path, clone: Path) -> None:
         check(text.endswith("The rule of this clone.\n"), f"{name}: not the template of the clone")
         run([command, "sync", "--check", name], clone)
     check("10006" in (clone / "bots/second/docker/Dockerfile").read_text(encoding="utf-8"), "--uid was not used")
-    output = run([sys.executable, TEMPLATE / "sync_skeleton.py"], clone)
-    check("(2 " in output, f"sync_skeleton.py of the clone does not know both projects: {output}")
+    output = run([sys.executable, TEMPLATE / "sync_skeleton.py"], clone, code=1)
+    check("\n  stack: " in output and "1 з 3 " in output, f"expected 3, only the root old: {output}")
+    run([command, "sync", "--write"], clone)
+    check((clone / RULES).read_bytes() == (clone / TEMPLATE / "skeleton" / RULES).read_bytes(), "the root is still old")
+    run([sys.executable, TEMPLATE / "sync_skeleton.py"], clone)
+    run([sys.executable, "tests/check_docs_process.py"], clone)
 
 
 def check_uvx(repo: Path, work: Path) -> None:

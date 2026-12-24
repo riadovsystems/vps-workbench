@@ -1,6 +1,6 @@
 # Оверлей Django: ЗАМІНЮЄ docker/Dockerfile кістяка (не накладається на нього).
 # Один образ на весь деплой; роль контейнера задає command у docker-compose.yml.
-FROM python:3.15.2-slim-trixie
+FROM python:3.15.3-slim-trixie
 
 WORKDIR /app
 
