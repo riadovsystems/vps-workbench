@@ -38,12 +38,18 @@ skeleton/
       BACKLOG.md         черга задач (стартова, порожня)
       PROGRESS.md        журнал (стартовий запис)
       DECISIONS.md       архітектурні рішення DEC-NNN (з поясненням, що сюди пишуть)
+      PRIVACY_STANDARD.md, privacy_standard.json
+                         стандарт «приватність і команди» (розкладається цілим)
+      PRIVACY_REQUESTS.md заготовка: як стандарт виконується в проєкті (проєктний файл)
+      privacy_kit.py     еталонний код `privacy` (розкладається цілим; копія — у пакет коду)
       templates/         PLAN.md і BACKLOG_BLOCK.md — копіювати, не редагувати
       archive/           закриті плани, PROGRESS_ARCHIVE.md, DEPLOY_HISTORY.md, ui/
     tools/               разові команди проєкту
   tests/
     README.md            як писати перевірки
     check_docs_process.py генерична перевірка процесу (див. нижче)
+    check_privacy_standard.py перевірка стандарту «приватність і команди» (розкладається цілим)
+    privacy_adapter.py   заготовка адаптера до неї (проєктний файл, заповнюється під код)
 ```
 
 **Чотири файли лежать без крапки на початку** (`gitignore`, `gitattributes`, `dockerignore`,

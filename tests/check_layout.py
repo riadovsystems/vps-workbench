@@ -50,6 +50,7 @@ HIDDEN = (
     "docker/.env",
     "docker/nginx/site.key",
     "dev/maintenance/reports/security_2026-01-31.md",
+    "dev/docs/legal/own/COMPANY.md",
 )
 VISIBLE = (
     "api/app/my_part/router.py",

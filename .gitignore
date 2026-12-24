@@ -31,6 +31,9 @@
 /dev/maintenance/reports/*
 !/dev/maintenance/reports/README.md
 
+# === Your filled-in agreements, company details and names of clients ===
+/dev/docs/legal/own/
+
 # === Secrets ===
 .env
 .env.*

@@ -49,5 +49,7 @@ extend-ignore = ["DTZ", "BLE001"]
 # The names that get into SQL are checked against a pattern first
 "scripts/*" = ["S603", "S607", "S608"]
 "backups/*" = ["S603", "S607", "S608"]
-"tests/*" = ["S101", "S603", "S607"]
+"tests/*" = ["S101", "S105", "S603", "S607"]
+# Shared with projects, where Ruff does not look into dev/docs/
+"dev/docs/privacy_kit.py" = ["E501"]
 "tests/live_backup.py" = ["S106", "S603", "S607", "S608"]

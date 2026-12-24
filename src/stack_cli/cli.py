@@ -78,6 +78,8 @@ def copy_skeleton(template: Path, project: Path) -> None:
 def fill(project: Path, values: dict[str, str]) -> None:
     """Replace the placeholders and put a dash, "does not apply", into every empty field of the project profile.
 
+    The privacy class and the prefix of variables stay empty: "does not apply" would be an answer, and nobody gave it.
+
     It also touches the shared rules, where the same words are part of the text: sync puts them back."""
     for path in sorted(filter(Path.is_file, project.rglob("*"))):
         raw = path.read_bytes()
@@ -88,7 +90,8 @@ def fill(project: Path, values: dict[str, str]) -> None:
             text = text.replace(old, new)
         path.write_bytes(text.encode("utf-8"))
     workflow = project / "dev/docs/WORKFLOW.md"
-    text = re.sub(r"^(- [^\n:]+): \.\.\.$", r"\1: —", workflow.read_bytes().decode("utf-8"), flags=re.MULTILINE)
+    text = workflow.read_bytes().decode("utf-8")
+    text = re.sub(r"^(- (?!Приватність|Префікс змінних)[^\n:]+): \.\.\.$", r"\1: —", text, flags=re.MULTILINE)
     workflow.write_bytes(text.encode("utf-8"))
 
 

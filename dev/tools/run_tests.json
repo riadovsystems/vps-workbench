@@ -22,6 +22,8 @@
     "dev/tools/audit/query_audit.py": ["tests/check_query_audit.py", "tests/check_auditors.py"],
     "dev/tools/audit/security_scan.py": ["tests/check_security_scan.py", "tests/check_auditors.py"],
     "dev/tools/audit/web_check.py": ["tests/check_web_check.py", "tests/check_auditors.py"],
+    "dev/docs/legal/": ["tests/test_legal_docs.py", "tests/check_layout.py"],
+    "dev/tools/legal_docs.py": ["tests/test_legal_docs.py"],
     "hooks/": ["tests/check_plugin.py"],
     "skills/": ["tests/check_plugin.py"],
     "dev/tools/claude_setup/": ["tests/check_plugin.py"],

@@ -21,7 +21,8 @@ The commands are in the [README](../README.md#quick-start). This page explains w
    | `РРРР-ММ-ДД` | a date (the Ukrainian for YYYY-MM-DD) | today |
 
    The name of the directory must be lowercase Latin letters, digits and `_`, starting with a letter.
-3. Puts a dash into every empty field of the project profile; a dash means "does not apply".
+3. Puts a dash into every empty field of the project profile; a dash means "does not apply". Two fields stay `...`: «Приватність» (privacy)
+   and «Префікс змінних» (prefix of variables). You answer those yourself.
 4. Saves the hashes of the shared rules in `dev/docs/.skeleton.sha256`. By them the project knows whether someone edited the
    shared text. Placeholders inside the shared rules are part of their text and stay as they are.
 5. Runs `git init`. The commit is yours.
@@ -29,7 +30,7 @@ The commands are in the [README](../README.md#quick-start). This page explains w
 In a clone, for a project in `sites/` or `bots/`, `init` takes the template from the clone and also adds the project to
 `dev/PROJECT_TEMPLATE/sync_projects.json`, the list of projects that `sync_skeleton.py` updates.
 
-**The checks.** `check_docs_process.py` checks the process files. `run_tests.py --all` runs all six checks of the project; it
+**The checks.** `check_docs_process.py` checks the process files. `run_tests.py --all` runs all eight checks of the project; it
 took from half a minute to a minute and a quarter. The check of `ui_check.py` reports SKIP if Playwright with Chromium is not
 installed.
 
@@ -41,11 +42,15 @@ installed.
 1. **Project profile** in `dev/docs/WORKFLOW.md`, section «Профіль проєкту»: type, stack, interface languages, themes,
    screen widths, demo data, screenshots. The shared rules read these values. Leave a dash where something does not apply,
    and do not rename the keys: `check_docs_process.py` looks for them.
-2. **Project rules** in the same file, section «Правила проєкту»: extra checks, limits that are easy to break by accident,
+2. **Privacy.** In the profile, «Приватність» is one of `власний сервіс` (your own service), `система клієнта` (a client's system),
+   `без даних людей` (no data about people), `сайт без акаунтів` (a site without accounts); «Префікс змінних» is for example `DEMO_APP`.
+   Then fill in `dev/docs/PRIVACY_REQUESTS.md`: from that moment `check_privacy_standard.py` fails while something is missing. What the
+   words "controller" and "processor" mean: [Personal data](personal-data.md).
+3. **Project rules** in the same file, section «Правила проєкту»: extra checks, limits that are easy to break by accident,
    outside contracts.
-3. **`README.md`** of the project: what it is, how to run it.
-4. **`.env.example`**: the variables your project really uses.
-5. **UID**, if you use a clone: add a row to the table in its [README](../README.md).
+4. **`README.md`** of the project: what it is, how to run it.
+5. **`.env.example`**: the variables your project really uses.
+6. **UID**, if you use a clone: add a row to the table in its [README](../README.md).
 
 In your clone, commit the UID row and `sync_projects.json` separately: the project is a repository of its own.
 

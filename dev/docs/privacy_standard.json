@@ -1,0 +1,1499 @@
+{
+  "schema": 1,
+  "updated": "2026-11-28",
+  "source": "dev/docs/PRIVACY_STANDARD.md",
+  "document": "dev/docs/PRIVACY_STANDARD.md",
+  "profile_field": "Приватність",
+  "classes": {
+    "own_service": {
+      "profile_value": "власний сервіс",
+      "my_data": "file_now",
+      "delete_account": "durable_queue",
+      "inactivity_scope": "account_and_data"
+    },
+    "client_system": {
+      "profile_value": "система клієнта",
+      "my_data": "operator_request",
+      "delete_account": "operator_request",
+      "inactivity_scope": "account_access_only"
+    },
+    "no_personal_data": {
+      "profile_value": "без даних людей",
+      "my_data": null,
+      "delete_account": null,
+      "inactivity_scope": null
+    },
+    "site_no_accounts": {
+      "profile_value": "сайт без акаунтів",
+      "my_data": null,
+      "delete_account": null,
+      "inactivity_scope": null,
+      "accounts": false,
+      "person_request": "contact_operator"
+    }
+  },
+  "commands": {
+    "order": [
+      "start",
+      "help",
+      "language",
+      "support",
+      "terms",
+      "privacy",
+      "my_data",
+      "delete_account"
+    ],
+    "product_commands_after": "start",
+    "only_if_more_than_one_language": [
+      "language"
+    ],
+    "data_commands": [
+      "my_data",
+      "delete_account"
+    ],
+    "data_commands_omitted_for_classes": [
+      "no_personal_data"
+    ],
+    "removed": [
+      "mydata",
+      "export_data",
+      "delete_data",
+      "lang",
+      "contact",
+      "menu"
+    ],
+    "telegram_limits": {
+      "name_pattern": "^[a-z0-9_]{1,32}$",
+      "description_min": 1,
+      "description_max": 256
+    },
+    "private_chats_only": true,
+    "group_features": "only_designed_for_groups_listed_in_privacy_requests_md",
+    "legal_text_render": {
+      "commands": [
+        "terms",
+        "privacy"
+      ],
+      "applies_to": "bot_shows_sectioned_document_in_chat",
+      "parse_mode": "HTML",
+      "first_message": "document_title_and_edition_line",
+      "section_title": "bold_outside_quote",
+      "section_body": "<blockquote expandable>",
+      "message_max_chars": 4096,
+      "whole_sections_per_message": true,
+      "quote_closed_in_same_message": true,
+      "changes_edition": false,
+      "checked_by": "project_test"
+    }
+  },
+  "languages": [
+    "uk",
+    "ru",
+    "en",
+    "pl",
+    "cs",
+    "lt",
+    "lv",
+    "et",
+    "fi"
+  ],
+  "descriptions": {
+    "uk": {
+      "start": "Почати роботу з ботом",
+      "help": "Довідка й список команд",
+      "language": "Змінити мову",
+      "support": "Зв'язатися з підтримкою",
+      "terms": "Умови користування",
+      "privacy": "Політика конфіденційності",
+      "my_data": "Отримати копію своїх даних",
+      "delete_account": "Видалити акаунт і дані"
+    },
+    "ru": {
+      "start": "Начать работу с ботом",
+      "help": "Справка и список команд",
+      "language": "Сменить язык",
+      "support": "Связаться с поддержкой",
+      "terms": "Условия использования",
+      "privacy": "Политика конфиденциальности",
+      "my_data": "Получить копию своих данных",
+      "delete_account": "Удалить аккаунт и данные"
+    },
+    "en": {
+      "start": "Start using the bot",
+      "help": "Help and list of commands",
+      "language": "Change language",
+      "support": "Contact support",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "my_data": "Get a copy of your data",
+      "delete_account": "Delete account and data"
+    },
+    "pl": {
+      "start": "Rozpocznij pracę z botem",
+      "help": "Pomoc i lista poleceń",
+      "language": "Zmień język",
+      "support": "Skontaktuj się z pomocą techniczną",
+      "terms": "Regulamin",
+      "privacy": "Polityka prywatności",
+      "my_data": "Pobierz kopię swoich danych",
+      "delete_account": "Usuń konto i dane"
+    },
+    "cs": {
+      "start": "Začít používat bota",
+      "help": "Nápověda a seznam příkazů",
+      "language": "Změnit jazyk",
+      "support": "Kontaktovat podporu",
+      "terms": "Podmínky používání",
+      "privacy": "Zásady ochrany osobních údajů",
+      "my_data": "Získat kopii svých údajů",
+      "delete_account": "Smazat účet a údaje"
+    },
+    "lt": {
+      "start": "Pradėti naudotis botu",
+      "help": "Pagalba ir komandų sąrašas",
+      "language": "Pakeisti kalbą",
+      "support": "Susisiekti su palaikymo komanda",
+      "terms": "Naudojimo sąlygos",
+      "privacy": "Privatumo politika",
+      "my_data": "Gauti savo duomenų kopiją",
+      "delete_account": "Ištrinti paskyrą ir duomenis"
+    },
+    "lv": {
+      "start": "Sākt darbu ar botu",
+      "help": "Palīdzība un komandu saraksts",
+      "language": "Mainīt valodu",
+      "support": "Sazināties ar atbalsta dienestu",
+      "terms": "Lietošanas noteikumi",
+      "privacy": "Privātuma politika",
+      "my_data": "Saņemt savu datu kopiju",
+      "delete_account": "Dzēst kontu un datus"
+    },
+    "et": {
+      "start": "Alusta boti kasutamist",
+      "help": "Abi ja käskude loend",
+      "language": "Muuda keelt",
+      "support": "Võta ühendust klienditoega",
+      "terms": "Kasutustingimused",
+      "privacy": "Privaatsuspoliitika",
+      "my_data": "Hangi oma andmete koopia",
+      "delete_account": "Kustuta konto ja andmed"
+    },
+    "fi": {
+      "start": "Aloita botin käyttö",
+      "help": "Ohje ja komentoluettelo",
+      "language": "Vaihda kieli",
+      "support": "Ota yhteyttä tukeen",
+      "terms": "Käyttöehdot",
+      "privacy": "Tietosuojakäytäntö",
+      "my_data": "Hae kopio omista tiedoista",
+      "delete_account": "Poista tili ja tiedot"
+    }
+  },
+  "menu": {
+    "when": "bot_start",
+    "on_telegram_error": "log_warning_continue",
+    "base_language": "profile_first_language",
+    "fallback_language": "base_language",
+    "scopes": [
+      {
+        "scope": "all_private_chats",
+        "language_code": null,
+        "language": "base"
+      },
+      {
+        "scope": "all_private_chats",
+        "language_code": "each_bot_language",
+        "language": "same_as_language_code"
+      }
+    ],
+    "allowed_scopes": [
+      "all_private_chats",
+      "chat"
+    ],
+    "forbidden_scopes": [
+      "default",
+      "all_group_chats",
+      "all_chat_administrators"
+    ],
+    "cleanup_on_start": "delete_my_commands_default_scope_if_set",
+    "idempotent": "get_my_commands_before_set_my_commands",
+    "chat_scope": {
+      "only_for": [
+        "chosen_language_differs_from_telegram",
+        "admin_product_commands"
+      ],
+      "on_delete_account": "delete_my_commands"
+    },
+    "manual_publish_tools": false
+  },
+  "data_requests": {
+    "own_service": {
+      "my_data": "file_in_bot_chat_now",
+      "delete_account": "one_confirmation_then_durable_queue_with_retries"
+    },
+    "client_system": {
+      "my_data": "request_waiting_for_operator",
+      "delete_account": "request_waiting_for_operator",
+      "notify": "project_admin_channel",
+      "operator_runs": [
+        "export",
+        "erase"
+      ],
+      "person_gets": [
+        "accepted",
+        "done",
+        "done_partial",
+        "refused"
+      ]
+    },
+    "no_personal_data": {
+      "my_data": "not_published",
+      "delete_account": "not_published"
+    },
+    "site_no_accounts": {
+      "bot": "none_separate_project_own_class",
+      "privacy_tool": "none_site_stores_nothing",
+      "person_request": "contact_operator_from_site",
+      "operator": "answers_what_is_held_and_where_per_privacy_requests_md",
+      "form_backend": "separate_project_own_class"
+    }
+  },
+  "request_messages": {
+    "placeholders": [
+      "request",
+      "action",
+      "date",
+      "kept",
+      "reason",
+      "retention"
+    ],
+    "uk": {
+      "accepted": "Заявку №{request} («{action}») прийнято. Її розгляне адміністратор, результат надійде в цей чат.",
+      "done": "Заявку №{request} («{action}») виконано {date}.",
+      "done_partial": "Заявку №{request} («{action}») виконано {date}. Збережено: {kept}. Чому: {reason}. До коли: {retention}.",
+      "refused": "Заявку №{request} («{action}») не виконано. Причина: {reason}. Питання — /support."
+    }
+  },
+  "new_edition": {
+    "first_acceptance": "at_start_unchanged",
+    "later_editions": "one_notice_per_person_per_edition",
+    "notice_contains": [
+      "edition_number",
+      "edition_date",
+      "link_full_text",
+      "link_previous_edition",
+      "effective_date",
+      "subscription_from_period",
+      "what_to_do_if_disagree"
+    ],
+    "effective_from": "next_period",
+    "effective_from_subscription": "first_billing_period_starting_on_or_after_effective_date",
+    "effective_from_without_subscription": "effective_date_delete_account_before",
+    "one_effective_date_per_notice": true,
+    "edition_text_at_link_unchanged": true,
+    "reasons_for_change_listed_in": "terms_not_notice",
+    "law_min_notice_days": null,
+    "recommended_min_notice_days": 31,
+    "material_negative_change": {
+      "notice": "in_advance",
+      "contains": [
+        "change",
+        "effective_date",
+        "right_to_terminate_days"
+      ],
+      "right_to_terminate_days": 30,
+      "cost_to_person": false
+    },
+    "privacy_policy": {
+      "contract_template": false,
+      "notice": "informational",
+      "contains": [
+        "edition_number",
+        "edition_date",
+        "link_full_text",
+        "link_previous_edition",
+        "effective_date",
+        "what_to_do_if_disagree"
+      ],
+      "gdpr_checked": false,
+      "if_disagree": [
+        "support",
+        "delete_account"
+      ]
+    },
+    "evidence": "who_and_when_notified_edition_number_no_message_text",
+    "blocks_actions": false,
+    "accept_button": false,
+    "reconfirm_on_text_change": false,
+    "person_can_cancel": true,
+    "no_clients_previous_edition": {
+      "applies_when": "no_real_client_on_previous_edition",
+      "real_client": "contract_concluded_on_live_payments",
+      "not_real_clients": [
+        "test_payments",
+        "owner_test_accounts"
+      ],
+      "effective": "on_publication",
+      "notice": "none",
+      "recommended_min_notice_days": null,
+      "evidence": "not_kept_nothing_sent",
+      "new_people": "accept_current_edition_at_start",
+      "record": "product_dec_with_fact_no_clients",
+      "after_first_real_client": "general_order",
+      "manifest": "not_declared_check_does_not_verify_notice_days"
+    },
+    "exceptions": {},
+    "by_class": {
+      "site_no_accounts": {
+        "terms": "notice_by_project_where_accepted",
+        "privacy_policy": "informational_on_site",
+        "contains": [
+          "edition_number",
+          "edition_date",
+          "link_full_text",
+          "link_previous_edition",
+          "effective_date"
+        ],
+        "languages": "manifest_site_languages",
+        "recipients": "none_no_accounts",
+        "evidence": "not_kept_no_recipients"
+      }
+    },
+    "combined_notice": {
+      "terms_and_privacy_same_effective_date": "one_notice",
+      "different_dates": "separate_notices",
+      "material_negative_change": "separate_notice"
+    },
+    "render": {
+      "parse_mode": "HTML",
+      "escape_substituted_text": true,
+      "link": "<a href=\"{url}\">{text}</a>",
+      "link_url": "stable_edition_url",
+      "link_text": {
+        "uk": {
+          "terms_link": "Умови користування",
+          "privacy_link": "Політику конфіденційності",
+          "terms_previous_link": "попередня редакція",
+          "privacy_previous_link": "попередня редакція"
+        },
+        "ru": {
+          "terms_link": "Условия использования",
+          "privacy_link": "Политику конфиденциальности",
+          "terms_previous_link": "предыдущая редакция",
+          "privacy_previous_link": "предыдущая редакция"
+        },
+        "en": {
+          "terms_link": "Terms of Service",
+          "privacy_link": "Privacy Policy",
+          "terms_previous_link": "previous version",
+          "privacy_previous_link": "previous version"
+        },
+        "pl": {
+          "terms_link": "Regulamin",
+          "privacy_link": "Politykę prywatności",
+          "terms_previous_link": "poprzednia wersja",
+          "privacy_previous_link": "poprzednia wersja"
+        }
+      },
+      "effective_date": "{day} {month} {year}",
+      "effective_date_day": "no_leading_zero",
+      "months": {
+        "uk": [
+          "січня",
+          "лютого",
+          "березня",
+          "квітня",
+          "травня",
+          "червня",
+          "липня",
+          "серпня",
+          "вересня",
+          "жовтня",
+          "листопада",
+          "грудня"
+        ],
+        "ru": [
+          "января",
+          "февраля",
+          "марта",
+          "апреля",
+          "мая",
+          "июня",
+          "июля",
+          "августа",
+          "сентября",
+          "октября",
+          "ноября",
+          "декабря"
+        ],
+        "en": [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
+        ],
+        "pl": [
+          "stycznia",
+          "lutego",
+          "marca",
+          "kwietnia",
+          "maja",
+          "czerwca",
+          "lipca",
+          "sierpnia",
+          "września",
+          "października",
+          "listopada",
+          "grudnia"
+        ]
+      },
+      "effective_date_example": {
+        "date": "2026-11-08",
+        "uk": "8 листопада 2026",
+        "ru": "8 ноября 2026",
+        "en": "8 November 2026",
+        "pl": "8 listopada 2026"
+      },
+      "edition_number_and_date_in_notice": true,
+      "other_languages": "project_translates_same_content_and_placeholders",
+      "previous_link_url": "stable_previous_edition_url",
+      "edition": "as_on_document_page",
+      "edition_date": "same_format_as_effective_date"
+    },
+    "languages": [
+      "uk",
+      "ru",
+      "en",
+      "pl"
+    ],
+    "placeholders": [
+      "terms_link",
+      "terms_edition",
+      "terms_edition_date",
+      "terms_previous_link",
+      "privacy_link",
+      "privacy_edition",
+      "privacy_edition_date",
+      "privacy_previous_link",
+      "effective_date",
+      "cancel_where",
+      "change"
+    ],
+    "required_placeholders": [
+      "effective_date"
+    ],
+    "template_placeholders": {
+      "terms_and_privacy_subscription": [
+        "terms_link",
+        "terms_edition",
+        "terms_edition_date",
+        "terms_previous_link",
+        "privacy_link",
+        "privacy_edition",
+        "privacy_edition_date",
+        "privacy_previous_link",
+        "effective_date",
+        "cancel_where"
+      ],
+      "terms_and_privacy_no_subscription": [
+        "terms_link",
+        "terms_edition",
+        "terms_edition_date",
+        "terms_previous_link",
+        "privacy_link",
+        "privacy_edition",
+        "privacy_edition_date",
+        "privacy_previous_link",
+        "effective_date"
+      ],
+      "terms_subscription": [
+        "terms_link",
+        "terms_edition",
+        "terms_edition_date",
+        "terms_previous_link",
+        "effective_date",
+        "cancel_where"
+      ],
+      "terms_no_subscription": [
+        "terms_link",
+        "terms_edition",
+        "terms_edition_date",
+        "terms_previous_link",
+        "effective_date"
+      ],
+      "privacy_policy": [
+        "privacy_link",
+        "privacy_edition",
+        "privacy_edition_date",
+        "privacy_previous_link",
+        "effective_date"
+      ],
+      "terms_material_negative": [
+        "terms_link",
+        "terms_edition",
+        "terms_edition_date",
+        "terms_previous_link",
+        "effective_date",
+        "cancel_where",
+        "change"
+      ],
+      "terms_material_negative_no_subscription": [
+        "terms_link",
+        "terms_edition",
+        "terms_edition_date",
+        "terms_previous_link",
+        "effective_date",
+        "change"
+      ]
+    },
+    "uk": {
+      "terms_and_privacy_subscription": "📄 Ми оновили {terms_link} (редакція {terms_edition} від {terms_edition_date}; {terms_previous_link}) та {privacy_link} (редакція {privacy_edition} від {privacy_edition_date}; {privacy_previous_link}). Нові редакції почнуть діяти <b>{effective_date}</b>, а для Підписки — з першого платіжного періоду після цієї дати. Якщо ви згодні, нічого робити не потрібно. Якщо ні — до цієї дати можна безкоштовно скасувати Підписку {cancel_where} або видалити акаунт через /delete_account.",
+      "terms_and_privacy_no_subscription": "📄 Ми оновили {terms_link} (редакція {terms_edition} від {terms_edition_date}; {terms_previous_link}) та {privacy_link} (редакція {privacy_edition} від {privacy_edition_date}; {privacy_previous_link}). Нові редакції почнуть діяти <b>{effective_date}</b>. Якщо ви згодні, нічого робити не потрібно. Якщо ні — до цієї дати можна безкоштовно видалити акаунт через /delete_account.",
+      "terms_subscription": "📄 Ми оновили {terms_link} (редакція {terms_edition} від {terms_edition_date}; {terms_previous_link}). Нова редакція почне діяти <b>{effective_date}</b>, а для Підписки — з першого платіжного періоду після цієї дати. Якщо ви згодні, нічого робити не потрібно. Якщо ні — до цієї дати можна безкоштовно скасувати Підписку {cancel_where} або видалити акаунт через /delete_account.",
+      "terms_no_subscription": "📄 Ми оновили {terms_link} (редакція {terms_edition} від {terms_edition_date}; {terms_previous_link}). Нова редакція почне діяти <b>{effective_date}</b>. Якщо ви згодні, нічого робити не потрібно. Якщо ні — до цієї дати можна безкоштовно видалити акаунт через /delete_account.",
+      "privacy_policy": "📄 Ми оновили {privacy_link} (редакція {privacy_edition} від {privacy_edition_date}; {privacy_previous_link}). Нова редакція почне діяти <b>{effective_date}</b>. Якщо ви згодні, нічого робити не потрібно. Якщо ні — напишіть нам через /support або видаліть акаунт через /delete_account.",
+      "terms_material_negative": "📄 Ми оновили {terms_link} (редакція {terms_edition} від {terms_edition_date}; {terms_previous_link}), і з <b>{effective_date}</b> зміниться сервіс: {change}. Для Підписки нова редакція почне діяти з першого платіжного періоду після цієї дати. Якщо ви не згодні, можна безкоштовно розірвати договір — скасувати Підписку {cancel_where} або видалити акаунт через /delete_account — до цієї дати або протягом 30 днів після неї.",
+      "terms_material_negative_no_subscription": "📄 Ми оновили {terms_link} (редакція {terms_edition} від {terms_edition_date}; {terms_previous_link}), і з <b>{effective_date}</b> зміниться сервіс: {change}. Якщо ви не згодні, можна безкоштовно розірвати договір — видалити акаунт через /delete_account до цієї дати або протягом 30 днів після неї."
+    },
+    "ru": {
+      "terms_and_privacy_subscription": "📄 Мы обновили {terms_link} (редакция {terms_edition} от {terms_edition_date}; {terms_previous_link}) и {privacy_link} (редакция {privacy_edition} от {privacy_edition_date}; {privacy_previous_link}). Новые редакции начнут действовать <b>{effective_date}</b>, а для Подписки — с первого платёжного периода после этой даты. Если вы согласны, ничего делать не нужно. Если нет — до этой даты можно бесплатно отменить Подписку {cancel_where} или удалить аккаунт через /delete_account.",
+      "terms_and_privacy_no_subscription": "📄 Мы обновили {terms_link} (редакция {terms_edition} от {terms_edition_date}; {terms_previous_link}) и {privacy_link} (редакция {privacy_edition} от {privacy_edition_date}; {privacy_previous_link}). Новые редакции начнут действовать <b>{effective_date}</b>. Если вы согласны, ничего делать не нужно. Если нет — до этой даты можно бесплатно удалить аккаунт через /delete_account.",
+      "terms_subscription": "📄 Мы обновили {terms_link} (редакция {terms_edition} от {terms_edition_date}; {terms_previous_link}). Новая редакция начнёт действовать <b>{effective_date}</b>, а для Подписки — с первого платёжного периода после этой даты. Если вы согласны, ничего делать не нужно. Если нет — до этой даты можно бесплатно отменить Подписку {cancel_where} или удалить аккаунт через /delete_account.",
+      "terms_no_subscription": "📄 Мы обновили {terms_link} (редакция {terms_edition} от {terms_edition_date}; {terms_previous_link}). Новая редакция начнёт действовать <b>{effective_date}</b>. Если вы согласны, ничего делать не нужно. Если нет — до этой даты можно бесплатно удалить аккаунт через /delete_account.",
+      "privacy_policy": "📄 Мы обновили {privacy_link} (редакция {privacy_edition} от {privacy_edition_date}; {privacy_previous_link}). Новая редакция начнёт действовать <b>{effective_date}</b>. Если вы согласны, ничего делать не нужно. Если нет — напишите нам через /support или удалите аккаунт через /delete_account.",
+      "terms_material_negative": "📄 Мы обновили {terms_link} (редакция {terms_edition} от {terms_edition_date}; {terms_previous_link}), и с <b>{effective_date}</b> изменится сервис: {change}. Для Подписки новая редакция начнёт действовать с первого платёжного периода после этой даты. Если вы не согласны, можно бесплатно расторгнуть договор — отменить Подписку {cancel_where} или удалить аккаунт через /delete_account — до этой даты или в течение 30 дней после неё.",
+      "terms_material_negative_no_subscription": "📄 Мы обновили {terms_link} (редакция {terms_edition} от {terms_edition_date}; {terms_previous_link}), и с <b>{effective_date}</b> изменится сервис: {change}. Если вы не согласны, можно бесплатно расторгнуть договор — удалить аккаунт через /delete_account до этой даты или в течение 30 дней после неё."
+    },
+    "en": {
+      "terms_and_privacy_subscription": "📄 We've updated our {terms_link} (version {terms_edition} dated {terms_edition_date}; {terms_previous_link}) and {privacy_link} (version {privacy_edition} dated {privacy_edition_date}; {privacy_previous_link}). The new versions take effect on <b>{effective_date}</b> (for your Subscription, from the first billing period after that date). If you agree, there's nothing you need to do. If not, until then you can cancel your Subscription {cancel_where} or delete your account with /delete_account, free of charge.",
+      "terms_and_privacy_no_subscription": "📄 We've updated our {terms_link} (version {terms_edition} dated {terms_edition_date}; {terms_previous_link}) and {privacy_link} (version {privacy_edition} dated {privacy_edition_date}; {privacy_previous_link}). The new versions take effect on <b>{effective_date}</b>. If you agree, there's nothing you need to do. If not, until then you can delete your account with /delete_account, free of charge.",
+      "terms_subscription": "📄 We've updated our {terms_link} (version {terms_edition} dated {terms_edition_date}; {terms_previous_link}). The new version takes effect on <b>{effective_date}</b> (for your Subscription, from the first billing period after that date). If you agree, there's nothing you need to do. If not, until then you can cancel your Subscription {cancel_where} or delete your account with /delete_account, free of charge.",
+      "terms_no_subscription": "📄 We've updated our {terms_link} (version {terms_edition} dated {terms_edition_date}; {terms_previous_link}). The new version takes effect on <b>{effective_date}</b>. If you agree, there's nothing you need to do. If not, until then you can delete your account with /delete_account, free of charge.",
+      "privacy_policy": "📄 We've updated our {privacy_link} (version {privacy_edition} dated {privacy_edition_date}; {privacy_previous_link}). The new version takes effect on <b>{effective_date}</b>. If you agree, there's nothing you need to do. If not, write to us via /support or delete your account with /delete_account.",
+      "terms_material_negative": "📄 We've updated our {terms_link} (version {terms_edition} dated {terms_edition_date}; {terms_previous_link}), and from <b>{effective_date}</b> the service will change: {change}. For your Subscription, the new version applies from the first billing period after that date. If you don't agree, you can end the contract free of charge — cancel your Subscription {cancel_where} or delete your account with /delete_account — before that date or within 30 days after it.",
+      "terms_material_negative_no_subscription": "📄 We've updated our {terms_link} (version {terms_edition} dated {terms_edition_date}; {terms_previous_link}), and from <b>{effective_date}</b> the service will change: {change}. If you don't agree, you can end the contract free of charge by deleting your account with /delete_account before that date or within 30 days after it."
+    },
+    "pl": {
+      "terms_and_privacy_subscription": "📄 Zaktualizowaliśmy {terms_link} (wersja {terms_edition} z {terms_edition_date}; {terms_previous_link}) i {privacy_link} (wersja {privacy_edition} z {privacy_edition_date}; {privacy_previous_link}). Nowe wersje zaczną obowiązywać <b>{effective_date}</b>, a w przypadku Subskrypcji — od pierwszego okresu rozliczeniowego po tej dacie. Jeśli się zgadzasz, nic nie trzeba robić. Jeśli nie — do tego czasu możesz bezpłatnie anulować Subskrypcję {cancel_where} lub usunąć konto przez /delete_account.",
+      "terms_and_privacy_no_subscription": "📄 Zaktualizowaliśmy {terms_link} (wersja {terms_edition} z {terms_edition_date}; {terms_previous_link}) i {privacy_link} (wersja {privacy_edition} z {privacy_edition_date}; {privacy_previous_link}). Nowe wersje zaczną obowiązywać <b>{effective_date}</b>. Jeśli się zgadzasz, nic nie trzeba robić. Jeśli nie — do tego czasu możesz bezpłatnie usunąć konto przez /delete_account.",
+      "terms_subscription": "📄 Zaktualizowaliśmy {terms_link} (wersja {terms_edition} z {terms_edition_date}; {terms_previous_link}). Nowa wersja zacznie obowiązywać <b>{effective_date}</b>, a w przypadku Subskrypcji — od pierwszego okresu rozliczeniowego po tej dacie. Jeśli się zgadzasz, nic nie trzeba robić. Jeśli nie — do tego czasu możesz bezpłatnie anulować Subskrypcję {cancel_where} lub usunąć konto przez /delete_account.",
+      "terms_no_subscription": "📄 Zaktualizowaliśmy {terms_link} (wersja {terms_edition} z {terms_edition_date}; {terms_previous_link}). Nowa wersja zacznie obowiązywać <b>{effective_date}</b>. Jeśli się zgadzasz, nic nie trzeba robić. Jeśli nie — do tego czasu możesz bezpłatnie usunąć konto przez /delete_account.",
+      "privacy_policy": "📄 Zaktualizowaliśmy {privacy_link} (wersja {privacy_edition} z {privacy_edition_date}; {privacy_previous_link}). Nowa wersja zacznie obowiązywać <b>{effective_date}</b>. Jeśli się zgadzasz, nic nie trzeba robić. Jeśli nie — napisz do nas przez /support lub usuń konto przez /delete_account.",
+      "terms_material_negative": "📄 Zaktualizowaliśmy {terms_link} (wersja {terms_edition} z {terms_edition_date}; {terms_previous_link}), a od <b>{effective_date}</b> zmieni się usługa: {change}. W przypadku Subskrypcji nowa wersja zacznie obowiązywać od pierwszego okresu rozliczeniowego po tej dacie. Jeśli się nie zgadzasz, możesz bezpłatnie rozwiązać umowę — anulować Subskrypcję {cancel_where} lub usunąć konto przez /delete_account — przed tą datą albo w ciągu 30 dni po niej.",
+      "terms_material_negative_no_subscription": "📄 Zaktualizowaliśmy {terms_link} (wersja {terms_edition} z {terms_edition_date}; {terms_previous_link}), a od <b>{effective_date}</b> zmieni się usługa: {change}. Jeśli się nie zgadzasz, możesz bezpłatnie rozwiązać umowę — usunąć konto przez /delete_account przed tą datą albo w ciągu 30 dni po niej."
+    },
+    "previous_edition_link": "stable_url_of_previous_edition_kept_published",
+    "first_edition": "no_notice_first_acceptance",
+    "delivery": "broadcast",
+    "per_document_placeholders": {
+      "terms_link": [
+        "terms_edition",
+        "terms_edition_date",
+        "terms_previous_link"
+      ],
+      "privacy_link": [
+        "privacy_edition",
+        "privacy_edition_date",
+        "privacy_previous_link"
+      ]
+    }
+  },
+  "retention": {
+    "inactivity": {
+      "days": 365,
+      "warn_days_before": [
+        30,
+        7
+      ],
+      "from": "last_person_activity",
+      "scope_by_class": "classes.*.inactivity_scope"
+    },
+    "deletion_journal": {
+      "days": 730,
+      "from": "journal_record"
+    },
+    "request_journal": {
+      "days": 730,
+      "from": "journal_record",
+      "personal_data": false
+    },
+    "app_logs": {
+      "days": 30,
+      "max_file_mb": 5,
+      "files": 3,
+      "from": "log_record"
+    },
+    "docker_logs": {
+      "driver": "json-file",
+      "max_size_mb": 5,
+      "max_file": 3,
+      "age_guaranteed": false
+    },
+    "queues": {
+      "days": 30,
+      "from": "task_finished",
+      "unfinished": "kept"
+    },
+    "temporary_data": {
+      "days": 30,
+      "from": "created"
+    },
+    "dialog_state": {
+      "days": 30,
+      "from": "last_state_write",
+      "mechanism": "storage_ttl_one_config_place_not_per_command",
+      "applies": "bot_not_null"
+    },
+    "client_system_records_and_media": {
+      "days": null,
+      "default": "not_deleted"
+    },
+    "form_requests": {
+      "days": null,
+      "stored_by_site": false,
+      "manifest_form": "not_applicable_with_reason_while_no_form_sends",
+      "backend": "relay_to_owner_personal_bot_stores_nothing_else_separate_project_own_class",
+      "classes": [
+        "site_no_accounts"
+      ],
+      "open_question": null,
+      "months": 12,
+      "mechanism": "telegram_auto_delete_timer_owner_chat",
+      "timer_range": "1_day_to_1_year",
+      "delivery": "owner_personal_bot",
+      "stored_by_backend": false
+    },
+    "backups": {
+      "env": "BACKUP_DAYS",
+      "days": 14
+    }
+  },
+  "dev_notifications": {
+    "bot": "service_bot",
+    "channel": "owner_personal_bot",
+    "thread": "Logs",
+    "transport": "stack_api_notify_log_urllib",
+    "endpoint": {
+      "method": "POST",
+      "path": "/notify/log",
+      "default_url": "http://api:8000/notify/log",
+      "header": "X-Notify-Token",
+      "source_from": "token",
+      "levels": [
+        "WARNING",
+        "ERROR",
+        "CRITICAL"
+      ],
+      "limits": {
+        "message": 4000,
+        "module": 120,
+        "details": 20000
+      },
+      "user_agent": "own_not_python_urllib",
+      "contract": "docs/notifications.md"
+    },
+    "env": [
+      "<PREFIX>_NOTIFY_TOKEN",
+      "<PREFIX>_NOTIFY_URL"
+    ],
+    "env_optional": [
+      "<PREFIX>_NOTIFY_URL"
+    ],
+    "disabled_when": "empty_notify_token_warning_on_start",
+    "dev_chat_must_differ_from": null,
+    "dev_chat_equal_admin_allowed": null,
+    "personal_data": false,
+    "events": [
+      {
+        "id": "deletion_stuck",
+        "after_hours": 24,
+        "applies_to": "every_deletion_queue"
+      },
+      {
+        "id": "cleanup_failed",
+        "statuses": [
+          "failed",
+          "expired"
+        ]
+      },
+      {
+        "id": "log_warning",
+        "min_level": "WARNING",
+        "applies_to": "project_app_logs"
+      }
+    ],
+    "alert_level": "ERROR",
+    "alert_module": "queue_name",
+    "log_handler": {
+      "kit": "NotifyLogHandler",
+      "min_level": "WARNING",
+      "module": "logger_name",
+      "details": "traceback",
+      "delivery": "background_thread_bounded_queue",
+      "skips": [
+        "own_thread",
+        "privacy_kit.notify"
+      ]
+    },
+    "throttle": {
+      "per": "queue_request",
+      "after_hours": 24,
+      "every_hours": 24,
+      "state_column": "dev_alert_at"
+    },
+    "on_send_failure": "log_warning_without_token_queue_continues",
+    "retry_on_failure": false,
+    "counts_only_successful_sends": true,
+    "config_conflict": null,
+    "text_contains": [
+      "project",
+      "queue",
+      "queue_row_id",
+      "hours_in_queue",
+      "attempts",
+      "last_error_code"
+    ],
+    "kit": [
+      "NotifySender",
+      "DevNotifier.from_env",
+      "NotifyLogHandler",
+      "alert_if_due",
+      "deletion_stuck_text",
+      "cleanup_failed_text"
+    ]
+  },
+  "privacy_tool": {
+    "name": "privacy",
+    "subcommands": [
+      "find",
+      "export",
+      "erase",
+      "status",
+      "journal",
+      "replay",
+      "purge"
+    ],
+    "flags": [
+      "--tg-id",
+      "--phone",
+      "--out",
+      "--apply",
+      "--request"
+    ],
+    "request_required_with": [
+      "--apply",
+      "export"
+    ],
+    "without_apply": "plan_only",
+    "help_language": "uk",
+    "contract_flags": [
+      "--actor",
+      "--journal"
+    ],
+    "base_flags": {
+      "find": [
+        "--tg-id",
+        "--phone",
+        "--request",
+        "--actor"
+      ],
+      "export": [
+        "--tg-id",
+        "--phone",
+        "--request",
+        "--out",
+        "--actor"
+      ],
+      "erase": [
+        "--tg-id",
+        "--phone",
+        "--request",
+        "--apply",
+        "--actor"
+      ],
+      "status": [
+        "--request",
+        "--actor"
+      ],
+      "journal": [
+        "--out",
+        "--actor"
+      ],
+      "replay": [
+        "--journal",
+        "--request",
+        "--apply",
+        "--actor"
+      ],
+      "purge": [
+        "--request",
+        "--apply",
+        "--actor"
+      ]
+    },
+    "subject_required_for": {
+      "find": [
+        "--tg-id",
+        "--phone",
+        "--record",
+        "--name",
+        "--request"
+      ],
+      "export": [
+        "--tg-id",
+        "--phone",
+        "--record",
+        "--request"
+      ],
+      "erase": [
+        "--tg-id",
+        "--phone",
+        "--record",
+        "--request"
+      ]
+    },
+    "extra_flags": {
+      "--record": {
+        "value": "ТИП:ID",
+        "repeatable": true,
+        "subcommands": [
+          "find",
+          "export",
+          "erase"
+        ]
+      },
+      "--name": {
+        "value": "ТЕКСТ",
+        "subcommands": [
+          "find"
+        ]
+      },
+      "--role": {
+        "choices": [
+          "client",
+          "worker"
+        ],
+        "subcommands": [
+          "find",
+          "export",
+          "erase"
+        ]
+      },
+      "--delete-media": {
+        "subcommands": [
+          "erase"
+        ]
+      },
+      "--keep-media": {
+        "subcommands": [
+          "erase"
+        ]
+      },
+      "--forfeit-balance": {
+        "subcommands": [
+          "erase"
+        ]
+      },
+      "--close-access": {
+        "subcommands": [
+          "erase"
+        ]
+      },
+      "--confirm-mixed": {
+        "subcommands": [
+          "export",
+          "erase"
+        ]
+      },
+      "--drive-root": {
+        "value": "ID",
+        "subcommands": [
+          "find",
+          "erase"
+        ]
+      },
+      "--media-dir": {
+        "value": "ТЕКА",
+        "subcommands": [
+          "export",
+          "erase"
+        ]
+      },
+      "--refuse": {
+        "value": "КОД",
+        "subcommands": [
+          "export",
+          "erase"
+        ]
+      },
+      "--legacy-sha256": {
+        "value": "ФАЙЛ",
+        "subcommands": [
+          "replay"
+        ]
+      },
+      "--snapshot-at": {
+        "value": "ДАТА",
+        "subcommands": [
+          "replay"
+        ]
+      },
+      "--isolated": {
+        "subcommands": [
+          "replay"
+        ]
+      }
+    },
+    "extra_flags_rule": "only_from_this_dictionary_new_name_via_stack_skeleton",
+    "mutually_exclusive": [
+      [
+        "--delete-media",
+        "--keep-media"
+      ]
+    ],
+    "exit_codes": {
+      "0": "done_or_plan_or_already_clean_or_not_found",
+      "1": "unexpected_error_traceback",
+      "2": "refused_nothing_changed",
+      "3": "external_failure_repeat_same_command"
+    },
+    "plan_output": {
+      "states": {
+        "plan": "ПЛАН — нічого не змінено (виконати: --apply --request <номер>)",
+        "done": "ВИКОНАНО",
+        "already_clean": "УЖЕ ЧИСТО — змінювати нічого",
+        "not_found": "НЕ ЗНАЙДЕНО — даних цієї людини немає, нічого не змінено",
+        "refused": "ВІДМОВА",
+        "failed": "ЗБІЙ"
+      },
+      "actions": {
+        "erase": "видалити",
+        "minimize": "знеособити",
+        "retain": "зберегти",
+        "manual": "вручну"
+      },
+      "lines": [
+        "<заголовок>[ (<код>)][: <пояснення>]",
+        "запит: R-<id>",
+        "- [<дія>] <категорія>: <кількість>[ — підстава: <підстава>]",
+        "УВАГА: <попередження>",
+        "разом: видалити N, знеособити N, зберегти N, вручну N"
+      ],
+      "personal_data": false,
+      "internal_record_ids": "allowed"
+    },
+    "invocation": {
+      "record_in": "dev/docs/PRIVACY_REQUESTS.md",
+      "examples": [
+        "python manage.py privacy <підкоманда> …",
+        "python -m <пакет>.privacy <підкоманда> …"
+      ],
+      "code_in_docker_image": true,
+      "not_under": "dev/"
+    },
+    "request_number": {
+      "format": "R-<id>",
+      "new": "new",
+      "issued_by": "request_journal",
+      "free_text_numbers": false
+    },
+    "request_journal": {
+      "personal_data": false,
+      "retention": "retention.request_journal",
+      "tables": {
+        "privacy_requests": {
+          "id": "bigint_identity",
+          "action": [
+            "my_data",
+            "delete_account",
+            "other"
+          ],
+          "source": [
+            "bot",
+            "operator"
+          ],
+          "status": [
+            "waiting_operator",
+            "queued",
+            "done",
+            "done_partial",
+            "refused",
+            "failed"
+          ],
+          "reason_code": "latin_identifier_or_null",
+          "created_at": "timestamptz",
+          "closed_at": "timestamptz_or_null",
+          "notified_at": "timestamptz_or_null"
+        },
+        "privacy_request_runs": {
+          "id": "bigint_identity",
+          "request_id": "fk_privacy_requests",
+          "subcommand": "privacy_tool.subcommands",
+          "applied": "bool",
+          "actor": "operator_login",
+          "started_at": "timestamptz",
+          "finished_at": "timestamptz",
+          "result": [
+            "plan",
+            "done",
+            "already_clean",
+            "not_found",
+            "refused",
+            "failed"
+          ],
+          "exit_code": "privacy_tool.exit_codes",
+          "counts": "json_action_to_int",
+          "reason_code": "latin_identifier_or_null"
+        }
+      },
+      "runs_logged": "every_run_with_request",
+      "temporary_contact": {
+        "table": "privacy_request_contacts",
+        "columns": [
+          "request_id",
+          "tg_id",
+          "language"
+        ],
+        "only_for": "client_system",
+        "deleted": "after_result_message_sent",
+        "retention": "retention.temporary_data"
+      }
+    },
+    "deletion_journal": {
+      "table": "deletion_log",
+      "columns": {
+        "key_hmac": "hex64",
+        "deleted_at": "timestamptz",
+        "initiator": [
+          "user",
+          "operator",
+          "inactivity",
+          "replay"
+        ],
+        "scope": "latin_identifier"
+      },
+      "hmac": {
+        "algorithm": "HMAC-SHA256",
+        "encoding": "hex_lowercase",
+        "message": "str(tg_id) | <kind>:<value>",
+        "kinds": {
+          "telegram_id": null,
+          "phone": "phone",
+          "record": "<тип запису>"
+        },
+        "secret": "project_env_<PREFIX>_PRIVACY_HMAC_SECRET_min_32_chars_not_in_db"
+      },
+      "retention": "retention.deletion_journal",
+      "copy_outside_db": "privacy journal --out <тека>",
+      "replay_rule": "record_key_in_journal_and_created_at_le_deleted_at",
+      "existing_hmac_journals": "keep_format_no_migration",
+      "legacy_sha256": {
+        "convert_to_hmac": false,
+        "why": "source_id_gone_after_erase",
+        "kept_in": "operator_journal_not_db",
+        "replay_flag": "--legacy-sha256",
+        "until": "last_entry_older_than_retention.deletion_journal",
+        "new_deletions": "hmac_only"
+      }
+    },
+    "deletion_queue": {
+      "retry_delays_sec": [
+        60,
+        300,
+        900,
+        3600,
+        10800,
+        21600
+      ],
+      "after_last": "repeat_last_forever",
+      "dev_alert": "dev_notifications.throttle",
+      "columns": [
+        "requested_at",
+        "attempts",
+        "next_attempt_at",
+        "last_error",
+        "dev_alert_at"
+      ],
+      "last_error": "latin_code_only"
+    },
+    "client_system_requests": {
+      "on_bot_command": [
+        "privacy_requests.status=waiting_operator",
+        "privacy_request_contacts",
+        "notify_project_admin_channel",
+        "person_message_accepted"
+      ],
+      "admin_channel": "project_admin_chats_not_dev_bot",
+      "operator": [
+        "privacy export --request R-<id> --out <тека>",
+        "privacy erase --request R-<id> --apply",
+        "privacy erase|export --request R-<id> --refuse <код> --apply"
+      ],
+      "person_gets": "request_messages",
+      "sent_by": "bot_process_rows_with_result_and_null_notified_at"
+    },
+    "kit": {
+      "reference": "dev/docs/privacy_kit.py",
+      "version": 4,
+      "dependencies": "python_stdlib_only",
+      "project_copy": "byte_identical_in_image_code_package",
+      "project_copy_path": "privacy_manifest.json privacy_tool.kit_path",
+      "check": "tests/check_privacy_standard.py",
+      "env_prefix_for_actor": "dispatch(env_prefix=...) reads <PREFIX>_PRIVACY_ACTOR",
+      "notify": "NotifySender; DevNotifier.from_env(prefix=...) and NotifyLogHandler(prefix=...) read <PREFIX>_NOTIFY_TOKEN, <PREFIX>_NOTIFY_URL",
+      "broadcast": "BroadcastThrottle, TelegramSender.deliver -> SendResult, broadcast(sender, claim, mark)"
+    }
+  },
+  "broadcast": {
+    "applies_to": [
+      "new_edition_notice",
+      "inactivity_warning",
+      "request_result",
+      "product_announcement"
+    ],
+    "telegram_limits": {
+      "checked": "2026-11-08",
+      "bot_api": "10.3 (2026-08-24)",
+      "sources": [
+        "https://core.telegram.org/bots/faq#my-bot-is-hitting-limits-how-do-i-avoid-this",
+        "https://core.telegram.org/bots/api#responseparameters"
+      ],
+      "per_chat_per_second": 1,
+      "per_group_per_minute": 20,
+      "bulk_per_second": 30,
+      "paid_broadcast_per_second": 1000,
+      "paid_broadcast_stars_per_message": 0.1,
+      "flood_error_code": 429,
+      "retry_after": "parameters.retry_after",
+      "spread_large_broadcasts_hours": [
+        8,
+        12
+      ]
+    },
+    "rate_per_second": 25,
+    "spacing": "even",
+    "chat_min_interval_sec": 1.0,
+    "group_min_interval_sec": 3.0,
+    "paid_broadcast": false,
+    "batch_size": 100,
+    "max_attempts": 5,
+    "state": "db_row_per_recipient",
+    "unique_key": [
+      "broadcast",
+      "recipient"
+    ],
+    "statuses": [
+      "pending",
+      "sending",
+      "sent",
+      "blocked",
+      "failed",
+      "unknown"
+    ],
+    "sent_evidence": "sent_at",
+    "resume_after_restart": true,
+    "interrupted_sending_becomes": "unknown",
+    "resend_unknown": false,
+    "on_429": "pause_all_for_retry_after_then_retry_same",
+    "on_403": "blocked_no_retry",
+    "on_other_4xx": "failed_no_retry",
+    "on_transient": "retry_with_pause_then_failed",
+    "log": "counters_only",
+    "log_counters": [
+      "sent",
+      "blocked",
+      "failed",
+      "flood_waits",
+      "batches"
+    ],
+    "kit": [
+      "BroadcastThrottle",
+      "TelegramSender.deliver",
+      "broadcast"
+    ]
+  },
+  "manifest": {
+    "schema": 1,
+    "path": "dev/docs/privacy_manifest.json",
+    "adapter": "tests/privacy_adapter.py",
+    "check": "tests/check_privacy_standard.py",
+    "adapter_functions": [
+      "bot_languages",
+      "bot_menu",
+      "privacy_cli",
+      "privacy_kit_path",
+      "retention"
+    ],
+    "adapter_functions_by_class": {
+      "own_service": [
+        "env"
+      ],
+      "client_system": [
+        "env"
+      ],
+      "no_personal_data": [
+        "env"
+      ],
+      "site_no_accounts": [
+        "site"
+      ]
+    },
+    "adapter_functions_with_bot": [
+      "bot_chats"
+    ],
+    "keys": [
+      "schema",
+      "class",
+      "bot",
+      "privacy_tool",
+      "retention"
+    ],
+    "keys_by_class": {
+      "own_service": [
+        "env"
+      ],
+      "client_system": [
+        "env"
+      ],
+      "no_personal_data": [
+        "env"
+      ],
+      "site_no_accounts": [
+        "site"
+      ]
+    },
+    "bot_keys": [
+      "languages",
+      "menu",
+      "menu_scopes",
+      "group_commands"
+    ],
+    "env": {
+      "keys": [
+        "prefix",
+        "names"
+      ],
+      "prefix_from_profile_field": "Префікс змінних",
+      "name_rule": "<prefix>_<env.names[role]>",
+      "null": "role_not_used"
+    },
+    "privacy_tool_required_for": [
+      "own_service",
+      "client_system"
+    ],
+    "must_be_null": {
+      "bot": [
+        "site_no_accounts"
+      ],
+      "privacy_tool": [
+        "site_no_accounts"
+      ]
+    },
+    "site": {
+      "keys": [
+        "languages",
+        "forms",
+        "analytics"
+      ],
+      "form_fields": [
+        "id",
+        "endpoint"
+      ],
+      "form_optional_fields": [
+        "delivery"
+      ],
+      "form_delivery_values": [
+        "owner_personal_bot"
+      ],
+      "form_delivery_required_with_endpoint": true,
+      "form_endpoint": "null_or_relay_to_owner_personal_bot_stores_nothing",
+      "analytics_fields": [
+        "id",
+        "consent"
+      ],
+      "analytics_consent_values": [
+        "before_load"
+      ]
+    },
+    "retention_fields": {
+      "inactivity": [
+        "days",
+        "warn_days_before"
+      ],
+      "deletion_journal": [
+        "days"
+      ],
+      "request_journal": [
+        "days"
+      ],
+      "app_logs": [
+        "days",
+        "max_file_mb",
+        "files"
+      ],
+      "docker_logs": [
+        "driver",
+        "max_size_mb",
+        "max_file"
+      ],
+      "queues": [
+        "days"
+      ],
+      "temporary_data": [
+        "days"
+      ],
+      "dialog_state": [
+        "days",
+        "mechanism"
+      ],
+      "form_requests": [
+        "months",
+        "mechanism"
+      ]
+    },
+    "retention_free_text_fields": {
+      "dialog_state": [
+        "mechanism"
+      ]
+    },
+    "retention_days_alternative": {},
+    "retention_required": {
+      "own_service": [
+        "inactivity",
+        "deletion_journal",
+        "request_journal",
+        "app_logs",
+        "docker_logs",
+        "queues",
+        "temporary_data"
+      ],
+      "client_system": [
+        "inactivity",
+        "deletion_journal",
+        "request_journal",
+        "app_logs",
+        "docker_logs",
+        "queues",
+        "temporary_data"
+      ],
+      "no_personal_data": [
+        "app_logs",
+        "docker_logs"
+      ],
+      "site_no_accounts": [
+        "app_logs",
+        "docker_logs",
+        "form_requests"
+      ]
+    },
+    "retention_required_with_bot": [
+      "dialog_state"
+    ],
+    "retention_forbidden": {
+      "site_no_accounts": [
+        "inactivity",
+        "deletion_journal",
+        "request_journal"
+      ]
+    },
+    "not_applicable": {
+      "form": {
+        "not_applicable": "<причина>"
+      },
+      "allowed_for": [
+        "app_logs",
+        "docker_logs",
+        "queues",
+        "temporary_data",
+        "dialog_state",
+        "form_requests"
+      ],
+      "only_form_for": [
+        "form_requests"
+      ],
+      "only_form_for_while": "no_form_has_endpoint"
+    },
+    "delegation": {
+      "form": {
+        "delegated_to": "project",
+        "reason": "<чому>",
+        "evidence": "<де в коді: lifecycle_owner>"
+      },
+      "allowed_for": [
+        "inactivity"
+      ],
+      "allowed_for_classes": [
+        "own_service"
+      ],
+      "delegated_to_values": [
+        "project"
+      ],
+      "self_delete_fields": [
+        "days",
+        "warn_days_before"
+      ],
+      "self_delete_rule": "якщо сервіс сам видаляє неактивних хоч для частини реєстру (lifecycle_owner=service) — self_delete_fields обов'язкові разом і дорівнюють значенням retention.inactivity"
+    },
+    "not_adopted": {
+      "when": "no_profile_field_no_adapter_no_manifest",
+      "project_check_exit": 0,
+      "project_check_strict_exit": 1
+    },
+    "exempt_projects": {},
+    "exempt_rule": "slug_to_reason_only_by_owner_decision"
+  },
+  "env": {
+    "convention": "<PREFIX>_<NAME>",
+    "profile_field": "Префікс змінних",
+    "prefix_pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$",
+    "names": {
+      "privacy_hmac_secret": "PRIVACY_HMAC_SECRET",
+      "privacy_actor": "PRIVACY_ACTOR",
+      "notify_token": "NOTIFY_TOKEN",
+      "notify_url": "NOTIFY_URL",
+      "privacy_operator": "PRIVACY_OPERATOR",
+      "privacy_contact": "PRIVACY_CONTACT",
+      "privacy_journal_dir": "PRIVACY_JOURNAL_DIR",
+      "privacy_export_dir": "PRIVACY_EXPORT_DIR",
+      "log_dir": "LOG_DIR"
+    },
+    "classes": [
+      "own_service",
+      "client_system",
+      "no_personal_data"
+    ],
+    "required_by_class": {
+      "own_service": [
+        "privacy_hmac_secret",
+        "privacy_actor"
+      ],
+      "client_system": [
+        "privacy_hmac_secret",
+        "privacy_actor"
+      ]
+    },
+    "together": [],
+    "requires": [
+      [
+        "notify_url",
+        "notify_token"
+      ]
+    ],
+    "required_where": {
+      "notify_token": "project_sends_dev_notifications"
+    },
+    "removed_roles": {
+      "dev_bot_token": "notify_token",
+      "dev_chat_id": null
+    },
+    "old_names_read": false
+  }
+}

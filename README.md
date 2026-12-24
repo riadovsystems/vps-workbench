@@ -51,6 +51,9 @@ puts back one database or the whole server: [Backup and restore](docs/backup.md)
 Errors of your services, results of backups and messages from Claude can come to your Telegram, through a bot of your own. A monitor
 tells you when a service stops answering: [Notifications](docs/notifications.md).
 
+For personal data there are templates: a register, an agreement with a client, a privacy policy, terms. They are drafts to show to a lawyer,
+not legal advice. The page also says how to answer a person's request and what to do about a breach: [Personal data](docs/personal-data.md).
+
 Every project is a git repository of its own; the stack ignores what is in `sites/`, `bots/` and `libs/`.
 
 A new project starts with everything the agent needs to work step by step:
@@ -99,8 +102,8 @@ python dev/tools/run_tests.py --all
 The last two commands should end with these lines:
 
 ```text
-OK   check_docs_process: ... звірено з розкладкою — 25
-OK тести (--all): 6 з 6
+OK   check_docs_process: ... звірено з розкладкою — 31
+OK тести (--all): 8 з 8
 ```
 
 You now have a project with rules, an empty queue and passing checks. There is no application code in it yet: the skeleton
@@ -180,13 +183,16 @@ Checked locally on a clean clone on 2026-12-22, before the first push. The steps
 | Step | Windows 11 | Linux (container) |
 |------|------------|-------------------|
 | Ruff on the whole repository: lint and format | OK (Python 3.15) | OK (3.12, 3.15) |
-| A sample project from the skeleton: its 6 checks, Ruff | OK (3.12, 3.15) | OK (3.12, 3.15) |
+| A sample project from the skeleton: its 8 checks, Ruff | OK (3.15) | OK (3.12, 3.15) |
 | A sample with `django`: the same, plus pytest, `manage.py check`, migrations, complete translations | OK (3.15) | OK (3.15) |
 | A sample with `api-spa`: the same, plus pytest | OK (3.15) | OK (3.15) |
 | The browser part of `api-spa`: ESLint, types, 3 tests, build | not run | OK (Node 24.22.3) |
-| The command line from a wheel: `init`, the project's 6 checks, `sync` of an outdated and of an edited file | OK (3.15) | OK (3.12, 3.15) |
+| The command line from a wheel: `init`, the project's 8 checks, `sync` of an outdated and of an edited file | OK (3.15) | OK (3.12, 3.15) |
 | The quick start, the update and the clone commands above, as written | OK (3.15, PowerShell) | OK (3.15) |
 | Secret scan of the whole history, gitleaks 8.30.1 | OK | OK |
+
+The three rows about a sample and the row about the command line were repeated on 2026-12-24, after the checks of privacy were added; that time
+`django` on Linux only and `api-spa` on Windows only.
 
 The repository was not on GitHub yet, so the commands with its address ran against a local git copy in its place.
 
@@ -202,6 +208,7 @@ ago makes gitleaks fail.
 
 **Not checked:**
 
+- the templates of documents about personal data: no lawyer has reviewed them;
 - the commands with the GitHub address against GitHub itself;
 - the workflows on GitHub Actions: the checks, the weekly look at the dependencies and the release;
 - macOS;
@@ -258,6 +265,7 @@ creates a project, so keep the name in the heading.
 - [Server](docs/server.md): from a clean VPS to a working site, databases, https
 - [Backup and restore](docs/backup.md): the key, a copy outside the server, how to put it back
 - [Notifications](docs/notifications.md): your bot in Telegram, how to send to it, the monitor of services
+- [Personal data](docs/personal-data.md): controller or processor, templates of documents, a request, a breach
 - [What it is built for](docs/built-for.md): Cloudflare, SSH keys, mail, a laptop or a server, and what to use instead
 - [Getting started](docs/getting-started.md): what the commands do, overlays, updating shared rules
 - [One cycle in detail](docs/example-cycle.md)

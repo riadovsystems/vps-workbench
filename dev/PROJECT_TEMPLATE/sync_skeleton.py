@@ -83,9 +83,17 @@ BASE_WHOLE_FILES: tuple[str, ...] = (
     "dev/docs/NEW_UI.md",
     "dev/docs/templates/PLAN.md",
     "dev/docs/templates/BACKLOG_BLOCK.md",
+    # Стандарт «приватність і команди»: текст, машинна копія, готовий код і їхні перевірки. Проєктне —
+    # `PRIVACY_REQUESTS.md`, адаптер і маніфест — не розкладається.
+    "dev/docs/PRIVACY_STANDARD.md",
+    "dev/docs/privacy_standard.json",
+    "dev/docs/privacy_kit.py",
+    "tests/check_privacy_standard.py",
+    "tests/check_privacy_broadcast.py",
     # Правила WORKFLOW за типом задачі: кожен файл має бути в таблиці «Які правила читати» кістяка WORKFLOW
     # (стереже `check_rules_table` у `tests/check_docs_process.py`).
     "dev/docs/rules/ORCHESTRATOR.md",
+    "dev/docs/rules/PRIVACY.md",
     "dev/docs/rules/BUGFIX.md",
     "dev/docs/rules/DEPS.md",
     "dev/docs/rules/UI.md",

@@ -44,6 +44,9 @@ project". What the other directories are for: [What goes where](directories.md).
 | `dev/docs/rules/BUGFIX.md` | Fixing a defect, or concluding that there is none |
 | `dev/docs/rules/DEPS.md` | Adding or updating a dependency or a base Docker image |
 | `dev/docs/rules/UI.md` | Changing texts, interface, languages, themes or widths |
+| `dev/docs/rules/PRIVACY.md` | Commands of a bot, data about people, terms and policy, how long to keep things |
+| `dev/docs/PRIVACY_STANDARD.md`, `privacy_standard.json` | The rules on privacy in full, for people and for the check |
+| `dev/docs/PRIVACY_REQUESTS.md` | Yours to fill in: what data the project has and how it answers a request about it |
 | `dev/docs/templates/` | Templates of a plan and of a queue block: copy them, do not edit them |
 
 ### Tools and agents
@@ -57,6 +60,9 @@ project". What the other directories are for: [What goes where](directories.md).
 | `dev/tools/clean_shots.py` | Cleans up old screenshots; deletes only with `--apply` |
 | `dev/tools/claude_setup/statusline.py` | A Claude Code status line with the context size |
 | `tests/check_docs_process.py` | Compares the plan with the queue and catches manual edits of shared rules |
+| `dev/docs/privacy_kit.py` | Code to copy into the project: find, export and erase the data of a person, the journal of deletions, mailings |
+| `tests/check_privacy_standard.py`, `tests/privacy_adapter.py` | Compare the project with the rules on privacy; the adapter tells the check where to look, you write it |
+| `tests/check_privacy_broadcast.py` | Checks the mailing code from `privacy_kit.py` |
 | `tests/check_*.py`, the other five | Check the tools listed above, except the status line |
 | `.claude/agents/executor.md` | An agent that does exactly one plan item |
 | `.claude/agents/texts.md` | An agent for texts to be published; set to the Opus model with high effort |
@@ -86,6 +92,7 @@ The scripts look for these words. If you translate or rename them, the checks st
 | `Профіль проєкту` | project profile | `WORKFLOW.md` |
 | `Тип`, `Стек`, `Мови інтерфейсу`, `Теми` | type, stack, interface languages, themes | the profile |
 | `Ширини для перевірки UI`, `Демо-дані для перевірки UI`, `Знімки UI` | widths for the layout check, demo data for it, screenshots | the profile |
+| `Приватність`, `Префікс змінних` | privacy, prefix of variables | the profile |
 | `не потрібен`, `чекає`, `виконано` | not needed, waiting, done | `--deploy` of `finish_item.py` |
 
 Do not change the lines `<!-- SKELETON:BEGIN ... -->` and `<!-- SKELETON:END ... -->` either: they mark the shared text.

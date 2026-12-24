@@ -20,3 +20,17 @@ python tests/check_docs_process.py
 `check_docs_process.py` приїхав із шаблону: він стежить за самим процесом (стан-файли, статуси
 пунктів) і не знає нічого про предметну область проєкту.
 
+`check_privacy_standard.py` теж приїхав із шаблону (розкладається з `stack` цілим файлом, руками не
+правиться): звіряє команди бота, інструмент `privacy` і строки зі стандартом
+`dev/docs/PRIVACY_STANDARD.md` (розділ 10) через **адаптер** `privacy_adapter.py` — проєктний файл, який
+заповнюється під код проєкту з заготовки. Запуск — у середовищі проєкту (його `.venv`):
+
+```bash
+python tests/check_privacy_standard.py           # звірити
+python tests/check_privacy_standard.py --write   # оновити dev/docs/privacy_manifest.json
+```
+
+`check_privacy_broadcast.py` теж приїхав із шаблону (цілим файлом): розсилка еталонного кіта `dev/docs/privacy_kit.py`
+у межах лімітів Telegram (розділ 13 стандарту) — ≤ 25/с рівномірно, 1 с на чат, 3 с на групу, 429 з `retry_after`,
+403 без повтору, продовження після перезапуску без дублів, у лозі лише лічильники. Фейковий годинник і Bot API, без
+мережі.

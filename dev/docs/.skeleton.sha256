@@ -1,7 +1,7 @@
 # Хеші спільних блоків і цілих файлів кістяка stack на момент останньої розкладки.
 # Пише dev/PROJECT_TEMPLATE/sync_skeleton.py --write у stack; руками не правити.
 # Звіряє tests/check_docs_process.py: розбіжність = спільне правили в обхід розкладки.
-f18a07dd7520aa66479fc893082db99fe8f997defbad5b9f8e222211146d0722  dev/docs/WORKFLOW.md#core
+75ddb6f9a132a2d00c1a35b59fa950cb1cf520555b0dd3e1baefbc00661b4bc2  dev/docs/WORKFLOW.md#core
 5e925512ddb528a2fd177db85e68262772563f695089df4f0ab4aded0b0aa820  dev/docs/WORKFLOW.md#rules
 d7515da2898eee23d758047bd16a6850bf5925d6d8e0d08b77ef9d2caa011067  CLAUDE.md#nuances
 2c76dfeacbd56ae200dc1bc56d38e2576f90effb597e2b8bc01fe82921176ecc  CLAUDE.md#loop
@@ -9,7 +9,13 @@ d7515da2898eee23d758047bd16a6850bf5925d6d8e0d08b77ef9d2caa011067  CLAUDE.md#nuan
 1f3375b0ad37515c4d5270c69c12d9cc6e876ef38436e40be49ca08768003c8d  dev/docs/NEW_UI.md
 85ab57e13944cd764360bba37f66203fc61f70d1d1bafcb3577a49d7c8535e5f  dev/docs/templates/PLAN.md
 607d4e8ba0b18cccccbb6e964f0009402c7b257dcb46b8b635a27a0b97999a74  dev/docs/templates/BACKLOG_BLOCK.md
+28bfb25a73d78f69ff1a98c9292029d4bbe10b9b38e122a03beb68f750066c86  dev/docs/PRIVACY_STANDARD.md
+663a4da688e399b62a1b83b2d198cda371fa676c29f88fba7613bee07787a67c  dev/docs/privacy_standard.json
+93acfa23457234d8ed8fac9cffd58e4425650bf470bf78573971e2d22bd45940  dev/docs/privacy_kit.py
+41566f83f465616607d593ae9acd230d2a2ba561006370990dbeda842119a8ed  tests/check_privacy_standard.py
+b1187a262c30473a8a5675876e29baf77fe42b96777d69781ad02dfb030d468b  tests/check_privacy_broadcast.py
 f4224e96d2f354c56bd6b3a013fb7c9edda896470ccff59cfb98372bbbd307ff  dev/docs/rules/ORCHESTRATOR.md
+875b26dd119064d3fa162c26c4497a0425eab9d35760140b9ff9c6b82bd778df  dev/docs/rules/PRIVACY.md
 c903647e12a38251b92967b1b17faaae4d82ffc66a7dc812e142983da9bd2203  dev/docs/rules/BUGFIX.md
 c6ed141f289e7dbf14de05e26d109b200e66eb9ef54f9dc29a8e213d5f9484ca  dev/docs/rules/DEPS.md
 931b2ca94d1ad9eb173e538f1e899a045cb6bc170bdbf04c5bfce945e6bd1dbe  dev/docs/rules/UI.md

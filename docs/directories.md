@@ -54,7 +54,8 @@ In PowerShell set it first: `$env:STACK_ROOT = "$PWD"`.
 ## The working documents of the stack
 
 `CLAUDE.md` in the root and `dev/docs/` are for work on the server itself: its queue, plans, log and decisions. They start empty
-and are yours to fill in. Every project has the same set of its own.
+and are yours to fill in. Every project has the same set of its own. `dev/docs/legal/` has
+[templates of documents about personal data](personal-data.md); git does not see the filled-in copies, `dev/docs/legal/own/`.
 
 The shared rules in them come from the template, `dev/PROJECT_TEMPLATE/skeleton/`. Change a rule there, then distribute it to
 the root and to all your projects at once:
