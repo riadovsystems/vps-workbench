@@ -192,7 +192,9 @@ def check_sites(stack: Stack, port: int, secure_port: int) -> None:
     (stack.root / "sites/static_demo/public/.env").write_text("SECRET=1\n", encoding="utf-8")
     for host in ("php.example.org", "static.example.org"):
         expect("SECRET" not in get(port, host, "/.env")[1], f"{host}: .env does not open")
-    expect(get(port, "off.example.org")[0] == 502, "a stopped application gives 502 and does not stop the others")
+    # For about 0.1 s after a reload nginx still answers by the old settings, and this site was added last
+    wait("502 for a stopped application", lambda: get(port, "off.example.org")[0] == 502)
+    expect(get(port, "static.example.org")[0] == 200, "a stopped application does not stop the others")
 
     expect(get(port, "unknown.example.org") == (0, ""), "an unknown name gets no answer")
     expect(get(port, "127.0.0.1") == (0, ""), "the bare IP address gets no answer")
