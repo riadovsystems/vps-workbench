@@ -1,7 +1,7 @@
 {
   "name": "vps-workbench",
   "version": "0.1.0",
-  "description": "Agents, a skill and a hook for working on a project with Claude Code one plan item at a time",
+  "description": "Agents that do one plan item, write texts and look for problems on your server and in your projects; a skill that starts a project; a hook that warns before an expensive turn",
   "author": {
     "name": "vps-workbench maintainers"
   },

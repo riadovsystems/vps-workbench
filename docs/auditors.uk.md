@@ -32,7 +32,7 @@
 
 ```text
 Host my-server
-    HostName YOUR_SERVER
+    HostName АДРЕСА_СЕРВЕРА
     User stack
 ```
 

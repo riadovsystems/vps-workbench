@@ -13,11 +13,11 @@ ALLOWED_HOSTS = ["*"]
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("POSTGRES_DB", "webapp"),
-        "USER": os.environ.get("POSTGRES_USER", "webapp_app"),
-        "PASSWORD": os.environ.get("POSTGRES_PASSWORD", "webapp_password"),
-        "HOST": os.environ.get("POSTGRES_HOST", "localhost"),
-        "PORT": os.environ.get("POSTGRES_PORT", "5432"),
+        "NAME": os.environ.get("<PROJECT>_POSTGRES_DB", "webapp"),
+        "USER": os.environ.get("<PROJECT>_POSTGRES_USER", "webapp_app"),
+        "PASSWORD": os.environ.get("<PROJECT>_POSTGRES_PASSWORD", "webapp_password"),
+        "HOST": os.environ.get("<PROJECT>_POSTGRES_HOST", "localhost"),
+        "PORT": os.environ.get("<PROJECT>_POSTGRES_PORT", "5432"),
     }
 }
 

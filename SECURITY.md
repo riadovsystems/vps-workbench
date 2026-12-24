@@ -22,7 +22,8 @@ There are no numbered versions yet, so please check the problem against the late
 ## What to report here
 
 - the template and the overlays: code or settings that make a project created from them vulnerable;
-- the settings of the server in `docker/` and the scripts in `scripts/`;
+- the settings of the server in `docker/`, the scripts in `scripts/` and the backups in `backups/`;
+- the api for notifications in `api/` and the service bot in `bots/service_bot/`;
 - the command line in `src/`, the scripts in `dev/` and `tests/`;
 - the GitHub Actions workflows;
 - a secret or personal data that got into the repository or its history.

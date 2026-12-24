@@ -3,7 +3,7 @@
 English | [Українська](example-cycle.uk.md)
 
 One plan item from the queue to the commit, including a failed first attempt. The run is real: it was done in
-`sites/demo_app` from the [quick start](../README.md#quick-start) and went the same way on Linux and Windows. A script went
+`sites/demo_app` from the [README](../README.md#start-a-project) and went the same way on Linux and Windows. A script went
 through the steps, not a model, so the example shows how the parts work together, not how well an agent writes code.
 
 ## 1. The item is in the plan and in the queue

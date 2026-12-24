@@ -2,7 +2,32 @@
 
 English | [Українська](getting-started.uk.md)
 
-The commands are in the [README](../README.md#quick-start). This page explains what they do and what comes next.
+A project from the first command to its address on the server. The commands for a clone are in the [README](../README.md#start-a-project); this
+page explains what they do and what comes next.
+
+## Without a clone
+
+If you need only a project, and not the server, one command is enough. It needs [uv](https://docs.astral.sh/uv/) and creates `demo_app` in the
+current directory:
+
+```bash
+uvx --from git+https://github.com/riadovsystems/vps-workbench vps-workbench init demo_app
+cd demo_app
+git add -A
+git commit -m "Project from the template"
+python -m pip install pytest ruff
+python tests/check_docs_process.py
+python dev/tools/run_tests.py --all
+```
+
+The last two commands should end with these lines:
+
+```text
+OK   check_docs_process: ... звірено з розкладкою — 31
+OK тести (--all): 8 з 8
+```
+
+A clone gives more: the shared rules can be changed for all your projects at once, and there are overlays with starter code.
 
 ## What the commands do
 
@@ -50,7 +75,7 @@ installed.
    outside contracts.
 4. **`README.md`** of the project: what it is, how to run it.
 5. **`.env.example`**: the variables your project really uses.
-6. **UID**, if you use a clone: add a row to the table in its [README](../README.md).
+6. **UID**, if you use a clone: add a row to the table in its [README](../README.md#container-uids-uid-контейнерів).
 
 In your clone, commit the UID row and `sync_projects.json` separately: the project is a repository of its own.
 
@@ -118,6 +143,38 @@ python tests/check_deploy.py --stack django --keep DIR
 Replace `DIR` with your path. The script creates a small copy of the stack there with the project `sites/demo_app` and runs
 its checks. For the other overlay, use `api-spa` instead of `django` in both commands.
 
+## Putting a project on the server
+
+You need a running [stack](server.md) and code that starts: an overlay has it, the bare skeleton does not. On the server the project is in
+`sites/my_shop`, cloned there from its own repository. In the directory of the stack:
+
+1. Make the settings of the project and fill in what it needs:
+
+   ```bash
+   cp sites/my_shop/.env.example sites/my_shop/.env
+   ```
+
+2. Make a database. The command adds its address, name and password to the same file, as `MY_SHOP_POSTGRES_*`:
+
+   ```bash
+   python3 scripts/stack.py db my_shop postgres --env sites/my_shop/.env
+   ```
+
+3. Start the project. If the stack is not in `/opt/stack`, set [`STACK_ROOT`](directories.md#where-the-stack-lives) first:
+
+   ```bash
+   docker compose -f sites/my_shop/docker/docker-compose.yml up -d --build
+   ```
+
+4. Give it an address. The overlays listen on port 8000:
+
+   ```bash
+   python3 scripts/stack.py site my_shop shop.example.com --type proxy --to http://my_shop-app:8000
+   ```
+
+Then comes the certificate, as for [any site](server.md#4-add-a-site). A Django project also needs its settings `DJANGO_*` and its migrations: see the
+`README.md` of the overlay. To hear when the project stops answering, add it to [the monitor](notifications.md#the-monitor).
+
 ## Changing a rule in all projects of a clone
 
 1. Change the rule in `dev/PROJECT_TEMPLATE/skeleton/`, not in a project.
@@ -165,3 +222,26 @@ its own `requirements/development.txt`.
 | `спільне змінено в обхід розкладки` | Shared text was edited inside the project. Move the change to «Правила проєкту», then run `sync --write --force`. In a clone you can change the skeleton instead. |
 | `дрейф не перевірявся` | Not a failure, but the shared rules were not compared: `dev/docs/.skeleton.sha256` is missing. Look at `sync --check`, then run `sync --write --force`. |
 | `статуси розійшлись` | The item has different statuses in the plan and in the queue. Make them the same. |
+
+## What has been checked
+
+On a clean copy, by the same steps as in `.github/workflows/ci.yml`. Everything ran on 2026-12-22; the rows about a sample and the command line
+were repeated on 2026-12-24.
+
+| Step | Windows 11 | Linux (container) |
+|------|------------|-------------------|
+| A sample project from the skeleton: its 8 checks, Ruff | OK (Python 3.15) | OK (3.12, 3.15) |
+| A sample with `django`: the same, plus pytest, `manage.py check`, migrations, complete translations | OK (3.15) | OK (3.15) |
+| A sample with `api-spa`: the same, plus pytest | OK (3.15) | OK (3.15) |
+| The browser part of `api-spa`: ESLint, types, 3 tests, build | not run | OK (Node 24.22.3) |
+| The command line from a wheel: `init`, the project's 8 checks, `sync` of an outdated and of an edited file | OK (3.15) | OK (3.12, 3.15) |
+| The commands without a clone and in a clone, as written | OK (3.15, PowerShell) | OK (3.15) |
+| Secret scan of the whole history, gitleaks 8.30.1 | OK | OK |
+
+The repository was not on GitHub yet, so the commands with its address ran against a local git copy in its place. For both overlays the Docker
+image builds and `docker compose config` passes.
+
+The checks were tested too: a broken rule in the skeleton makes `check_deploy.py` fail, and a token in a file deleted long ago makes gitleaks fail.
+
+**Not checked:** GitHub itself and its workflows; macOS; Python 3.13 and 3.14; starting a project through `NEW_START.md` with a live model; the layout
+check without Chromium: its test then reports SKIP.

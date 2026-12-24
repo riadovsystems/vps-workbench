@@ -63,7 +63,7 @@ python3 scripts/stack.py restore postgres my_shop --as my_shop_check
 **Просто, без сторонніх сервісів: забирати на свій комп'ютер.** Файли зашифровані, тож підійде звичайний диск. На своєму комп'ютері:
 
 ```bash
-scp -r stack@YOUR_SERVER:/opt/stack/backups/db stack@YOUR_SERVER:/opt/stack/backups/files stack@YOUR_SERVER:/opt/stack/backups/mirror server-copy/
+scp -r stack@АДРЕСА_СЕРВЕРА:/opt/stack/backups/db stack@АДРЕСА_СЕРВЕРА:/opt/stack/backups/files stack@АДРЕСА_СЕРВЕРА:/opt/stack/backups/mirror server-copy/
 ```
 
 Спершу створіть теку `server-copy`. Робіть це раз на тиждень або частіше — залежно від того, скільки даних не шкода втратити. На macOS і Linux для
@@ -159,10 +159,10 @@ python3 scripts/stack.py up
 Можна й не вставляти, а передати ключ із файла на своєму комп'ютері:
 
 ```bash
-ssh stack@YOUR_SERVER "python3 /opt/stack/scripts/stack.py restore postgres my_shop --as check" < my-age-key.txt
+ssh stack@АДРЕСА_СЕРВЕРА "python3 /opt/stack/scripts/stack.py restore postgres my_shop --as check" < my-age-key.txt
 ```
 
-У PowerShell: `Get-Content my-age-key.txt | ssh stack@YOUR_SERVER "..."`.
+У PowerShell: `Get-Content my-age-key.txt | ssh stack@АДРЕСА_СЕРВЕРА "..."`.
 
 Перш ніж щось змінити, команда перевіряє всю копію. Якщо файл зіпсований чи ключ не той, буде помилка, а дані лишаться як були.
 
@@ -209,7 +209,7 @@ python3 scripts/stack.py restore files sites/my_shop data/my_shop/media
 2. Зі свого комп'ютера поверніть копії: теки `db`, `files` і `mirror`, якщо вона є.
 
    ```bash
-   scp -r server-copy/db server-copy/files server-copy/mirror stack@NEW_SERVER:/opt/stack/backups/
+   scp -r server-copy/db server-copy/files server-copy/mirror stack@АДРЕСА_НОВОГО_СЕРВЕРА:/opt/stack/backups/
    ```
 
 3. На новому сервері:

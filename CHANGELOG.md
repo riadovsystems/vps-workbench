@@ -4,7 +4,9 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 
 ## Unreleased
 
-- First public version: the project skeleton, the Django and FastAPI + Vue overlays, the working rules, the tools and
+The first public version.
+
+- Project template: the skeleton, the Django and FastAPI + Vue overlays, the working rules, the tools and
   the `executor` and `texts` agents.
 - The directories of a server stack, each with an explanation of what goes there, and working documents for the stack itself.
 - The server: shared services in Docker with a small default set and profiles, scripts that prepare Ubuntu, make passwords,

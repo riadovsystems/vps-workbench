@@ -4,7 +4,7 @@
 
 ## Що приймаємо
 
-Це робочий шаблон: супровідник розробляє його насамперед для власної фірми й ділиться ним, бо він може стати в пригоді іншим.
+Це робоче середовище: супровідник розробляє його насамперед для власної фірми й ділиться ним, бо він може стати в пригоді іншим.
 Надсилати pull request можна, але приймаємо лише зміни, корисні для цієї роботи. Навіть добру ідею можуть відхилити, а строків
 розгляду ми не обіцяємо.
 
@@ -39,16 +39,13 @@ python -m pip install -r requirements-dev.txt
 ```bash
 python -m ruff check .
 python -m ruff format --check .
-python tests/check_release.py
-python tests/check_layout.py
-python tests/check_docs_process.py
-python -m pytest -q tests
-python tests/check_plugin.py
-python tests/check_deploy.py
-python tests/check_cli.py
+python dev/tools/run_tests.py --all
 ```
 
-Для `check_cli.py` потрібна мережа, а для його частини про `uvx` — uv.
+Це триває кілька хвилин. Для `check_cli.py` і `check_deps.py` потрібна мережа, а для частини першого про `uvx` — uv.
+
+Якщо змінили сервер, бекап чи сповіщення, запустіть і відповідний `tests/live_*.py`: йому потрібен Docker. В api і службового бота
+свої тести, про них — у їхніх `README.md`.
 
 Якщо змінили оверлей, перевірте і його. Для Django:
 

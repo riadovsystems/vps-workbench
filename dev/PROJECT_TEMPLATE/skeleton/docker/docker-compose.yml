@@ -4,7 +4,7 @@ name: <project>
 #
 # Портів на хост НЕ публікуємо: увесь зовнішній трафік іде через Nginx зі спільного стека.
 # Перед запуском основа стека має вже працювати:
-#   docker compose -f /opt/stack/docker/compose.yml up -d
+#   python3 /opt/stack/scripts/stack.py up
 #
 # Запуск цього деплою (з будь-якої теки, шляхи всередині відносні до цього файлу):
 #   docker compose -f /opt/stack/<шлях>/docker/docker-compose.yml up -d
@@ -76,7 +76,7 @@ services:
       - ${STACK_ROOT:-/opt/stack}/logs/<project>:/app/logs
       - ${STACK_ROOT:-/opt/stack}/data/<project>/storage:/app/storage
     # Docker healthcheck-а немає навмисно: Docker щопівхвилини запускав би процес у контейнері,
-    # а на статус ніхто не реагує. /health раз на хвилину опитує один зовнішній монітор
+    # а на статус ніхто не реагує. /health раз на хвилину опитує монітор стека
     # (STACKS.md кістяка, «Моніторинг»).
 
 # Спільна інфраструктурна мережа зі stack/docker/compose.yml.

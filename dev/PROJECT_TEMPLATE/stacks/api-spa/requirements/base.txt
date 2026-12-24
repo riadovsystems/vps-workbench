@@ -4,7 +4,7 @@ fastapi==0.165.0
 uvicorn[standard]==0.54.0
 pydantic-settings==2.16.3
 # Транзитивні з колесами cp315 (Python 3.15): pydantic-core 2.46.x/2.50.3 і PyYAML 6.0.3
-# коліс cp315 не мають. PyYAML тягне uvicorn[standard]; 6.0.4 (20.11) — пауза знята рішенням власника 2026-11-22.
+# коліс cp315 не мають. PyYAML тягне uvicorn[standard]; 6.0.4 узято без паузи з цієї причини.
 pydantic==2.14.4
 pydantic-core==2.50.5
 PyYAML==6.0.4

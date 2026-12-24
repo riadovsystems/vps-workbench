@@ -106,8 +106,7 @@ def check_rules_table(root: Path) -> list[str]:
 
 def skeleton_blocks(lines: list[str], where: str) -> dict[str, tuple[int, int]]:
     """Блоки між маркерами: ім'я → (рядок BEGIN, рядок END). Та сама логіка, що
-    `find_blocks` у `stack/dev/PROJECT_TEMPLATE/sync_skeleton.py` (звіряє
-    `stack/tests/check_sync_skeleton.py`): маркер — точний рядок, без регулярок; кожен рівно
+    `find_blocks` у `stack/dev/PROJECT_TEMPLATE/sync_skeleton.py`: маркер — точний рядок, без регулярок; кожен рівно
     один раз, BEGIN перед END, без перетинів. Порушення — ValueError з іменем файла.
     """
     begins: dict[str, list[int]] = {}

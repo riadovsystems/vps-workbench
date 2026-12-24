@@ -1,6 +1,6 @@
 {
   "name": "vps-workbench",
-  "description": "The Claude Code plugin of the vps-workbench project template",
+  "description": "The Claude Code plugin of vps-workbench, an environment for your own server and projects",
   "owner": {
     "name": "vps-workbench maintainers"
   },

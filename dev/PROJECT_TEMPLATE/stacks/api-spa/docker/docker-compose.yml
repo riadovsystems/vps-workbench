@@ -52,7 +52,7 @@ services:
     volumes:
       - ${STACK_ROOT:-/opt/stack}/logs/<project>:/app/logs
     # Docker healthcheck-а немає навмисно: Docker щопівхвилини запускав би процес у контейнері,
-    # а на статус ніхто не реагує. /api/health раз на хвилину опитує один зовнішній монітор
+    # а на статус ніхто не реагує. /api/health раз на хвилину опитує монітор стека
     # (STACKS.md кістяка, «Моніторинг»).
 
 networks:

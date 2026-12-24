@@ -162,7 +162,7 @@
   Ctrl+S у VS Code (сортування імпортів, безпечні автовиправлення, форматування), тож код агента
   не дає зайвого диффу, коли людина відкриє й збереже файл. Сортування імпортів працює лише
   з правилом `I` у `select` (`pyproject.toml`).
-- Ctrl+S налаштований у глобальних налаштуваннях VS Code власника: для `[python]` —
+- Щоб те саме робив Ctrl+S, у глобальних налаштуваннях VS Code потрібні для `[python]`
   `editor.formatOnSave` з форматером Ruff і `editor.codeActionsOnSave` з
   `source.fixAll.ruff` і `source.organizeImports.ruff`. Проєктний `.vscode/settings.json`
   блок `[python]` перекриває цілком — якщо він задає `editor.codeActionsOnSave`, то з **обома**

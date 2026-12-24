@@ -4,7 +4,7 @@ English | [Українська](CONTRIBUTING.uk.md)
 
 ## What gets accepted
 
-This is a working template: the maintainer builds it first of all for their own company and shares it because it may be useful to
+This is a working environment: the maintainer builds it first of all for their own company and shares it because it may be useful to
 others. Pull requests are welcome, but only changes that are useful for that work are merged. A good idea may still be
 declined, and there is no promise about when a pull request will be looked at.
 
@@ -39,16 +39,13 @@ Add your files with `git add`, because `check_layout.py`, `check_deploy.py` and 
 ```bash
 python -m ruff check .
 python -m ruff format --check .
-python tests/check_release.py
-python tests/check_layout.py
-python tests/check_docs_process.py
-python -m pytest -q tests
-python tests/check_plugin.py
-python tests/check_deploy.py
-python tests/check_cli.py
+python dev/tools/run_tests.py --all
 ```
 
-`check_cli.py` needs the network, and its `uvx` part needs uv.
+It takes several minutes. `check_cli.py` and `check_deps.py` need the network, and the `uvx` part of the first one needs uv.
+
+If you changed the server, the backup or the notifications, run the matching `tests/live_*.py` too: it needs Docker. The api and the service bot
+have tests of their own, see their `README.md`.
 
 If you changed an overlay, check it too. For Django:
 

@@ -19,11 +19,11 @@ CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS",
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ["POSTGRES_DB"],
-        "USER": os.environ["POSTGRES_USER"],
-        "PASSWORD": os.environ["POSTGRES_PASSWORD"],
-        "HOST": os.environ.get("POSTGRES_HOST", "postgres"),
-        "PORT": os.environ.get("POSTGRES_PORT", "5432"),
+        "NAME": os.environ["<PROJECT>_POSTGRES_DB"],
+        "USER": os.environ["<PROJECT>_POSTGRES_USER"],
+        "PASSWORD": os.environ["<PROJECT>_POSTGRES_PASSWORD"],
+        "HOST": os.environ.get("<PROJECT>_POSTGRES_HOST", "postgres"),
+        "PORT": os.environ.get("<PROJECT>_POSTGRES_PORT", "5432"),
         "CONN_MAX_AGE": 60,
     }
 }

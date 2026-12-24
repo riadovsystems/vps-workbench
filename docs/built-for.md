@@ -71,4 +71,17 @@ Do not run a mail server on the same VPS: letters from new addresses often land 
 ## Claude Code
 
 The rules, plans and agents of this repository are made for Claude Code. The server does not depend on it: `docker/` and `scripts/` work
-without any agent. About other agents: [README](../README.md#other-agents).
+without any agent.
+
+| Made for | Instead |
+|----------|---------|
+| At most two agents at once: this suits the $100 Claude plan with two or three conversations open at a time | Another number, for your limit: the paragraph «Ліміт» in `dev/docs/rules/ORCHESTRATOR.md`. Change it [in the template](getting-started.md#changing-a-rule-in-all-projects-of-a-clone), not in a project |
+| `/loop` and parallel branches | One item per conversation, and you close each one yourself |
+| The [plugin](plugin.md) | Nothing: the rules and scripts work without it |
+
+**Another agent.** The rules, plans and scripts are plain Markdown and Python, so they should work with other agents too, but this has not been tested.
+
+- Rename `CLAUDE.md` to the file your agent reads, for example `AGENTS.md`.
+- `sync_skeleton.py` and `check_docs_process.py` expect the name `CLAUDE.md`, so they need a change after the renaming. That change has not
+  been tested either.
+- Subagents, `/loop`, hooks, skills and plugins are for Claude Code only. This repository uses all of them.
