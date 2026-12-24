@@ -7,6 +7,9 @@ English | [Українська](SECURITY.uk.md)
 Please do not open a public issue or pull request. Send a private report through GitHub:
 [report a vulnerability](https://github.com/riadovsystems/vps-workbench/security/advisories/new).
 
+No GitHub account? Write to [support@riadov.systems](mailto:support@riadov.systems) or on Telegram to
+[@Riadov_Systems](https://t.me/Riadov_Systems). On Telegram just say that you have found a vulnerability, and send the details by email.
+
 It helps if the report says:
 
 - which file or script is affected, and in which commit;
@@ -29,6 +32,8 @@ There are no numbered versions yet, so please check the problem against the late
 - a secret or personal data that got into the repository or its history.
 
 ## What the repository already does
+
+How the server, the data and the work of the agents are protected: [How the stack is protected](docs/security.md). The repository itself:
 
 - The workflows can only read the repository (`contents: read`). The one exception is the last job of the release, which creates
   the GitHub Release after all the checks.

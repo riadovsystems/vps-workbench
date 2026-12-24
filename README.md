@@ -139,6 +139,7 @@ creates a project, so keep the name in the heading.
 - [Server](docs/server.md): from a clean VPS to a working site, databases, https
 - [Backup and restore](docs/backup.md): the key, a copy outside the server, how to put it back
 - [Notifications](docs/notifications.md): your bot in Telegram, how to send to it, the monitor of services
+- [How the stack is protected](docs/security.md): the server, encryption, Cloudflare, YubiKey, the limits of the agents, and what the stack does not do
 - [What it is built for](docs/built-for.md): Cloudflare, SSH keys, mail, Claude Code, and what to use instead
 - [Getting started](docs/getting-started.md): a project from the first command to its address, updating shared rules
 - [One cycle in detail](docs/example-cycle.md): an item from the queue to the commit
