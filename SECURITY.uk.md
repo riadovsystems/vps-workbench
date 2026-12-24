@@ -8,7 +8,7 @@
 [повідомити про вразливість](https://github.com/riadovsystems/vps-workbench/security/advisories/new).
 
 Немає акаунта GitHub — напишіть на [support@riadov.systems](mailto:support@riadov.systems) або в Telegram
-[@Riadov_Systems](https://t.me/Riadov_Systems). У Telegram досить сказати, що ви знайшли вразливість, а подробиці надішліть поштою.
+[@Riadov_Systems](https://t.me/Riadov_Systems). Подробиці можна надсилати й туди, і туди.
 
 Добре, якщо в повідомленні є:
 

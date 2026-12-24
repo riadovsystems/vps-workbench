@@ -8,7 +8,7 @@ Please do not open a public issue or pull request. Send a private report through
 [report a vulnerability](https://github.com/riadovsystems/vps-workbench/security/advisories/new).
 
 No GitHub account? Write to [support@riadov.systems](mailto:support@riadov.systems) or on Telegram to
-[@Riadov_Systems](https://t.me/Riadov_Systems). On Telegram just say that you have found a vulnerability, and send the details by email.
+[@Riadov_Systems](https://t.me/Riadov_Systems). Details are welcome in either.
 
 It helps if the report says:
 
