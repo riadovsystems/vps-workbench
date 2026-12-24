@@ -36,11 +36,14 @@ vps-workbench/             your clone, "the stack"; on a server usually /opt/sta
   dev/docs/               the queue, plans, log and decisions of the stack itself
 ```
 
-All the directories are there from the start, and each has a `README.md` that says what to put in it. `api/`, `docker/`,
-`scripts/` and `backups/` have nothing but that file yet. The whole picture: [What goes where](docs/directories.md).
+All the directories are there from the start, and each has a `README.md` that says what to put in it. `api/` and
+`backups/` have nothing but that file yet. The whole picture: [What goes where](docs/directories.md).
 
 Two things work already: [Search Console, GA4 and page speed](docs/seo.md) for your sites, with read-only access to Google, and five
 [auditors](docs/auditors.md), agents that check the stack and its projects and only write a report.
+
+The server is ready to start: Nginx, PostgreSQL and Redis, and if you want them, Apache with PHP, MySQL, admin panels, fail2ban and a
+Cloudflare Tunnel. From a clean VPS to a working site: [Server](docs/server.md).
 
 Every project is a git repository of its own; the stack ignores what is in `sites/`, `bots/` and `libs/`.
 
@@ -70,7 +73,7 @@ A person who runs one or several projects with Claude Code and wants the same or
 - Git.
 - [uv](https://docs.astral.sh/uv/) for the quick start. In a clone you can do without it.
 - Claude Code for the agent's work. The scripts and checks run without it.
-- Optional: Node 24 (the browser part of `api-spa`), Docker (deployment), Playwright with Chromium (the layout check
+- Optional: Node 24 (the browser part of `api-spa`), Docker (the server, deployment), Playwright with Chromium (the layout check
   `ui_check.py`).
 
 ## Quick start
@@ -183,6 +186,8 @@ The repository was not on GitHub yet, so the commands with its address ran again
 
 For both overlays the Docker image builds and `docker compose config` passes.
 
+The server was checked separately: [what has been checked](docs/server.md#what-has-been-checked).
+
 The Claude Code plugin was checked separately: [what has been checked](docs/plugin.md#what-has-been-checked).
 
 The checks were tested too: a broken rule in the skeleton makes `check_deploy.py` fail, and a token in a file deleted long
@@ -211,9 +216,8 @@ ago makes gitleaks fail.
 
 ## Limits
 
-- **Deployment needs your own infrastructure.** The sample `docker-compose.yml` expects an external Docker network
-  `shared_net` with Postgres, Redis and Nginx already running. The repository has no shared Compose file, no Nginx
-  configuration and no `/health` monitor.
+- **A project needs the shared services.** Its `docker-compose.yml` expects the network `shared_net` with Postgres, Redis
+  and Nginx, so start [the server](docs/server.md) first. The repository has no backups and no `/health` monitor yet.
 - **Five stacks are described, two have code.** `STACKS.md` also covers React, Telegram bots and static sites, but only as
   descriptions.
 - **The rules are instructions, not a lock.** The agent is told not to push, deploy or delete production data without your
@@ -242,6 +246,8 @@ creates a project, so keep the name in the heading.
 ## Documents
 
 - [What goes where](docs/directories.md): the directories of the stack
+- [Server](docs/server.md): from a clean VPS to a working site, databases, https
+- [What it is built for](docs/built-for.md): Cloudflare, SSH keys, mail, a laptop or a server, and what to use instead
 - [Getting started](docs/getting-started.md): what the commands do, overlays, updating shared rules
 - [One cycle in detail](docs/example-cycle.md)
 - [Skeleton map](docs/skeleton-map.md): what each file is for, with a glossary of the Ukrainian words

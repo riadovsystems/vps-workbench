@@ -7,6 +7,9 @@ Checks of the stack itself.
 - **Do not put here:** tests of a project (they live in its own `tests/`), real tokens or personal data as samples.
 - **Example:** `python tests/check_layout.py`.
 
+`live_stack.py` is not among them: it starts the whole stack in Docker under a name of its own and removes it afterwards. Run it
+after a change in `docker/` or `scripts/`.
+
 Run what your change concerns, or everything:
 
 ```bash
@@ -26,6 +29,9 @@ python dev/tools/run_tests.py --all
   запускає кожен файл як скрипт, тож наприкінці файла pytest викличте `pytest.main`, як у `test_release.py`.
 - **Чого не класти:** тести проєкту (вони в його власній теці `tests/`), справжні токени чи персональні дані як зразки.
 - **Приклад:** `python tests/check_layout.py`.
+
+`live_stack.py` до них не належить: він піднімає весь стек у Docker під власною назвою, а потім прибирає його. Запускайте після
+змін у `docker/` чи `scripts/`.
 
 Запускайте те, чого стосується зміна, або все одразу: команди вище. `--all` триває кілька хвилин і потребує мережі. `--fast`
 пропускає повільні перевірки, перелічені в `dev/tools/run_tests.json`.

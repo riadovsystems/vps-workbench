@@ -1,0 +1,21 @@
+# scripts/setup-host.sh installs it with the real path of the stack.
+[Unit]
+Description=Load of every container and service, twice a second, for the last 3 days
+After=docker.service
+
+[Service]
+ExecStart=/usr/bin/python3 "@STACK_ROOT@/scripts/loadwatch/loadwatch.py" record
+Restart=always
+RestartSec=5
+# root only for the names from `docker ps`; it writes nowhere but logs/loadwatch
+ProtectSystem=strict
+ReadWritePaths="@STACK_ROOT@/logs/loadwatch"
+ProtectHome=read-only
+PrivateTmp=yes
+NoNewPrivileges=yes
+# So that it cannot become a load itself. With less than 25% it stands in the queue and spoils its own figures.
+CPUQuota=25%
+MemoryMax=100M
+
+[Install]
+WantedBy=multi-user.target

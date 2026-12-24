@@ -1,0 +1,4 @@
+# scripts/setup-host.sh puts this file into /etc/cron.d/ with the real path of the stack.
+# Certificates are renewed a month before the end; on other days the command does nothing.
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+17 4 * * * root python3 "@STACK_ROOT@/scripts/stack.py" renew >> "@STACK_ROOT@/logs/renew.log" 2>&1

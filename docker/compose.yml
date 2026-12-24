@@ -1,0 +1,219 @@
+# The shared services of the server. Start: python3 scripts/stack.py up (or docker compose -f docker/compose.yml up -d).
+#
+# Without profiles: nginx, postgres, redis. The rest starts only if its profile is in COMPOSE_PROFILES in docker/.env.
+# Paths are relative to this file, so the stack works from any directory. What each part is for: docs/server.md.
+#
+# Rules that tests/check_docker.py keeps:
+# - only nginx is open to the network; databases and admin panels are published on 127.0.0.1. A port that Docker
+#   publishes goes past ufw, so "0.0.0.0:5432" would open the database to the Internet even with a closed firewall;
+# - no healthcheck: Docker would start a process in every container again and again, and nothing reacts to the result;
+# - exact image versions, no container_name: services find each other by service name (postgres, redis, apache).
+
+name: stack
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging: &logging
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+
+services:
+  # === Always on ===
+
+  nginx:
+    <<: *common
+    image: nginx:1.30.9-alpine
+    environment:
+      TZ: ${TZ:-UTC}
+    # Port 8080 is for sites behind a Cloudflare Tunnel. It is not published on purpose: from outside it would let
+    # anyone go around Cloudflare and its login page.
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/snippets:/etc/nginx/snippets:ro
+      - ../sites:/var/www/sites:ro
+      - ../data/acme:/var/www/acme:ro
+      - ../data/letsencrypt:/etc/letsencrypt:ro
+      - ../logs/nginx:/var/log/nginx
+      # Files that a project writes itself (uploads, collected static): one line per project, never the whole data/,
+      # because the databases and the keys of the certificates are there too.
+      # - ../data/my_shop/media:/var/www/media/my_shop:ro
+
+  postgres:
+    <<: *common
+    image: postgres:19.0-alpine
+    # The password works only when the data directory is empty; later change it with ALTER ROLE.
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run python3 scripts/stack.py init}
+      TZ: ${TZ:-UTC}
+    # Statistics of queries, to find the slow ones. In a database: CREATE EXTENSION pg_stat_statements;
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # A directory, or the name of a volume from the end of this file: see .env.example
+      - ${POSTGRES_DATA:-../data/postgres}:/var/lib/postgresql
+
+  redis:
+    <<: *common
+    image: redis:8.12.2-alpine
+    # start.sh writes the admin user to /data/users.acl and turns the user without a name off.
+    # noeviction: when the memory is full, a write fails with an error instead of silently losing old keys.
+    command: >-
+      sh /start.sh redis-server --aclfile /data/users.acl --appendonly yes
+      --maxmemory ${REDIS_MAXMEMORY:-256mb} --maxmemory-policy noeviction
+    environment:
+      REDIS_ADMIN_PASSWORD: ${REDIS_ADMIN_PASSWORD:?run python3 scripts/stack.py init}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - ./redis/start.sh:/start.sh:ro
+      - ${REDIS_DATA:-../data/redis}:/data
+
+  # === Profile php: sites in PHP. nginx -> apache (reads .htaccess) -> php (PHP-FPM) ===
+
+  apache:
+    <<: *common
+    image: httpd:2.4.72-alpine
+    profiles: ["php"]
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./apache/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+      - ./apache/sites:/usr/local/apache2/conf/sites:ro
+      - ../sites:/var/www/sites:ro
+    depends_on: ["php"]
+
+  php:
+    <<: *common
+    build: ./php
+    profiles: ["php"]
+    environment:
+      TZ: ${TZ:-UTC}
+    # Writable, because PHP sites store uploads. PHP runs as uid 82 (www-data) and can write only where that user may.
+    volumes:
+      - ../sites:/var/www/sites
+
+  # === Profile mysql ===
+
+  mysql:
+    <<: *common
+    image: mysql:9.7.4
+    profiles: ["mysql", "phpmyadmin"]
+    # Settings are arguments, not a file: on Windows a mounted file looks world-writable, and MySQL ignores such a file.
+    # The binary log is off: it is for replication, and without it the disk does not fill up.
+    command: ["--innodb-buffer-pool-size=${MYSQL_BUFFER_POOL:-256M}", "--disable-log-bin"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run python3 scripts/stack.py init}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - ${MYSQL_DATA:-../data/mysql}:/var/lib/mysql
+
+  # === Admin panels, each with its own profile. From your computer: an SSH tunnel, see docs/server.md ===
+
+  phpmyadmin:
+    <<: *common
+    image: phpmyadmin:5.2.3
+    profiles: ["phpmyadmin"]
+    environment:
+      PMA_HOST: mysql
+      # Its public address, if it has one behind a login page: https://pma.example.com/
+      PMA_ABSOLUTE_URI: ${PMA_URL:-}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:${PHPMYADMIN_PORT:-8081}:80"
+    depends_on: ["mysql"]
+
+  pgadmin:
+    <<: *common
+    image: dpage/pgadmin4:9.20
+    profiles: ["pgadmin"]
+    # Its start script needs sudo: with no-new-privileges it silently moves from port 80 to 8080.
+    security_opt: []
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?run python3 scripts/stack.py init}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+
+  # === Certificates of Let's Encrypt. Not a service: `stack.py cert` and `stack.py renew` run it and it exits ===
+
+  certbot:
+    image: certbot/certbot:v5.12.1
+    profiles: ["certbot"]
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+    volumes:
+      - ../data/letsencrypt:/etc/letsencrypt
+      - ../data/acme:/var/www/acme
+
+  # === Profile tunnel: sites without open ports, through Cloudflare ===
+
+  # In the Cloudflare panel the service of every hostname is http://nginx:8080
+  cloudflared:
+    <<: *common
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: ["tunnel"]
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+      TZ: ${TZ:-UTC}
+    depends_on: ["nginx"]
+
+  # === Profile fail2ban: a Linux server only. Blocks addresses that guess passwords, with iptables of the host ===
+
+  fail2ban:
+    <<: *common
+    image: crazymax/fail2ban:1.1.1
+    profiles: ["fail2ban"]
+    # Without both of these the bans would stay inside the container.
+    network_mode: host
+    cap_add: ["NET_ADMIN", "NET_RAW"]
+    # A clean stop removes the rules from iptables; it may take longer than the usual 10 seconds of Docker.
+    stop_grace_period: 60s
+    # The image has a healthcheck of its own: a Python process every few seconds.
+    healthcheck:
+      disable: true
+    environment:
+      # nft, not auto: otherwise the image may choose the old iptables, where the chains of Docker do not exist.
+      IPTABLES_MODE: nft
+      F2B_LOG_TARGET: /stack-logs/fail2ban/fail2ban.log
+      F2B_DB_PURGE_AGE: 8d
+      TZ: ${TZ:-UTC}
+    # Logs are mounted as directories: a file mounted alone would stay the old one after rotation.
+    volumes:
+      - fail2ban_data:/data
+      - ./fail2ban/jail.d:/data/jail.d:ro
+      - ./fail2ban/filter.d:/data/filter.d:ro
+      - ../logs/nginx:/stack-logs/nginx:ro
+      - ../logs/fail2ban:/stack-logs/fail2ban
+      - /var/log:/var/log:ro
+
+volumes:
+  # Settings of the panel and the list of bans: they can be lost without harm, so they are not in data/.
+  pgadmin_data:
+  fail2ban_data:
+  # Used instead of data/ on Windows and macOS: see .env.example
+  postgres_data:
+  mysql_data:
+  redis_data:
+
+# Compose files of the projects join this network by its name.
+networks:
+  default:
+    name: ${STACK_NETWORK:-shared_net}

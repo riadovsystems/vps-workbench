@@ -1,3 +1,4 @@
 # Tools for working on this repository; the projects deployed from the template do not read this file
+pyyaml==6.0.5
 pytest==9.2.0
 ruff==0.17.7

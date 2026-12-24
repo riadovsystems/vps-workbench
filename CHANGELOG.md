@@ -7,6 +7,8 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
 - First public version: the project skeleton, the Django and FastAPI + Vue overlays, the working rules, the tools and
   the `executor` and `texts` agents.
 - The directories of a server stack, each with an explanation of what goes there, and working documents for the stack itself.
+- The server: shared services in Docker with a small default set and profiles, scripts that prepare Ubuntu, make passwords,
+  add sites, certificates and databases, and a record of the load of every container.
 - Search Console, GA4 and page speed for your sites (`dev/tools/seo/`), with read-only access to Google.
 - Five auditors: cleanup, dependencies, documents, database queries, security. They read and write a report, nothing else.
 - Claude Code plugin 0.1.0: the agents, the `start-project` skill and the context guard hook.
