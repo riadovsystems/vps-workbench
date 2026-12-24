@@ -251,10 +251,11 @@ were repeated on 2026-12-24.
 | The commands without a clone and in a clone, as written | OK (3.15, PowerShell) | OK (3.15) |
 | Secret scan of the whole history, gitleaks 8.30.1 | OK | OK |
 
-The repository was not on GitHub yet, so the commands with its address ran against a local git copy in its place. The Docker
+The commands without a clone ran against a local git copy instead of the GitHub address, and on 2026-12-24 against GitHub itself, on Windows 11: `init`,
+the 8 checks of the project, `sync --check`. The same day these steps passed in GitHub Actions. The Docker
 image of `api-spa` was built and opened through nginx on 2026-12-24: the page and the api answer.
 
 The checks were tested too: a broken rule in the skeleton makes `check_deploy.py` fail, and a token in a file deleted long ago makes gitleaks fail.
 
-**Not checked:** GitHub itself and its workflows; macOS; Python 3.13 and 3.14; starting a project through `NEW_START.md` with a live model; the layout
+**Not checked:** macOS; Python 3.13 and 3.14; starting a project through `NEW_START.md` with a live model; the layout
 check without Chromium: its test then reports SKIP.

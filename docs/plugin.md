@@ -106,7 +106,9 @@ was new and not signed in.
 | Both of them start by their full names, and the skill gets your request | OK, with a stand-in for the model | not run |
 | The hook stops an expensive turn and lets the repeated message through | the script only | OK, in an interactive session with a stand-in for the model |
 
-Not checked: installation from GitHub itself, the agents and the skill with a live model, the auditors (added later) in an
+From GitHub itself, on 2026-12-24, on Windows 11: the command above installs the plugin into a clean configuration.
+
+Not checked: the agents and the skill with a live model, the auditors (added later) in an
 installed plugin, auto-update, macOS.
 
 `claude plugin details` in 2.1.295 shows `Agents (0)` for this plugin although both agents load; 2.1.355 shows them.

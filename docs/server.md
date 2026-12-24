@@ -223,4 +223,4 @@ The scripts for the server were run the same day in Ubuntu 24.04 and 26.04, in c
 The certificate came from Pebble, a test authority of Let's Encrypt.
 
 **Not checked:** a real VPS with its own images of Ubuntu; Let's Encrypt itself and a renewal after two months; a real Cloudflare Tunnel
-and Cloudflare Access; a hardware key; macOS; ARM servers; the CI job on GitHub.
+and Cloudflare Access; a hardware key; macOS; ARM servers. The check passed in GitHub Actions on 2026-12-24.

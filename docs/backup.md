@@ -240,5 +240,4 @@ database and a lost directory gave an error. The place outside the server was an
 
 The days of storage are checked on made-up dates by `tests/test_backup.py`.
 
-**Not checked:** a real cloud, including Google Drive; the night run by cron on a real server; databases of many gigabytes; macOS; ARM servers; the CI
-job on GitHub.
+**Not checked:** a real cloud, including Google Drive; the night run by cron on a real server; databases of many gigabytes; macOS; ARM servers. The check passed in GitHub Actions on 2026-12-24.

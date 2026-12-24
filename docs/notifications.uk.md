@@ -216,5 +216,5 @@ python3 scripts/stack.py site notify notify.example.com --type proxy --to http:/
 2026-12-24, на Windows 11 із Docker Desktop, скриптом `python tests/live_notifications.py`, з фейковим Telegram: увесь шлях від `setup` до
 повідомлення у своїй гілці, неправильний токен, зупинені сервіс і бот, вимкнені гілки, заявка через Nginx, відсутність секретів у логах.
 
-**Не перевірено:** справжній Telegram, а отже й те, чи дозволить він `setup` увімкнути гілки; преміум-емодзі; api за Cloudflare; перевірку в CI на
-GitHub.
+**Не перевірено:** справжній Telegram, а отже й те, чи дозволить він `setup` увімкнути гілки; преміум-емодзі; api за Cloudflare.
+У GitHub Actions перевірка пройшла 2026-12-24.

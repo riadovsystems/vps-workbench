@@ -117,8 +117,7 @@ Claude Code permissions enforce it.
 | Plugin | 2026-12-22, on Windows 11 and Linux, with a stand-in for the model | [Plugin](docs/plugin.md#what-has-been-checked) |
 | Auditors, statistics | their tests on made-up data | [Auditors](docs/auditors.md#what-has-been-checked), [Statistics](docs/seo.md#what-has-been-checked) |
 
-**Not checked:** a real VPS, Cloudflare, Telegram, Google and a cloud for backups; the commands with the GitHub address against GitHub itself, and
-its workflows; macOS and ARM; starting a project, the auditors and the plugin with a live model; agents other than Claude Code. No lawyer has
+**Not checked:** a real VPS, Cloudflare, Telegram, Google and a cloud for backups; macOS and ARM; starting a project, the auditors and the plugin with a live model; agents other than Claude Code. No lawyer has
 reviewed the templates of documents about personal data.
 
 ## Container UIDs («UID контейнерів»)

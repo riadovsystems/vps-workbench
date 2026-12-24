@@ -240,4 +240,4 @@ python3 scripts/stack.py restore files sites/my_shop data/my_shop/media
 Строки зберігання перевіряє на вигаданих датах `tests/test_backup.py`.
 
 **Не перевірено:** справжню хмару, зокрема Google Drive; нічний запуск через cron на справжньому сервері; бази на багато гігабайтів; macOS; сервери на
-ARM; перевірку CI на GitHub.
+ARM. У GitHub Actions перевірка пройшла 2026-12-24.

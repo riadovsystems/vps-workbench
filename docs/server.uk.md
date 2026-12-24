@@ -222,4 +222,4 @@ python3 scripts/stack.py site demo demo.localhost
 Сертифікат видавав Pebble — тестовий центр від Let's Encrypt.
 
 **Не перевірено:** справжній VPS з Ubuntu від провайдера; сам Let's Encrypt і оновлення сертифіката через два місяці; справжній тунель
-Cloudflare і Cloudflare Access; апаратний ключ; macOS; сервери на ARM; завдання CI на GitHub.
+Cloudflare і Cloudflare Access; апаратний ключ; macOS; сервери на ARM. У GitHub Actions перевірка пройшла 2026-12-24.

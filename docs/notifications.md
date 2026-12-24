@@ -218,4 +218,5 @@ What you can add:
 On 2026-12-24, on Windows 11 with Docker Desktop, by `python tests/live_notifications.py`, with a fake Telegram: the whole way from `setup` to
 a message in its topic, a wrong token, a stopped service and a stopped bot, topics turned off, a lead through Nginx, no secrets in the logs.
 
-**Not checked:** the real Telegram, so also whether it lets `setup` turn topics on; custom emoji; the api behind Cloudflare; the CI job on GitHub.
+**Not checked:** the real Telegram, so also whether it lets `setup` turn topics on; custom emoji; the api behind Cloudflare.
+The check passed in GitHub Actions on 2026-12-24.
