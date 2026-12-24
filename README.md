@@ -39,6 +39,8 @@ vps-workbench/             your clone, "the stack"; on a server usually /opt/sta
 All the directories are there from the start, and each has a `README.md` that says what to put in it. `api/`, `docker/`,
 `scripts/` and `backups/` have nothing but that file yet. The whole picture: [What goes where](docs/directories.md).
 
+One tool works already: [Search Console, GA4 and page speed](docs/seo.md) for your sites, with read-only access to Google.
+
 Every project is a git repository of its own; the stack ignores what is in `sites/`, `bots/` and `libs/`.
 
 A new project starts with everything the agent needs to work step by step:

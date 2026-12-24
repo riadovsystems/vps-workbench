@@ -1,0 +1,4 @@
+# Ваші сайти й доступи до Google не потрапляють у git, навіть якщо покласти їх сюди.
+sites.txt
+client*.json
+token*.json

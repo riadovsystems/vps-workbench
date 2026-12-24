@@ -1,0 +1,4 @@
+# Ваші сайти, по одному домену в рядку. Скопіюйте цей файл у sites.txt (git його не бачить) і впишіть свої.
+# Your sites, one domain per line. Copy this file to sites.txt (git ignores it) and put your own there.
+example.com
+# blog.example.org

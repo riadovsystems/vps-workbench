@@ -31,6 +31,7 @@ jobs:
       - run: python tests/check_release.py
       - run: python tests/check_layout.py
       - run: python tests/check_docs_process.py
+      - run: python tests/check_seo.py
       - run: python -m pytest -q tests
 
   # The Claude Code plugin; a sample project from the skeleton alone: its own checks and Ruff
