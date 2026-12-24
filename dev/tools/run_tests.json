@@ -4,6 +4,7 @@
     "tests/check_cli.py", "tests/check_deploy.py", "tests/check_deps.py", "tests/check_run_tests.py",
     "tests/check_ui_check.py"
   ],
+  "ignore": [],
   "map": {
     "api/": ["tests/check_docker.py"],
     "bots/service_bot/": ["tests/check_docker.py", "tests/test_stack.py"],
@@ -14,6 +15,10 @@
     "README*": ["tests/test_docs.py", "tests/check_layout.py"],
     "CONTRIBUTING*": ["tests/test_docs.py"],
     "SECURITY*": ["tests/test_docs.py"],
+    "CHANGELOG.md": ["tests/check_release.py", "tests/test_docs.py"],
+    "*/README.md": ["tests/test_docs.py"],
+    "dev/docs/": ["tests/check_docs_process.py", "tests/test_docs.py"],
+    "CLAUDE.md": ["tests/check_docs_process.py"],
     ".github/workflows/": ["tests/test_docs.py", "tests/check_release.py"],
     "scripts/": ["tests/check_docker.py", "tests/test_stack.py", "tests/test_backup.py", "tests/check_loadwatch.py"],
     ".gitignore": ["tests/check_layout.py"],
