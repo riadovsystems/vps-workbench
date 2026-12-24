@@ -114,6 +114,8 @@ us</p></div>
   <div style="max-width: 300px; border: 1px solid #888; border-radius: 8px; padding: var(--space-2)">
     <div style="border-bottom: 1px solid #888">Last row</div>
     <div id="pager" style="border-top: 1px solid #888; margin-top: var(--space-2)">Shown 1-9 of 9</div>
+    <div style="position: sticky; top: 0; border-bottom: 1px solid #888">Pinned bar</div>
+    <div id="under" style="border-top: 1px solid #888; margin-top: var(--space-2)">Row under the pinned bar</div>
   </div>
 </main>
 <script>console.error("boom")</script>
@@ -457,6 +459,7 @@ def main() -> int:
             )
             types |= {d["type"] for d in extra}
             check(not any(d["selector"] == "p.skip-rule" for d in defects), "except правила own_text_absent")
+            check(not any(d["selector"] == "#under" for d in defects), "лінія під закріпленою шапкою — не подвійна")
             check(
                 types == set(TYPES), f"бракує типів: {sorted(set(TYPES) - types)}; зайві: {sorted(types - set(TYPES))}"
             )
