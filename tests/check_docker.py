@@ -35,7 +35,8 @@ import stack  # noqa: E402
 DOCKER = ROOT / "docker"
 ALWAYS = {"nginx", "postgres", "redis"}
 NO_PRIVILEGE_LOCK = {"pgadmin"}  # its start script needs sudo
-NOT_A_SERVICE = {"certbot"}  # runs and exits
+NOT_A_SERVICE = {"certbot", "backup"}  # run and exit
+SEES_EVERYTHING = {"backup"}  # it has to copy everything; it listens to nothing
 BUILT_IN_HEALTHCHECK = {"fail2ban"}  # the image has one, it must be turned off
 VERSION = re.compile(r"(?=.*\d+\.\d+)(?!.*(latest|edge|alpha|beta|rc\d))[\w.-]+")
 SECRET = re.compile(r"PASSWORD|TOKEN|SECRET|KEY")
@@ -87,8 +88,16 @@ def check_services(services: dict, volumes: dict) -> list[str]:
                 bad(f"mounts {source}, which is not in the repository")
             if not source.startswith((".", "/")) and source not in volumes:
                 bad(f"the volume {source} is not declared")
-            if re.fullmatch(r"(\.\.|\.\./data|\.\./)/?", source):
+            if name not in SEES_EVERYTHING and re.fullmatch(r"(\.\.|\.\./data|\.\./)/?", source):
                 bad(f"mounts {source}: the passwords and the databases are there")
+    for engine in ("postgres", "mysql"):
+        version = services[engine]["image"].removesuffix("-alpine")
+        if not re.search(
+            rf"(?m)^FROM {re.escape(version)}\b", (ROOT / "backups/Dockerfile").read_text(encoding="utf-8")
+        ):
+            problems.append(f"backups/Dockerfile: the programs must be of the same version as the server, {version}")
+    if services["backup"].get("ports"):
+        problems.append("compose.yml, backup: it sees every password and must not listen to anything")
     return problems
 
 

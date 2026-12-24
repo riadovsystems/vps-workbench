@@ -55,6 +55,8 @@ STACK_PATHS: dict[str, str] = {
     "backups/logs": "штатний бекап",
     "backups/mirror": "штатний бекап",
     "backups/enc": "штатний бекап",
+    "backups/state": "штатний бекап: стан дзеркал",
+    "backups/rclone.conf": "доступ до копії поза сервером",
     "data/postgres": "база",
     "data/mysql": "база",
     "data/redis": "база",

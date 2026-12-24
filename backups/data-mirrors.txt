@@ -1,0 +1,5 @@
+# Large directories where files are only added: uploads, photos, reports. They do not go into the archive of every
+# night; instead each file is encrypted once, and again only if it changes. Links are not copied.
+#
+# One path in a line, counted from the root of the stack, at least two parts. For example:
+#   data/my_shop/media

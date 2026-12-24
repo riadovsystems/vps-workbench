@@ -11,6 +11,8 @@ Notable changes, newest first. The format follows [Keep a Changelog](https://kee
   add sites, certificates and databases, and a record of the load of every container.
 - Notifications: an api that takes logs, results of backups and messages from Claude, a service bot that brings them to topics in
   your Telegram, and a monitor of services. The bot is yours: one command connects it.
+- Backups: every night an encrypted copy of the databases, files and settings; one database, the files or the whole server can be put
+  back with one command. A copy in the cloud is optional.
 - Search Console, GA4 and page speed for your sites (`dev/tools/seo/`), with read-only access to Google.
 - Five auditors: cleanup, dependencies, documents, database queries, security. They read and write a report, nothing else.
 - Claude Code plugin 0.1.0: the agents, the `start-project` skill and the context guard hook.

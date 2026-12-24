@@ -8,16 +8,20 @@
     python3 scripts/stack.py cert my_shop --email me@example.com    get a certificate and switch the site to https
     python3 scripts/stack.py renew                                  renew certificates; cron runs it every night
     python3 scripts/stack.py db my_shop postgres --env sites/my_shop/.env       a database (or mysql, redis)
+    python3 scripts/stack.py backup-key age1...                     your public key; without it there are no backups
+    python3 scripts/stack.py backup                                 an encrypted copy of everything, every night by cron
+    python3 scripts/stack.py restore postgres my_shop --as check    put a copy back (or mysql, redis, files, server)
 
 Works from any directory; needs Python 3.12 and, except for `init`, Docker with Compose. Passwords are never printed
 and never put on a command line, where other users of the server could see them in the list of processes.
-On Windows write `python` instead of `python3`. More: docs/server.md.
+On Windows write `python` instead of `python3`. More: docs/server.md, docs/backup.md.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import getpass
 import hashlib
 import hmac
 import os
@@ -36,6 +40,8 @@ VHOSTS = DOCKER / "nginx/conf.d"
 APACHE_SITES = DOCKER / "apache/sites"
 PROFILES = ("php", "mysql", "phpmyadmin", "pgadmin", "tunnel", "fail2ban", "notify")
 VOLUMES = {"POSTGRES_DATA": "postgres_data", "MYSQL_DATA": "mysql_data", "REDIS_DATA": "redis_data"}
+BACKUPS = ROOT / "backups"
+AGE_KEY = re.compile(r"age1[a-z0-9]{58}")
 VARIABLE = re.compile(r"^([A-Z][A-Z0-9_]*)=(.*)$")
 NAME = re.compile(r"[a-z][a-z0-9_-]{0,27}")  # 28 characters: with "_app" it fits into 32, the limit of MySQL
 DOMAIN = re.compile(r"(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]")
@@ -166,7 +172,15 @@ def reload_web() -> None:
 
 
 def cmd_up(_args: argparse.Namespace) -> None:
+    start()
+    remind_about_backups()
+
+
+def start() -> None:
     compose("up", "-d", "--build")
+    if backup_settings().get("BACKUP_AGE_RECIPIENTS"):
+        # Now, and not at night: then the backup does not need the network
+        compose("--profile", "backup", "build", "--quiet", "backup")
     time.sleep(3)  # a service with a mistake in its settings stops at once and starts again and again
     broken = compose("ps", "--services", "--status", "restarting", "--status", "exited", quiet=True).stdout.split()
     if broken:
@@ -426,6 +440,224 @@ def cmd_db(args: argparse.Namespace) -> None:
     print(f"{args.engine}: ready for {args.name}. The address, user and password are in {path}, variables {prefix}*")
 
 
+# === Backups. The work is done by backups/backup.py in the container `backup` ===
+
+
+def backup_settings() -> dict[str, str]:
+    path = BACKUPS / ".env"
+    lines = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
+    return {match[1]: match[2].strip().strip("'\"") for line in lines if (match := VARIABLE.match(line))}
+
+
+def remind_about_backups() -> None:
+    if not backup_settings().get("BACKUP_AGE_RECIPIENTS"):
+        print("Backups are off: there is no key. How to turn them on: docs/backup.md")
+        return
+    path = BACKUPS / "state/last_good.txt"
+    days = (time.time() - int(path.read_text(encoding="utf-8"))) / 86400 if path.is_file() else None
+    if days is None:
+        print("WARNING: there is no complete backup yet. To make one: stack.py backup")
+    elif days > 2:
+        print(f"WARNING: the last complete backup was {days:.0f} days ago. See logs/backup.log")
+
+
+def cmd_backup_key(args: argparse.Namespace) -> None:
+    if any("SECRET" in key.upper() for key in args.keys):
+        raise Problem(
+            "this is the SECRET key, it must not come to the server, and now it is in the history of the terminal. "
+            "Nothing is written. Make a new pair and give the line that starts with age1"
+        )
+    if bad := [key for key in args.keys if not AGE_KEY.fullmatch(key)]:
+        raise Problem(f"not a public key of age: {bad[0]}. It is age1 and 58 more letters and digits")
+    path = BACKUPS / ".env"
+    source = path if path.is_file() else BACKUPS / ".env.example"
+    write_private(
+        path, put_variables(source.read_text(encoding="utf-8"), {"BACKUP_AGE_RECIPIENTS": " ".join(args.keys)})
+    )
+    print(f"The key is in {rel(path)}. Next: stack.py up, then stack.py backup")
+
+
+def in_backup(*args: str, mount: Path | None = None) -> list[str]:
+    where = ["--volume", f"{mount}:/restore"] if mount else []
+    command = ["docker", "compose", "--progress", "quiet", "-f", str(DOCKER / "compose.yml")]
+    return [*command, "--env-file", str(ENV_FILE), *"run --rm -T --no-deps".split(), *where, "backup", *args]
+
+
+def run_backup(say) -> int:
+    if not ENV_FILE.is_file():
+        raise Problem("there is no docker/.env yet. First: stack.py init")
+    try:
+        process = subprocess.Popen(
+            in_backup("make"), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+        )
+    except FileNotFoundError:
+        raise Problem("the command `docker` is not found: install Docker") from None
+    with process:
+        for line in process.stdout:
+            say(line.decode("utf-8", "replace").rstrip())
+    return process.returncode
+
+
+def cmd_backup(_args: argparse.Namespace) -> None:
+    """Every failure gets to the exit code, to logs/backup.log and, if they are set up, to the notifications."""
+    lines: list[str] = []
+    log = ROOT / "logs/backup.log"
+
+    def say(line: str) -> None:
+        lines.append(line)
+        print(line)
+        try:
+            with log.open("a", encoding="utf-8", newline="\n") as file:
+                file.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}\n")
+        except OSError as problem:  # the copy matters more than the log, but it has to be seen
+            if (told := f"WARNING nothing can be written to {rel(log)}: {problem.strerror}") not in lines:
+                lines.append(told)
+                print(told)
+
+    say("Backup")
+    try:
+        code = run_backup(say)
+        if code and not any(line.startswith("ERROR") for line in lines):
+            say(f"ERROR the container of the backup stopped with code {code}")
+    except (Problem, OSError) as problem:
+        code = 1
+        say(f"ERROR {problem}")
+    status = "error" if code else "warning" if any(line.startswith("WARNING") for line in lines) else "ok"
+    result = next((line for line in reversed(lines) if line.startswith(("Copied", "NOT", "ERROR"))), "no result")
+    details = [line for line in lines if line.startswith(("ERROR", "WARNING"))]
+    if told := notify_about_backup(status, result, "\n".join(details)):
+        say(f"WARNING the notification is not sent: {told}")
+    if code:
+        raise SystemExit(1)
+
+
+def notify_about_backup(status: str, message: str, details: str) -> str:
+    """Empty if it is sent or notifications are not set up; otherwise why not. It does not spoil a good backup."""
+    settings = backup_settings()
+    if not settings.get("NOTIFY_URL") or not settings.get("NOTIFY_TOKEN"):
+        return ""
+    client = ["api/examples/notify.py", "--env", "backups/.env", "backup", status, message, "--details", "-"]
+    environment = {**os.environ, "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+    done = subprocess.run(
+        [sys.executable, *client], cwd=ROOT, env=environment, input=details.encode(), capture_output=True
+    )
+    return "" if done.returncode == 0 else done.stderr.decode("utf-8", "replace").strip() or "no answer"
+
+
+def secret_key() -> bytes:
+    if sys.stdin.isatty():
+        text = getpass.getpass("The secret key (AGE-SECRET-KEY-...), it stays invisible: ")
+    else:
+        text = sys.stdin.read()
+    if "AGE-SECRET-KEY-" not in text:
+        raise Problem("that is not a secret key of age: it starts with AGE-SECRET-KEY. See docs/backup.md")
+    return text.encode()
+
+
+def newest_copy(series: str, chosen: str | None = None) -> str:
+    """The path of a copy from backups/. The time in the names has a fixed width, so the last by name is the newest."""
+    kind = "files" if series == "files" else "db"
+    pattern = re.compile(rf"{re.escape(series)}_\d{{4}}-\d\d-\d\d-\d{{6}}\.[a-z.]+\.age")
+    found = sorted(path.name for path in (BACKUPS / kind).glob("*.age") if pattern.fullmatch(path.name))
+    if chosen:
+        name = Path(chosen).name
+        if name not in found:
+            there = "\n  ".join(found) or "nothing"
+            raise Problem(f"{name} is not a copy of {series} in backups/{kind}/. There are:\n  {there}")
+        return f"{kind}/{name}"
+    if not found:
+        raise Problem(f"there are no copies of {series} in backups/{kind}/")
+    return f"{kind}/{found[-1]}"
+
+
+def restore(key: bytes, *args: str, mount: Path | None = None) -> None:
+    done = subprocess.run(in_backup("restore", *args, mount=mount), input=key)
+    if done.returncode:
+        raise Problem("the copy is not restored, see above")
+
+
+def restore_redis(key: bytes, data: str, users: str, replace: bool) -> None:
+    if not replace and re.search(r"^db\d+:keys=", redis("INFO keyspace\n"), re.MULTILINE):
+        raise Problem("Redis is not empty. To replace everything in it, with its users: --replace")
+    shown = subprocess.run(in_backup("restore", "show", users, "", "", ""), input=key, stdout=subprocess.PIPE)
+    if shown.returncode:
+        raise Problem("the copy is not restored, see above")
+    script = (BACKUPS / "redis-restore.sh").read_text(encoding="utf-8")
+    files = ["-f", str(DOCKER / "compose.yml"), "--env-file", str(ENV_FILE)]
+    into = ["run", "--rm", "-T", "--no-deps", "--entrypoint", "sh", "redis", "-c", script]
+    compose("stop", "redis", quiet=True)
+    try:
+        source = subprocess.Popen(
+            in_backup("restore", "show", data, "", "", ""), stdin=subprocess.PIPE, stdout=subprocess.PIPE
+        )
+        target = subprocess.Popen(["docker", "compose", *files, *into], stdin=subprocess.PIPE)
+        try:
+            source.stdin.write(key)
+            source.stdin.close()
+            target.stdin.write(base64.b64encode(shown.stdout) + b"\n")
+            shutil.copyfileobj(source.stdout, target.stdin)
+            target.stdin.close()
+        except OSError:  # it has stopped earlier; its exit code tells that
+            source.kill()
+        codes = target.wait(), source.wait()
+    finally:
+        compose("up", "-d", "redis", quiet=True)
+    if any(codes):
+        raise Problem("Redis is not restored, see above")
+
+
+def restore_server(key: bytes) -> None:
+    """On a new server: the files with all the settings, then the services, then the databases."""
+    if not ENV_FILE.is_file():
+        cmd_init(argparse.Namespace(profiles="", local=False, add_missing=False))
+    if running("postgres") or running("nginx"):
+        raise Problem("the stack is already working here. This command is for a new server, before the first `up`")
+    archive, data, users = newest_copy("files"), newest_copy("redis-data"), newest_copy("redis-users")
+    restore(key, "files", archive, "", "", "", mount=ROOT)
+    start()
+    restore(key, "databases", "", "", "", "")
+    restore_redis(key, data, users, False)
+    print("The server is back. Next: start the projects and move the domains. See docs/backup.md")
+
+
+def cmd_restore(args: argparse.Namespace) -> None:
+    what, names = args.what, args.names
+    if what in ("postgres", "mysql") and len(names) != 1:
+        raise Problem(f"name one database: stack.py restore {what} my_shop")
+    if what in ("redis", "server") and names:
+        raise Problem(f"stack.py restore {what} takes no names")
+    allowed = {"postgres": "as from replace", "mysql": "as from replace", "redis": "replace", "files": "from to"}
+    given = {"as": args.other, "from": args.file, "replace": args.replace, "to": args.to}
+    if wrong := [name for name, value in given.items() if value and name not in allowed.get(what, "").split()]:
+        raise Problem(f"--{wrong[0]} does not go with {what}")
+    if args.other and args.replace:
+        raise Problem("--as makes a new database, --replace replaces the old one: choose one")
+    if what == "server":
+        restore_server(secret_key())
+        return
+    if not ENV_FILE.is_file():
+        raise Problem("there is no docker/.env yet. First: stack.py init")
+    if what == "redis":
+        data, users = newest_copy("redis-data"), newest_copy("redis-users")
+        restore_redis(secret_key(), data, users, args.replace)
+        print(f"Redis is restored from {data}")
+    elif what == "files":
+        file = newest_copy("files", args.file)
+        target = Path(args.to or BACKUPS / f"temp/{time.strftime('%Y%m%d-%H%M%S')}-restored").resolve()
+        if target.exists() and any(target.iterdir()):
+            raise Problem(f"{target} is not empty: the files go to a new directory, take from there what you need")
+        key = secret_key()
+        target.mkdir(mode=0o700, parents=True, exist_ok=True)
+        restore(key, "files", file, "", "", "", *names, mount=target)
+        print(f"The files are in {target}. There are passwords among them: delete it when you are done")
+    else:
+        file = newest_copy(f"{what}_{names[0]}", args.file)
+        if not running(what):
+            raise Problem(f"{what} is not running: stack.py up")
+        restore(secret_key(), what, file, names[0], args.other or "", "yes" if args.replace else "")
+        print(f"{args.other or names[0]} is restored from {file}")
+
+
 # === Command line ===
 
 
@@ -472,6 +704,16 @@ def parser() -> argparse.ArgumentParser:
     db.add_argument("engine", choices=("postgres", "mysql", "redis"))
     db.add_argument("--env", required=True, metavar="FILE", help="sites/my_shop/.env")
     db.add_argument("--new-password", action="store_true", help="only a new password for a database that is there")
+    key = add("backup-key", cmd_backup_key, "set the public key of age that the backups are encrypted with")
+    key.add_argument("keys", nargs="+", metavar="KEY", help="age1...; several people can each have a key")
+    add("backup", cmd_backup, "make an encrypted copy of the databases, files and settings")
+    back = add("restore", cmd_restore, "put a copy back; it asks for the secret key and does not store it")
+    back.add_argument("what", choices=("postgres", "mysql", "redis", "files", "server"))
+    back.add_argument("names", nargs="*", metavar="NAME", help="the database; for files, paths like sites/my_shop")
+    back.add_argument("--from", dest="file", metavar="FILE", help="a copy from backups/, not the newest one")
+    back.add_argument("--as", dest="other", type=name, metavar="NEW_NAME", help="into a new database, to look at it")
+    back.add_argument("--replace", action="store_true", help="instead of what is there now")
+    back.add_argument("--to", metavar="DIR", help="for files: an empty directory; usually in backups/temp/")
     return main
 
 

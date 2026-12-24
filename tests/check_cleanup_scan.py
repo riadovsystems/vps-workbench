@@ -252,8 +252,9 @@ else:
         expect("shop.sql.gz" not in out and "a.bak" not in out, f"скрипт зайшов у захищене: {out}")
         expect("TKEEP\t" in out and "\tyes\t2026-01-31" in out, f"скрипт не прочитав «Тримати до»: {out}")
         expect("ERR" not in out, f"помилки збору: {out} {run.stderr}")
-        check = subprocess.run([sh, "-n", "-c", full], capture_output=True, encoding="utf-8", errors="replace")
-        expect(check.returncode == 0, f"синтаксис скрипта: {check.stderr}")
+        # Через ввід, а не -c: довший за 8 КБ аргумент bash.exe з Git для Windows обрізає.
+        check = subprocess.run([sh, "-n"], input=full.encode(), capture_output=True)
+        expect(check.returncode == 0, f"синтаксис скрипта: {check.stderr.decode('utf-8', 'replace')}")
 
 if errors:
     print("FAIL check_cleanup_scan:\n" + "\n".join(errors))

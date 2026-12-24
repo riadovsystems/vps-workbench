@@ -21,6 +21,7 @@ To try it on your own computer first, go to [On a laptop](#on-a-laptop).
 | `api`, `service_bot` | [notifications](notifications.md) to your Telegram | profile `notify` |
 | `service_bot_monitor` | tells you when a service does not answer | profile `notify` |
 | `certbot` | gets certificates of Let's Encrypt; runs and exits | by command |
+| `backup` | makes [encrypted copies](backup.md) and puts them back; runs and exits | by command, and every night |
 
 The project templates need the three that are always on. The others wait for you to name their profile in the line
 `COMPOSE_PROFILES` in `docker/.env`, for example `COMPOSE_PROFILES=php,mysql`, and to run `stack.py up`. The first start with `php` takes several minutes:
@@ -73,8 +74,8 @@ python3 scripts/stack.py up
 
 - `init` makes `docker/.env` with random passwords. Only you can read the file; it is not in git and not on the screen. If the
   file is already there, `init` does not change it.
-- `setup-host.sh` sets up what Docker cannot do: logs older than 30 days are deleted, certificates are renewed every night,
-  and the load of every container is recorded.
+- `setup-host.sh` sets up what Docker cannot do: logs older than 30 days are deleted, certificates are renewed and a backup is made
+  every night, and the load of every container is recorded.
 - Leave out `--with fail2ban` if you do not want it. If you do, run `setup-host.sh` before `up`: without the log files
   fail2ban does not start.
 
@@ -171,7 +172,7 @@ A profile that you remove from `COMPOSE_PROFILES` does not stop what is already 
 The versions of the images are written exactly in `compose.yml`. To update, change the number and run `stack.py up`. **A new major version
 of PostgreSQL** (19 to 20) does not read the old files: make a dump first and load it into the new one.
 
-**Backups are not included yet.** Until they are, make your own copy of the databases, `docker/.env` and `data/letsencrypt/`.
+**Backups** wait for your key: until you give it, nothing is copied. Turn them on right after the first site: [Backup and restore](backup.md).
 
 ## Why there is no healthcheck
 

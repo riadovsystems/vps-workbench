@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# What the stack needs from the Linux host itself: rotation of logs, renewal of certificates, a record of the load.
+# What the stack needs from the Linux host itself: rotation of logs, renewal of certificates, backups at night,
+# a record of the load.
 # Run it once after `stack.py init`, and again after `git pull` or if you move the stack:
 #
 #   sudo bash scripts/setup-host.sh
@@ -27,6 +28,9 @@ done
 # fail2ban does not start if one of its logs is missing
 [ -e "$ROOT/logs/nginx/access.log" ] || touch "$ROOT/logs/nginx/access.log"
 [ -e /var/log/auth.log ] || { touch /var/log/auth.log; chown syslog:adm /var/log/auth.log 2>/dev/null || true; chmod 640 /var/log/auth.log; }
+
+# Cron works as root, and a backup by hand has to write to the same log
+[ -e "$ROOT/logs/backup.log" ] || install -m 640 -o "${owner%:*}" -g "${owner#*:}" /dev/null "$ROOT/logs/backup.log"
 
 # The new file is written next to the old one and renamed; logrotate would also read a file named *.new, so not there
 put docker/host/logrotate.conf /etc/stack-logrotate

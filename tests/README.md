@@ -13,6 +13,9 @@ after a change in `docker/` or `scripts/`.
 `live_notifications.py` does the same for the notifications, with a fake Telegram. The tests of the api and of the service bot are next to
 their code, in `api/tests/` and `bots/service_bot/tests/`, because they need packages of their own.
 
+`live_backup.py` makes a backup of a stack with data, deletes that stack and builds it again from the copies. Run it after a change in
+`backups/`, and after an update of PostgreSQL, MySQL or Redis.
+
 Run what your change concerns, or everything:
 
 ```bash
@@ -38,6 +41,9 @@ python dev/tools/run_tests.py --all
 
 `live_notifications.py` робить те саме для сповіщень, з фейковим Telegram. Тести api і службового бота лежать поруч із кодом, в
 `api/tests/` і `bots/service_bot/tests/`: їм потрібні свої пакети.
+
+`live_backup.py` робить бекап стека з даними, видаляє цей стек і відновлює його з копій. Запускайте після змін у `backups/` і після
+оновлення PostgreSQL, MySQL чи Redis.
 
 Запускайте те, чого стосується зміна, або все одразу: команди вище. `--all` триває кілька хвилин і потребує мережі. `--fast`
 пропускає повільні перевірки, перелічені в `dev/tools/run_tests.json`.

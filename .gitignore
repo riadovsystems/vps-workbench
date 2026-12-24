@@ -18,6 +18,8 @@
 !/logs/README.md
 /backups/db/
 /backups/files/
+/backups/mirror/
+/backups/state/
 /backups/logs/
 /backups/temp/
 /frozen/**/*.age
@@ -35,6 +37,8 @@
 !.env.example
 *.pem
 *.key
+/backups/rclone.conf
+*age-key*.txt
 .claude/settings.local.json
 
 # === Database dumps and logs, wherever they are ===

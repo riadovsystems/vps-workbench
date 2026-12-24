@@ -36,14 +36,17 @@ vps-workbench/             your clone, "the stack"; on a server usually /opt/sta
   dev/docs/               the queue, plans, log and decisions of the stack itself
 ```
 
-All the directories are there from the start, and each has a `README.md` that says what to put in it. `backups/`
-has nothing but that file yet. The whole picture: [What goes where](docs/directories.md).
+All the directories are there from the start, and each has a `README.md` that says what to put in it. The whole
+picture: [What goes where](docs/directories.md).
 
 Two things work already: [Search Console, GA4 and page speed](docs/seo.md) for your sites, with read-only access to Google, and five
 [auditors](docs/auditors.md), agents that check the stack and its projects and only write a report.
 
 The server is ready to start: Nginx, PostgreSQL and Redis, and if you want them, Apache with PHP, MySQL, admin panels, fail2ban and a
 Cloudflare Tunnel. From a clean VPS to a working site: [Server](docs/server.md).
+
+After you give it your public key, the server makes an encrypted copy of its databases, files and settings every night. One command
+puts back one database or the whole server: [Backup and restore](docs/backup.md).
 
 Errors of your services, results of backups and messages from Claude can come to your Telegram, through a bot of your own. A monitor
 tells you when a service stops answering: [Notifications](docs/notifications.md).
@@ -190,7 +193,7 @@ The repository was not on GitHub yet, so the commands with its address ran again
 For both overlays the Docker image builds and `docker compose config` passes.
 
 The server was checked separately: [what has been checked](docs/server.md#what-has-been-checked). So were the notifications:
-[what has been checked](docs/notifications.md#what-has-been-checked).
+[what has been checked](docs/notifications.md#what-has-been-checked), and the backups: [what has been checked](docs/backup.md#what-has-been-checked).
 
 The Claude Code plugin was checked separately: [what has been checked](docs/plugin.md#what-has-been-checked).
 
@@ -221,7 +224,7 @@ ago makes gitleaks fail.
 ## Limits
 
 - **A project needs the shared services.** Its `docker-compose.yml` expects the network `shared_net` with Postgres, Redis
-  and Nginx, so start [the server](docs/server.md) first. The repository has no backups yet.
+  and Nginx, so start [the server](docs/server.md) first.
 - **Five stacks are described, two have code.** `STACKS.md` also covers React, Telegram bots and static sites, but only as
   descriptions.
 - **The rules are instructions, not a lock.** The agent is told not to push, deploy or delete production data without your
@@ -253,6 +256,7 @@ creates a project, so keep the name in the heading.
 
 - [What goes where](docs/directories.md): the directories of the stack
 - [Server](docs/server.md): from a clean VPS to a working site, databases, https
+- [Backup and restore](docs/backup.md): the key, a copy outside the server, how to put it back
 - [Notifications](docs/notifications.md): your bot in Telegram, how to send to it, the monitor of services
 - [What it is built for](docs/built-for.md): Cloudflare, SSH keys, mail, a laptop or a server, and what to use instead
 - [Getting started](docs/getting-started.md): what the commands do, overlays, updating shared rules

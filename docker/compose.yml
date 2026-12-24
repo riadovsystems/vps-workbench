@@ -162,6 +162,27 @@ services:
       - ../data/letsencrypt:/etc/letsencrypt
       - ../data/acme:/var/www/acme
 
+  # === Backups. Not a service: `stack.py backup` and `stack.py restore` run it and it exits. See docs/backup.md ===
+
+  # It sees the whole stack, to copy it, and does not listen to anything. Settings of its own: backups/.env
+  backup:
+    build: ../backups
+    profiles: ["backup"]
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+    environment:
+      COMPOSE_PROFILES: ${COMPOSE_PROFILES:-}
+      # Their files are not copied: a copy of a working database is broken, so there are dumps
+      DATABASE_DIRECTORIES: ${POSTGRES_DATA:-../data/postgres} ${MYSQL_DATA:-../data/mysql} ${REDIS_DATA:-../data/redis}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?run python3 scripts/stack.py init}
+      MYSQL_PWD: ${MYSQL_ROOT_PASSWORD:?run python3 scripts/stack.py init}
+      REDISCLI_AUTH: ${REDIS_ADMIN_PASSWORD:?run python3 scripts/stack.py init}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ..:/stack:ro
+      - ../backups:/backups
+
   # === Profile tunnel: sites without open ports, through Cloudflare ===
 
   # In the Cloudflare panel the service of every hostname is http://nginx:8080

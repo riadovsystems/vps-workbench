@@ -24,7 +24,7 @@ ones, and each has a `README.md` with an example.
 | a development tool, a plan, a decision, a shared rule | `dev/` | yes |
 
 "No" means that `.gitignore` hides it: you will not commit it by accident, and a clone will not contain it. Such things need a
-backup or a remote repository of their own.
+[backup](backup.md) or a remote repository of their own.
 
 Four more directories belong to the workbench itself: `docs/` (these pages), `src/` (the command line), `skills/` and `hooks/` (the
 Claude Code plugin). You need them only to change it.

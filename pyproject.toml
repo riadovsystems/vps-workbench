@@ -48,4 +48,6 @@ extend-ignore = ["DTZ", "BLE001"]
 "src/*" = ["S603", "S607"]
 # The names that get into SQL are checked against a pattern first
 "scripts/*" = ["S603", "S607", "S608"]
+"backups/*" = ["S603", "S607", "S608"]
 "tests/*" = ["S101", "S603", "S607"]
+"tests/live_backup.py" = ["S106", "S603", "S607", "S608"]
